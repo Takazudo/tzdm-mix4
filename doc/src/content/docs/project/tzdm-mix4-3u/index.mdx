@@ -10,19 +10,25 @@ Eurorack 3U four-input mixer with a CV input for every channel. **Physical hold:
 
 | Item | Value |
 | --- | --- |
-| Panel | 50.50 × 128.50 mm (10HP), drawn 1.6 mm thick |
+| Panel | 50.50 × 128.50 mm (10HP), 2.0 mm black anodised aluminium, white print |
 | Board | 50.2 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 157: ten jacks, ten potentiometers and one lamp on the front, everything else on the rear |
 | Rows | 19.00 mm apart |
 | Columns | IN, CV, LEVEL and CV depth, 11.6, 12.6 and 13.6 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Four M3 holes, Ø3.2 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with ten jacks, ten potentiometers, the lamp and the power header](/img/tzdm-mix4-3u/layout.svg)
 
-Rows 1 to 4 are the channels. The last row is the master: OUT, MASTER CV, MASTER LEVEL and MASTER CV depth. The CLIP lamp is below it, between the two knobs. The bare panel names nothing; the later artwork must do that. The board names every jack, knob and the lamp on its rear side.
+Rows 1 to 4 are the channels. The last row is the master: OUT, MASTER CV, MASTER LEVEL and MASTER CV depth. The CLIP lamp is below it, between the two knobs. The panel names every jack, knob and the lamp. The board names every jack, knob and the lamp on its rear side.
 
 [Parts list](/docs/project/tzdm-mix4-3u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-mix4-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-mix4-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-mix4/tree/main/hardware/tzdm-mix4-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -82,8 +88,8 @@ The columns share the free width evenly: 1.6 mm is left between two Ø10 mm plug
 | Rear parts to pads soldered by hand | 0.5 mm or more from the part, 0.25 mm from its keep-out |
 | Rear parts to the pins of the 2164 chips | 1.0 mm or more |
 | 100 nF capacitors | 2.4 mm or less from the supply pins |
-| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
-| Shaft in front of the panel | 14.4 and 14.0 mm |
+| Thread in front of the jack nut | 1.4 mm |
+| Shaft in front of the panel | 14.0 mm |
 | Ø12 mm knob to a Ø8 mm plug | 2.6 mm in the same row, 3.0 mm to the same module next door |
 | Two Ø8 mm plugs | 3.6 mm side by side, 11 mm in a column |
 | Ø10 mm plugs, reported only | 1.6 mm side by side, 1.6 mm to a knob in the same row, 2.0 mm to a knob next door |
@@ -112,5 +118,5 @@ The ten jack nuts hold the left half of the board. The potentiometers have no nu
 | Stiffness at the right-hand knobs and at the header, 20.6 mm below the last jacks | Push knobs and plug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Nut, washer, knob, screw head and plug sizes | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Thump, crosstalk, hum and noise | Bench tests, see [verification](/docs/verification/) |

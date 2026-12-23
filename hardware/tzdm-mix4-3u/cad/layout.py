@@ -14,14 +14,13 @@ import spec  # noqa: E402
 VARIANT = 'tzdm-mix4-3u'
 REVISION = 'r1'
 
-# Panel size, hole diameter and hole positions: Doepfer A-100 construction details (https://doepfer.de/a100_man/a100m_e.htm), 10HP row.
+# Panel size: Doepfer A-100 construction details (https://doepfer.de/a100_man/a100m_e.htm), 10HP row.
 HP = 10
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 50.50, 128.50
-PANEL_T = 1.6                       # drawn thickness; 2.0 aluminium is checked as well
-PANEL_THICKNESSES = (1.6, 2.0)
-FIX_D = 3.2
-FIX = {'H1': (7.5, 3.0), 'H2': (43.06, 3.0), 'H3': (7.5, 125.5), 'H4': (43.06, 125.5)}
+PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+FIX_L, FIX_D = 5.7, 3.2             # M3 slots, long side across the panel
+FIX = {'H1': (46.995, 3.0), 'H2': (3.505, 125.5)}   # top right and bottom left; logo and name use the other two corners
 JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
 POT_BORE_D = 7.0                    # shaft 6.0 +0/-0.1, no bushing
 LAMP_BORE_D = 3.4                   # lens 3.0 +/-0.2; smaller than the flange of 4.0 +/-0.3
