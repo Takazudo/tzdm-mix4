@@ -21,6 +21,7 @@ LEVEL is not a straight line: the middle of its travel gives about one third of 
 | A fade of the whole mix | Envelope or LFO into MASTER CV | MASTER LEVEL and its CV depth as for a channel |
 
 - 5 V at full depth covers the whole range. A CV beyond the range does no harm: the channel is then just silent or fully open.
+- **With ENV of [tzdm-ar](https://github.com/Takazudo/tzdm-ar), set CV depth to about 80 % of its travel**, with LEVEL fully left. ENV reaches 8 V, so at full depth the top of the envelope is cut flat. This comes from the [simulation of both modules together](https://tzdm.zudolab.dev/docs/verification/signals/).
 - The volume follows the voltage in a straight line. An envelope with an exponential decay sounds natural that way.
 - CV depth has no click in the middle. A small rest of the CV can remain near the centre, so unplug the cable if a channel must not move at all.
 
