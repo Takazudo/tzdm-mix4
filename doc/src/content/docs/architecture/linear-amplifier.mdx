@@ -57,6 +57,15 @@ Why 51 kΩ in and 50 kΩ back: the SSI2164 has typically 0.30 dB of gain at 0 V,
 | Slow ramp from silence | follows after 0.44 ms | the same |
 | DC change at the output for a full CV step | 1.3 mV typical | 2.5 mV typical, 14 mV at the limit |
 
+## A V2164 fits without other changes
+
+The V2164D has the same pins, the same package and the same place on the board. Every gate runs with both chips, so no resistor changes.
+
+- Fit the same type in all three places. The channels then have equal gain.
+- Fit D3, the diode from ground to the −12 V rail. The V2164 needs it, and the parts list has it already.
+- Expect slightly less volume at full LEVEL: a gain of 0.971 to 0.990 instead of 1.000 to 1.025.
+- Expect 3 to 4 V instead of 5 to 6 V at the `VC` test points with the channels closed.
+
 ## Known weaknesses
 
 - **It starts late from silence.** VC first has to come down from its highest value. A slow opening therefore starts about 0.4 ms late, with a jump to about 1.6 % of full volume.
@@ -65,7 +74,7 @@ Why 51 kΩ in and 50 kΩ back: the SSI2164 has typically 0.30 dB of gain at 0 V,
 - **High VC with the SSI2164.** The maker draws its curves up to 3.3 V. The 5.9 V here is inside the rating of the pin, but the DC behaviour there is a bench question.
 - **The matching decides the accuracy.** The SSI2164 lists 0.07 dB between channels as typical, without a limit. Use two cells of the same chip only.
 - **No maker's model.** The simulation uses a model written from data sheet figures. It has no distortion.
-- **S is a sensitive node.** Keep its tracks short and away from outputs.
+- **S is a sensitive node.** Keep its tracks short and away from outputs. This board has 17 to 27 mm, with no foreign signal closer than 1 mm.
 
 ## Compared with the LM13700 cell
 
@@ -88,6 +97,7 @@ Take this one for a clean signal path. Take the LM13700 where a thump does not m
 | Netlist check | `_amplifier()`, `_cell_input()` and `_depth()` in `hardware/shared/gen/verify.py`, with the deliberate faults |
 | Simulation | `CHIPS`, `deck()` and the gates `gain_law`, `limit_one`, `silence`, `servo_loop`, `steps`, `ramp` and `dc_offset` in `hardware/shared/sim/run.py` |
 | Symbol, footprint, package model | `SSI2164` and `SOIC-16_3.9x9.9mm_P1.27mm` in `hardware/shared/lib/` |
+| Placement and tracks of two amplifiers | `PAIR` and the tracks of channels 1 and 2 in `hardware/tzdm-mix4-3u/cad/layout.py`; the distance limits in `test/fit.py` and the track capacitance check in `test/stray.py` |
 | Part evidence | `component-soundsemi-ssi2164s-tu` and `component-coolaudio-v2164d` under `.claude/skills/` |
 
 Keep these relations when you change values:
