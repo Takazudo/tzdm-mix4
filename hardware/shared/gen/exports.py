@@ -134,6 +134,9 @@ def assembly_drawing(pcb: Path, out: Path, title: str, notes: list[str], scale: 
             for name in G.pads(fp):
                 # Pin 1 and cathodes are filled; so is the tip of a jack.
                 items.append(draw(G.place(G.pad_shape(name, fp), *where), 'pad mark' if name in ('1', 'T') and fp[:2] not in ('R_', 'C_') else 'pad'))
+            if outline[0] == 'circle':
+                _, cx, cy, d = outline
+                outline = ('rect', cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2)
             cx, cy = (outline[1] + outline[3]) / 2, (outline[2] + outline[4]) / 2
             if here:
                 small = min(outline[3] - outline[1], outline[4] - outline[2]) < 4
@@ -142,7 +145,7 @@ def assembly_drawing(pcb: Path, out: Path, title: str, notes: list[str], scale: 
                               + (f' transform="rotate(-90 {n(px(cx))} {n(py(cy))})"' if turn else '') + f'>{ref}</text>')
         items += labels
     page_w, page_h = max(2 * w + gap + 12, 62), h + top + 8 + 2.6 * len(notes)
-    foot = [title, 'Filled pads: jack tip, pin 1, diode cathode.', *notes]
+    foot = [title, 'Filled pads: jack tip, pin 1, diode and lamp cathode.', *notes]
     items += [f'<text x="6" y="{n(top + h + 5 + 2.6 * i)}" class="note">{t}</text>' for i, t in enumerate(foot)]
     out.write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{n(page_w * scale)}" height="{n(page_h * scale)}" viewBox="0 0 {n(page_w)} {n(page_h)}">\n'
