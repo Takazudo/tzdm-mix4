@@ -4,7 +4,7 @@
   "records": [
     {
       "record_id": "rec-diodes-1n4148w-7-f",
-      "line_id": "line-1n4148w-7-f",
+      "line_id": "line-diodes-1n4148w-7-f",
       "kind": "standalone",
       "parent_record_id": null,
       "mpn": "1N4148W-7-F",
