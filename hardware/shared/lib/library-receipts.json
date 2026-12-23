@@ -1,0 +1,264 @@
+{
+  "sources": {
+    "tzdm-fold": {
+      "repository": "https://github.com/Takazudo/tzdm-fold",
+      "commit": "08468df1ee8063594f6f6f1f387c84a9983dadca"
+    },
+    "tzdm-mix5": {
+      "repository": "https://github.com/Takazudo/tzdm-mix5",
+      "commit": "aa8e61a5211c5c0986691e627845dd5e6c908db0"
+    },
+    "tzdm-ab": {
+      "repository": "https://github.com/Takazudo/tzdm-ab",
+      "commit": "608f6f6dd80a25a8b897f624e5c0edb27dfff2c1"
+    },
+    "tzdm-ao": {
+      "repository": "https://github.com/Takazudo/tzdm-ao",
+      "commit": "ba6106f16a77505a587bb8daa672a2745f8407d5"
+    }
+  },
+  "files": {
+    "packages/C_0603_1608Metric.glb": {
+      "sha256": "b852295fdefc4da028a65ed4570998840bf578b30525cccfd62b0ebcb8a328f3",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/C_0603_1608Metric.glb",
+      "source_sha256": "b852295fdefc4da028a65ed4570998840bf578b30525cccfd62b0ebcb8a328f3",
+      "change": "none"
+    },
+    "packages/C_1206_3216Metric.glb": {
+      "sha256": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/C_1206_3216Metric.glb",
+      "source_sha256": "9f14bda4221aec900a5881fc3c1ee2946359996c132cc982777a889250a59fb5",
+      "change": "none"
+    },
+    "packages/D_SMA.glb": {
+      "sha256": "67b2000f0fbd0ffc7217a43f51ad83152bfdac9ee95137006bff90478dcf60bb",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/D_SMA.glb",
+      "source_sha256": "67b2000f0fbd0ffc7217a43f51ad83152bfdac9ee95137006bff90478dcf60bb",
+      "change": "none"
+    },
+    "packages/R_0603_1608Metric.glb": {
+      "sha256": "8d107196c7111f7cbd65935c4a4a8c992717ffc1c6f21dd305d11694a753d621",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/R_0603_1608Metric.glb",
+      "source_sha256": "8d107196c7111f7cbd65935c4a4a8c992717ffc1c6f21dd305d11694a753d621",
+      "change": "none"
+    },
+    "packages/R_1206_3216Metric.glb": {
+      "sha256": "1d6ba00dd80642db9e087f24434883ba6f5ab2f7366adf6d1fd4b03de510bf14",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/R_1206_3216Metric.glb",
+      "source_sha256": "1d6ba00dd80642db9e087f24434883ba6f5ab2f7366adf6d1fd4b03de510bf14",
+      "change": "none"
+    },
+    "packages/SOD-123.glb": {
+      "sha256": "c3e1836e03b90301def46da3a41775bf74c044220bd856b66bf30adbdaf49c47",
+      "repository": "tzdm-ao",
+      "from": "hardware/shared/models/kicad-packages/SOD-123.glb",
+      "source_sha256": "c3e1836e03b90301def46da3a41775bf74c044220bd856b66bf30adbdaf49c47",
+      "change": "none"
+    },
+    "packages/SOIC-16_3.9x9.9mm_P1.27mm.glb": {
+      "sha256": "a43c407bd353a773d7153a3b67fd58db31d41a080a84b99ac24b453f158dee04",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/SOIC-16_3.9x9.9mm_P1.27mm.glb",
+      "source_sha256": "a43c407bd353a773d7153a3b67fd58db31d41a080a84b99ac24b453f158dee04",
+      "change": "none"
+    },
+    "packages/SOIC-8_3.9x4.9mm_P1.27mm.glb": {
+      "sha256": "0bee70fd12737ece0ed543a817543e5d4b3f3ba33f526936273b11140d8c78f5",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+      "source_sha256": "0bee70fd12737ece0ed543a817543e5d4b3f3ba33f526936273b11140d8c78f5",
+      "change": "none"
+    },
+    "packages/SOT-23.glb": {
+      "sha256": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/SOT-23.glb",
+      "source_sha256": "6c203232ad9dc9285d0f452dd85c40f08c35de436a23737dcf99fc2fa9d3b20b",
+      "change": "none"
+    },
+    "packages/TSSOP-14_4.4x5mm_P0.65mm.glb": {
+      "sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/packages/TSSOP-14_4.4x5mm_P0.65mm.glb",
+      "source_sha256": "6aeb5ac1b339896b922264176ecea8392c61854344505c6361243ac7667ec669",
+      "change": "none"
+    },
+    "packages/TSSOP-8_4.4x3mm_P0.65mm.glb": {
+      "sha256": "977c79050b04da48a995c8e4760ebede853d3ca8a7db4c689d34b56da4202cdb",
+      "repository": "tzdm-mix5",
+      "from": "hardware/shared/lib/packages/TSSOP-8_4.4x3mm_P0.65mm.glb",
+      "source_sha256": "977c79050b04da48a995c8e4760ebede853d3ca8a7db4c689d34b56da4202cdb",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/D_SOD-123.wrl": {
+      "sha256": "4838583ceb56c1d56b370bf6fa70697da444dd50e05da4ea9c1d50b94617ed92",
+      "repository": "tzdm-ao",
+      "from": "hardware/shared/lib/tzdm-ao.3dshapes/D_SOD-123.wrl",
+      "source_sha256": "4838583ceb56c1d56b370bf6fa70697da444dd50e05da4ea9c1d50b94617ed92",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/IC_SOIC-16_3.9x9.9.wrl": {
+      "sha256": "d486f0aca58d01d382495a6c9bd403e6470df79d84f59c180ea18010e8784c9c",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.3dshapes/IC_SOIC-16_3.9x9.9.wrl",
+      "source_sha256": "d486f0aca58d01d382495a6c9bd403e6470df79d84f59c180ea18010e8784c9c",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/IC_SOIC-8_3.9x4.9.wrl": {
+      "sha256": "657b1cd3a59d79393bb371ad26d538e99f8cfd4fe2a9c28e8114eaea7dfd6547",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.3dshapes/IC_SOIC-8_3.9x4.9.wrl",
+      "source_sha256": "657b1cd3a59d79393bb371ad26d538e99f8cfd4fe2a9c28e8114eaea7dfd6547",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/IC_SOT-23.wrl": {
+      "sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.3dshapes/IC_SOT-23.wrl",
+      "source_sha256": "e89e53b2806fb56bbfab3fa26b373a8549c58b6d48f63f6687dd83de90bf7fe4",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/IC_TSSOP-14_4.4x5.0.wrl": {
+      "sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.3dshapes/IC_TSSOP-14_4.4x5.0.wrl",
+      "source_sha256": "099f76e52198655010867ac38b604f41bcb2cff53ea5bd7e440b8b93b2b92d32",
+      "change": "none"
+    },
+    "tzdm-mix4.3dshapes/IDC-Header_2x05_XUNPU_Vertical.wrl": {
+      "sha256": "40c266c39b18cb47b6c90a71e8337a636fad67e87665ba85df1dcfb8b4234edc",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-mix4.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
+      "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-mix4.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": {
+      "sha256": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-mix4.3dshapes/PTV09A-4020F.wrl": {
+      "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
+    "tzdm-mix4.kicad_sym": {
+      "sha256": "035974e9b332cae1451ec80add0af65994817cdb8a5afd8320d9b43da20a89d6",
+      "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
+      "source_sha256": {
+        "tzdm-ab: hardware/shared/lib/tzdm-ab.kicad_sym": "98ce09053368f891f0a52cae016b9ffd0d202804e0f69e2fc971acc921e68857",
+        "tzdm-fold: hardware/shared/lib/tzdm-fold.kicad_sym": "96e429198e1e6d5c570a3f1731074c2a372253c42790fa7060aaa2b8a5d08da5",
+        "tzdm-mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4"
+      }
+    },
+    "tzdm-mix4.pretty/C_0603_1608Metric.kicad_mod": {
+      "sha256": "df808e66eb4b67c93215edf87335f68a95d1e00471bf0668d635bb3b9ecfdaf2",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/C_0603_1608Metric.kicad_mod",
+      "source_sha256": "df808e66eb4b67c93215edf87335f68a95d1e00471bf0668d635bb3b9ecfdaf2",
+      "change": "none"
+    },
+    "tzdm-mix4.pretty/C_1206_3216Metric.kicad_mod": {
+      "sha256": "a62bd54aa2e8f3d6e69124422e8c3bfe983290e024b5f8138277eb45700c2f38",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/C_1206_3216Metric.kicad_mod",
+      "source_sha256": "a62bd54aa2e8f3d6e69124422e8c3bfe983290e024b5f8138277eb45700c2f38",
+      "change": "none"
+    },
+    "tzdm-mix4.pretty/D_SMA.kicad_mod": {
+      "sha256": "e38127b390506ddb3100d421258126fb2d9695c9b04b113fb991391159f6094c",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/D_SMA.kicad_mod",
+      "source_sha256": "e38127b390506ddb3100d421258126fb2d9695c9b04b113fb991391159f6094c",
+      "change": "none"
+    },
+    "tzdm-mix4.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod": {
+      "sha256": "6548c5010bf977503fa923a13aeee04aedf21a4cf7e7de771a3fd9817333d6af",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/IDC-Header_2x05_XUNPU_Vertical.kicad_mod",
+      "source_sha256": "e164e732eeea3e3765a8eef811ac690a114098851569bcde78994cd4c045b719",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod": {
+      "sha256": "6b332545cff3ef62ea00c4f7b4c5ea3b8d690c4ce8567e3face2225c00e8c267",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/Jack_3.5mm_QingPu_WQP518MA.kicad_mod",
+      "source_sha256": "aa2f3eae461a1a216b22560c467746b2285ae7f51a7f517f08b529772eddeb84",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": {
+      "sha256": "9bbbd6d57681d1f1de8de8e2ed5d0691fc24e9b1335de945f2412f08c5cf9a1a",
+      "repository": "tzdm-mix5",
+      "from": "hardware/shared/lib/tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod",
+      "source_sha256": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/PTV09A-4020F.kicad_mod": {
+      "sha256": "32b1fab8fd7d8705d966a67fc99ab7628a7ae5abaa190efeb0f7e034f762b445",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/PTV09A-4020F.kicad_mod",
+      "source_sha256": "275e2a8c19a19d0a985539109b3c5fab692288a2de919f1a61e37366b74f2e08",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/R_0603_1608Metric.kicad_mod": {
+      "sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/R_0603_1608Metric.kicad_mod",
+      "source_sha256": "9acc5538673e3ac852bfe5f2efde728fc10f86c75c942187e18ef2d09bda20f8",
+      "change": "none"
+    },
+    "tzdm-mix4.pretty/R_1206_3216Metric.kicad_mod": {
+      "sha256": "7e267afc6b70b443c753d339f7d743ad09084ab8f34c7890f081a7aa076bc830",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/R_1206_3216Metric.kicad_mod",
+      "source_sha256": "7e267afc6b70b443c753d339f7d743ad09084ab8f34c7890f081a7aa076bc830",
+      "change": "none"
+    },
+    "tzdm-mix4.pretty/SOD-123.kicad_mod": {
+      "sha256": "5b41c83220bacb23ef68baa040b44c4359e5b704b1a91c8805016faccf994b6c",
+      "repository": "tzdm-ao",
+      "from": "hardware/shared/lib/tzdm-ao.pretty/SOD-123.kicad_mod",
+      "source_sha256": "254a5dca15ed7e4518e70c4e21e2337d096cc501922ba1c11f1241aeca46251f",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod": {
+      "sha256": "3b39e149d270f8106ebe3be97fd7de97cad90bbd31f9becf5e98b6c8052883a5",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "b45d0557a604ffc7c1c24d96c1471ab3d5660f86d5a97a5c1e741c023378026d",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod": {
+      "sha256": "6d6eb202986a37aafccea692da10ab88ae0bd2c07ba99ec25c54a4820e675d35",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "46ff744c2253a6a49fb1203521e00d5918e037ad984e9707308d48cbede34354",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/SOT-23.kicad_mod": {
+      "sha256": "ef27d83c704914e58376df581799b349a882fc007cdfd8d763d0a1d512f22a58",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/SOT-23.kicad_mod",
+      "source_sha256": "5a2682258b9efc1d41ffe72a6829ef63e21fb33468bb4b397bbbec4577762d4d",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": {
+      "sha256": "6dcd6aeefeb0314c0c20a07fb4c2b8d6ea258eb740cae88bce40a0f8c3eefaf3",
+      "repository": "tzdm-fold",
+      "from": "hardware/shared/lib/tzdm-fold.pretty/TSSOP-14_4.4x5mm_P0.65mm.kicad_mod",
+      "source_sha256": "18256e0536ab7e28e0cac797e31f39bdfe45ebc26879b48d9d81007fbc7e9fc8",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod": {
+      "sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
+      "repository": "tzdm-mix5",
+      "from": "hardware/shared/lib/tzdm-mix5.pretty/TSSOP-8_4.4x3mm_P0.65mm.kicad_mod",
+      "source_sha256": "b3b1082ff89af06488785595322b89f9c3b28cf847da06658f13abd5d7888f4b",
+      "change": "none"
+    }
+  }
+}
