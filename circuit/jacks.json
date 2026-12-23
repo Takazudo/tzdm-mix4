@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "module": "tzdm-mix4",
+  "jacks": {
+    "IN 1": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "clean_v": 9.5, "sheet": "", "settings": {}},
+    "IN 2": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "clean_v": 9.5, "sheet": "", "settings": {}},
+    "IN 3": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "clean_v": 9.5, "sheet": "", "settings": {}},
+    "IN 4": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "clean_v": 9.5, "sheet": "", "settings": {}},
+    "CV 1": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"CV depth 1": 0}}},
+    "CV 2": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"CV depth 2": 0}}},
+    "CV 3": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"CV depth 3": 0}}},
+    "CV 4": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"CV depth 4": 0}}},
+    "MASTER CV": {"direction": "in", "kinds": ["audio", "cv"], "ohm": 50000.0, "safe_v": [-12, 12], "full_v": 5, "sheet": "", "settings": {"knobs": {"MASTER CV depth": 0}}},
+    "OUT": {"direction": "out", "kinds": ["audio", "cv"], "ohm": 2, "volts": [-11, 11], "sheet": "", "settings": {}}
+  }
+}
