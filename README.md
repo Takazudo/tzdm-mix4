@@ -1,5 +1,7 @@
 # tzdm-mix4
 
+**Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-mix4.
+
 Four-input mixer with voltage control for Takazudo Modular (tzdm): Eurorack 3U, 10HP, one board. Each channel has a level knob, a CV input and a CV depth knob, and so does the master.
 
 The circuit, board and panel are designed and pass their simulated and digital checks. Nothing is ordered, built or measured.
