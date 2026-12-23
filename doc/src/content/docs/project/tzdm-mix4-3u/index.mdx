@@ -1,0 +1,116 @@
+---
+title: "tzdm-mix4-3u"
+description: "Eurorack 3U, 10HP mixer: size, layout, nets, power cable, checks and holds."
+sidebar_position: 4
+---
+
+Eurorack 3U four-input mixer with a CV input for every channel. **Physical hold:** nothing is ordered, built or measured.
+
+## It fits 10HP on one two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 50.50 × 128.50 mm (10HP), drawn 1.6 mm thick |
+| Board | 50.2 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 157: ten jacks, ten potentiometers and one lamp on the front, everything else on the rear |
+| Rows | 19.00 mm apart |
+| Columns | IN, CV, LEVEL and CV depth, 11.6, 12.6 and 13.6 mm apart |
+| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | Four M3 holes, Ø3.2 mm |
+
+![Front and rear views of the board with ten jacks, ten potentiometers, the lamp and the power header](/img/tzdm-mix4-3u/layout.svg)
+
+Rows 1 to 4 are the channels. The last row is the master: OUT, MASTER CV, MASTER LEVEL and MASTER CV depth. The CLIP lamp is below it, between the two knobs. The bare panel names nothing; the later artwork must do that. The board names every jack, knob and the lamp on its rear side.
+
+[Parts list](/docs/project/tzdm-mix4-3u/bom/)
+
+## 3D view
+
+<iframe src="/viewer/tzdm-mix4-3u/" title="tzdm-mix4-3u interactive 3D viewer" loading="lazy" width="100%" height="760" style={{ border: "0", display: "block" }} />
+
+## Channels 1 and 2 are laid out once and repeated
+
+Channels 1 and 2 share one 2164 and one op amp chip. Channels 3 and 4 have the same parts in the same places, 38 mm lower. The master stands below them, then the lamp driver, the 5 V supplies and the power entry.
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `/channel1/IN1` | J1.T, R110.1 | R110 stands at the 2164, so the long track carries the strong signal |
+| `/channel1/S1` | U4.6, U1.4, R104.2, R105.2, R106.1, C103.2, D102.3 | Servo input; 17 to 27 mm of track in each of the five rows |
+| `/channel1/VC1` | R109.2, U1.3, U1.6 | Test point: the pad marked `VC1`. `VC2` to `VC5` are the same |
+| `MIX` | U1.5, U1.12, U2.5, U2.12, U6.9, R11.2, C11.2 | Audio sum node, 72 mm of track over ground copper |
+| `SUM` | U6.8, R11.1, C11.1, R14.1, R510.1 | Test point |
+| `/mix/OUT` | R12.2, R13.1, J5.T | Test point: the tip pad of J5 |
+| `/power/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
+| `/power/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
+| `GND` | All sleeves, TN of every input jack, P1.3 to P1.8, pin 1 of every potentiometer, potentiometer tabs | Ground copper on both sides |
+| none | TN of J5 | |
+
+`VCC`, `VEE`, `+5V`, `-5V` and `GND` have marked test points too. The [architecture](/docs/architecture/) page explains the other nets.
+
+`MIX` is long because it joins four rows. The nearest track is the control pin of channel 3, 0.39 mm away for about 2 mm. By a cautious estimate, a 5 V edge at CV 4 puts 21 mV on the mix for about 2 µs.
+
+## The red stripe goes to the left
+
+Pin 1 and the red stripe are at the **left**, seen from the front of the installed module. From the rear that is the right side, marked `-12 V RED STRIPE`. Pins 1, 3, 5, 7 and 9 are the upper row.
+
+The header drawing shows the key slot in the middle of one long side but does not mark pin 1. The project assumes the slot is on the odd-pin side, so the key should face up. **Check the slot against pin 1 on the real part, and against your cable, before soldering the header.** The diodes block a reversed cable. The cable socket ends 11.4 mm above the lower panel edge.
+
+## 8HP is too narrow, 12HP is not needed
+
+| Width | Left on the board | Left in front with 8 mm plugs | Left in front with 10 mm plugs |
+| --- | --- | --- | --- |
+| 8HP | −5.40 mm | −2.16 mm | −6.16 mm |
+| **10HP, chosen** | +4.80 mm | +8.00 mm | +4.00 mm |
+| 12HP | +14.90 mm | +18.16 mm | +14.16 mm |
+
+A row has two jacks and two knobs. The first figure counts their bodies and pads on the board. The others count plugs and Ø12 mm knobs in front of the panel, up to the same module next door. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
+
+The columns share the free width evenly: 1.6 mm is left between two Ø10 mm plugs, between such a plug and a knob, and between two knobs. **That is tight for fingers with large knobs.** Knobs of Ø10 to 12 mm suit this panel.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 96 nets is one separate piece, and every open pin is alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Phase margin with the tracks | 70 degrees or more at every amplifier |
+| Clockwise end of every knob | At the right, seen from the front |
+| Bodies, terminals, knobs and cable | No collision, also with the same module next door |
+| Pads to the board edge | 0.38 mm, 0.08 mm left after the edge rule |
+| Board edge in the 50.80 mm slot | 0.30 mm, 0.00 mm left after tolerances |
+| Rear parts to pads soldered by hand | 0.5 mm or more from the part, 0.25 mm from its keep-out |
+| Rear parts to the pins of the 2164 chips | 1.0 mm or more |
+| 100 nF capacitors | 2.4 mm or less from the supply pins |
+| Thread in front of the jack nut | 1.8 mm with a 1.6 mm FR-4 panel, 1.4 mm with 2.0 mm aluminium |
+| Shaft in front of the panel | 14.4 and 14.0 mm |
+| Ø12 mm knob to a Ø8 mm plug | 2.6 mm in the same row, 3.0 mm to the same module next door |
+| Two Ø8 mm plugs | 3.6 mm side by side, 11 mm in a column |
+| Ø10 mm plugs, reported only | 1.6 mm side by side, 1.6 mm to a knob in the same row, 2.0 mm to a knob next door |
+| 10 N on a knob of the right column | The board bends back 0.4 mm. The shaft stays inside its hole |
+
+The checks also reject 64 deliberate faults, such as swapped ends of a potentiometer, a cut servo input or a part too close to a chip that is soldered by hand.
+
+## The right side is held by the jacks alone
+
+The ten jack nuts hold the left half of the board. The potentiometers have no nuts, so a firm push on a right-hand knob bends the board. With 10 N the calculation gives 0.4 mm, which the panel holes allow, so there is no extra support. **Hold the board from behind when you press the knobs on.** That takes more force than turning them.
+
+## Solder the 2164 chips before the panel parts
+
+1. Fit the rear surface-mount parts, except U1, U2 and U3.
+2. Solder U1, U2 and U3 by hand. Pin 1 is marked with a small triangle.
+3. Fit the header on the rear and solder it from the front.
+4. Put the jacks, the potentiometers and the lamp into the front of the board without solder. All ten potentiometers are 100 kΩ. The short lead of the lamp goes to the square pad, marked `K`.
+5. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
+6. Press the potentiometers flat on the board and push the lamp into its hole. Solder all panel parts from the rear.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Stiffness at the right-hand knobs and at the header, 20.6 mm below the last jacks | Push knobs and plug the power cable on a real board |
+| Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
+| Nut, washer, knob, screw head and plug sizes | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Thump, crosstalk, hum and noise | Bench tests, see [verification](/docs/verification/) |
