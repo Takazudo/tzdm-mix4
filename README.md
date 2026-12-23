@@ -6,7 +6,7 @@ Four-input mixer with voltage control for Takazudo Modular (tzdm): Eurorack 3U, 
 
 The circuit, board and panel are designed and pass their simulated and digital checks. Nothing is ordered, built or measured.
 
-- [Documentation source](doc/src/content/docs/project/index.mdx). The site is not published yet ([deployment](circuit/WORKFLOW.md#deployment)).
+- [Documentation site with 3D viewer](https://tzdm-mix4.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Board files and checks](hardware/tzdm-mix4-3u/README.md)
 - [Shared hardware and tools](hardware/shared/README.md), with the linear 2164 amplifier that other modules can copy
 - [Workflow](circuit/WORKFLOW.md)
