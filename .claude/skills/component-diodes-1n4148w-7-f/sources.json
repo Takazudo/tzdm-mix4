@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-1n4148w-7-f-ds",
+      "record_id": "rec-diodes-1n4148w-7-f",
+      "document_title": "BAV16W/1N4148W Surface-Mount Fast Switching Diode",
+      "document_number": "DS30086",
+      "revision": "Rev. 32 - 2",
+      "document_date": "2026-10",
+      "authoritative_url": "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-20",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "f3bdb7a3d28c04d0148c300ddb0307000291dfce3a1deef62b3906383371a3f1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 1,
+      "printed_page_label": "2 of 5",
+      "locator": "Page 1 (index 0) Ordering Information table row 1N4148W-7-F and Mechanical Data; page 2 (index 1) Maximum Ratings, Thermal Characteristics and Electrical Characteristics tables; page 4 (index 3) SOD123 Package Outline Dimensions table and Suggested Pad Layout table",
+      "evidence_extract": "Direct download from diodes.com 2026-12-20, 5 pages, 390187 bytes, footer 'Document number: DS30086 Rev. 32 - 2', October 2026. Ordering: 1N4148W-7-F, SOD123, 3,000 tape and reel. Cathode band. VRRM/VRWM/VR 100 V; IFM 300 mA; IFSM 2.0 A at 1 us, 1.0 A at 1 s; PD 400 mW, RthJA 315 C/W (Note 5, 2 in x 2 in pads, 3 oz); TJ -55 to +150 C. VBR min 100 V at 1 uA; VFM max 0.715 V at 1 mA, 0.855 V at 10 mA, 1.0 V at 50 mA, 1.25 V at 150 mA; IRM max 25 nA at 20 V, 1.0 uA at 75 V, 30 uA at 25 V/150 C, 50 uA at 75 V/150 C; CT max 2.0 pF at 0 V, 1 MHz; trr max 4.0 ns. SOD123: E 2.55-2.85, D 1.40-1.70, He 3.55-3.85, A 1.00-1.35, b 0.52-0.62, L 0.25-0.40 mm. Suggested pad layout: X 0.900, X1 4.050, Y 0.950 mm. Stored in circuit-dev-resources diodes/1n4148w/.",
+      "retained_path": ".circuit-cache/sources/src-1n4148w-7-f-ds/document.pdf"
+    },
+    {
+      "source_id": "src-1n4148w-7-f-jlcpcb",
+      "record_id": "rec-diodes-1n4148w-7-f",
+      "document_title": "JLCPCB part detail C83528",
+      "document_number": "C83528",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C83528",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C83528.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "bdc78c172e3b0b603d72d59bda35ae4fa397ea1fdcef8cd43874d0f2120752a7",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: own record of C83528 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Diodes Incorporated\", \"componentCode\": \"C83528\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"1N4148W-7-F\", \"componentSpecificationEn\": \"SOD-123\", \"overseasStockCount\": 553114}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "1546eabd3d91bd7fd177497b2ca503770438cce36d8fed397a0edd3b696488ee",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-1n4148w-7-f-project",
+      "record_id": "rec-diodes-1n4148w-7-f",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "45c268eb9b4c7bee9b05438c5b17fff9bd225849",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix4/blob/45c268eb9b4c7bee9b05438c5b17fff9bd225849/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "6466aff00ffd47f06226abaf15dfcd96b358bdb9807ef9a6933d740322ab9226",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

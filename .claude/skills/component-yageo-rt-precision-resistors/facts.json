@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-rt0603brd0750kl-manufacturer",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "PROJECT_STATE",
+      "value": "YAGEO",
+      "unit": "NONE",
+      "conditions": "Title block of the series data sheet.",
+      "locator": "Series data sheet, title block (index 0, printed 1)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-orderable-identity",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "RT0603BRD0750KL",
+        "decode": "RT 0603, B = 0.1%, R = paper reel, D = 25 ppm/C, 07 = 7 inch reel, 50K, L default"
+      },
+      "unit": "NONE",
+      "conditions": "Decoded through the series ordering key; the part-specific sheet was not read for this value.",
+      "locator": "Series data sheet, section ORDERING INFORMATION (index 1, printed 2)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-ratings",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "power_W": 0.1,
+        "max_working_V": 75,
+        "max_overload_V": 150,
+        "temp_C": "-55..155"
+      },
+      "unit": "W / V / C",
+      "conditions": "RT0603; power at 70 C.",
+      "locator": "src-rt0603brd0750kl-ds Table 2 RT0603 row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-tolerance-tcr",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "tolerance_pct": 0.1,
+        "tcr_ppm_per_C": 25,
+        "range": "1 Ohm-1 MOhm for 0.1% at 25 ppm/C"
+      },
+      "unit": "% / ppm/C",
+      "conditions": "RT0603 25 ppm/C row, 0.1% column.",
+      "locator": "src-rt0603brd0750kl-ds Table 2 RT0603 +/-25 ppm row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-stability",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "life_1000h_70C_dR": "+/-(0.5% + 0.05 Ohm)",
+        "short_time_overload_dR": "+/-(0.5% + 0.05 Ohm)"
+      },
+      "unit": "NONE",
+      "conditions": "Qualification test limits; larger than the 0.1% initial tolerance.",
+      "locator": "src-rt0603brd0750kl-ds Tests and requirements, Life/Endurance and Short Time Overload rows, physical PDF index 6-7, printed 7-8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-dimensions",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L": "1.60 +/-0.10",
+        "W": "0.80 +/-0.10",
+        "H": "0.45 +/-0.10",
+        "land": "fitted tzdm-mix4:R_0603_1608Metric is the intended land"
+      },
+      "unit": "mm",
+      "conditions": "RT0603.",
+      "locator": "src-rt0603brd0750kl-ds Table 1 RT0603 row, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-resistance",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 50000,
+      "unit": "ohm",
+      "conditions": "nominal resistance from value code 50K",
+      "locator": "Section ORDERING INFORMATION, resistance value field (index 1, printed 2)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-lcsc-identity",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C861451",
+        "manufacturer": "YAGEO",
+        "mpn": "RT0603BRD0750KL",
+        "variant": "listed model RT0603BRD0750KL, brand YAGEO, package 0603; JLCPCB library Extended; stock 164397 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: own record of C861451 in the part detail page",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-application",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-project",
+      "class": "PROJECT_STATE",
+      "value": "Feedback of the sum amplifier and of the output amplifier. With 51 k at the cell inputs the gain at the limit stays between 0.97 and 1.03 with either 2164 chip. Placed as tzdm-mix4-3u: R11, R13.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-procurement",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C861451: 2 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0750kl-mechanical-fit",
+      "record_id": "rec-rt0603brd0750kl",
+      "source_id": "src-rt0603brd0750kl-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-manufacturer",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "PROJECT_STATE",
+      "value": "YAGEO",
+      "unit": "NONE",
+      "conditions": "Title block of the series data sheet.",
+      "locator": "Series data sheet, title block (index 0, printed 1)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-orderable-identity",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "mpn": "RT0603BRD0751KL",
+        "decode": "RT 0603, B = 0.1%, R = paper reel, D = 25 ppm/C, 07 = 7 inch reel, 51K, L default"
+      },
+      "unit": "NONE",
+      "conditions": "Decoded through the series ordering key; the part-specific sheet was not read for this value.",
+      "locator": "Series data sheet, section ORDERING INFORMATION (index 1, printed 2)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-ratings",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "power_W": 0.1,
+        "max_working_V": 75,
+        "max_overload_V": 150,
+        "temp_C": "-55..155"
+      },
+      "unit": "W / V / C",
+      "conditions": "RT0603; power at 70 C.",
+      "locator": "src-rt0603brd0751kl-ds Table 2 RT0603 row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-tolerance-tcr",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "tolerance_pct": 0.1,
+        "tcr_ppm_per_C": 25,
+        "range": "1 Ohm-1 MOhm for 0.1% at 25 ppm/C"
+      },
+      "unit": "% / ppm/C",
+      "conditions": "RT0603 25 ppm/C row, 0.1% column.",
+      "locator": "src-rt0603brd0751kl-ds Table 2 RT0603 +/-25 ppm row, physical PDF index 4, printed 5",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-stability",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "life_1000h_70C_dR": "+/-(0.5% + 0.05 Ohm)",
+        "short_time_overload_dR": "+/-(0.5% + 0.05 Ohm)"
+      },
+      "unit": "NONE",
+      "conditions": "Qualification test limits; larger than the 0.1% initial tolerance.",
+      "locator": "src-rt0603brd0751kl-ds Tests and requirements, Life/Endurance and Short Time Overload rows, physical PDF index 6-7, printed 7-8",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-dimensions",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "PROJECT_STATE",
+      "value": {
+        "L": "1.60 +/-0.10",
+        "W": "0.80 +/-0.10",
+        "H": "0.45 +/-0.10",
+        "land": "fitted tzdm-mix4:R_0603_1608Metric is the intended land"
+      },
+      "unit": "mm",
+      "conditions": "RT0603.",
+      "locator": "src-rt0603brd0751kl-ds Table 1 RT0603 row, physical PDF index 3, printed 4",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-resistance",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-ds",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 51000,
+      "unit": "ohm",
+      "conditions": "nominal resistance from value code 51K",
+      "locator": "Section ORDERING INFORMATION, resistance value field (index 1, printed 2)",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-lcsc-identity",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C861458",
+        "manufacturer": "YAGEO",
+        "mpn": "RT0603BRD0751KL",
+        "variant": "listed model RT0603BRD0751KL, brand YAGEO, package 0603; JLCPCB library Extended; stock 167462 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: own record of C861458 in the part detail page",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-application",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-project",
+      "class": "PROJECT_STATE",
+      "value": "Input of every used 2164 cell and both arms of the -5 V reference. The gain law depends on their ratios, not on their value. Placed as tzdm-mix4-3u: R21, R22, R107, R110, R207, R210, R307, R310, R407, R410, R507, R510.",
+      "unit": "NONE",
+      "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
+      "locator": "Section LINES: every part of this line",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-procurement",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C861458: 12 per module. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-rt0603brd0751kl-mechanical-fit",
+      "record_id": "rec-rt0603brd0751kl",
+      "source_id": "src-rt0603brd0751kl-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

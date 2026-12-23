@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa4197ipwr-capacitive-load",
+      "record_ids": [
+        "rec-opa4197ipwr"
+      ],
+      "fact_ids": [
+        "fact-opa4197ipwr-output-swing"
+      ],
+      "conditions": "The output amplifier takes its DC feedback from the jack, behind 1 k, and its fast feedback through 47 pF from its own output. The simulated phase margin with cables up to 10 nF is in hardware/shared/sim/results.json.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

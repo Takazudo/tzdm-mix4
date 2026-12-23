@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-1n4148w-7-f",
+      "record_id": "rec-diodes-1n4148w-7-f",
+      "symbol": "1N4148W",
+      "footprint": "SOD-123",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "K",
+          "footprint_pad": "1",
+          "function": "cathode",
+          "net": "D101: SERVO1_K, D201: SERVO2_K, D301: SERVO3_K, D401: SERVO4_K, D501: SERVO5_K"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "A",
+          "footprint_pad": "2",
+          "function": "anode",
+          "net": "D101: SERVO1, D201: SERVO2, D301: SERVO3, D401: SERVO4, D501: SERVO5"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    }
+  ]
+}

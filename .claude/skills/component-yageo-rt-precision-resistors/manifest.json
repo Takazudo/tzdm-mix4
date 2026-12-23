@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "skill": "component-yageo-rt-precision-resistors",
+  "records": [
+    {
+      "record_id": "rec-rt0603brd0750kl",
+      "line_id": "line-rt0603brd0750kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RT0603BRD0750KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861451",
+      "package": "0603",
+      "source_ids": [
+        "src-rt0603brd0750kl-ds",
+        "src-rt0603brd0750kl-jlcpcb",
+        "src-rt0603brd0750kl-project"
+      ],
+      "fact_ids": [
+        "fact-rt0603brd0750kl-manufacturer",
+        "fact-rt0603brd0750kl-orderable-identity",
+        "fact-rt0603brd0750kl-ratings",
+        "fact-rt0603brd0750kl-tolerance-tcr",
+        "fact-rt0603brd0750kl-stability",
+        "fact-rt0603brd0750kl-dimensions",
+        "fact-rt0603brd0750kl-resistance",
+        "fact-rt0603brd0750kl-lcsc-identity",
+        "fact-rt0603brd0750kl-application",
+        "fact-rt0603brd0750kl-procurement",
+        "fact-rt0603brd0750kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    },
+    {
+      "record_id": "rec-rt0603brd0751kl",
+      "line_id": "line-rt0603brd0751kl",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "RT0603BRD0751KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C861458",
+      "package": "0603",
+      "source_ids": [
+        "src-rt0603brd0751kl-ds",
+        "src-rt0603brd0751kl-jlcpcb",
+        "src-rt0603brd0751kl-project"
+      ],
+      "fact_ids": [
+        "fact-rt0603brd0751kl-manufacturer",
+        "fact-rt0603brd0751kl-orderable-identity",
+        "fact-rt0603brd0751kl-ratings",
+        "fact-rt0603brd0751kl-tolerance-tcr",
+        "fact-rt0603brd0751kl-stability",
+        "fact-rt0603brd0751kl-dimensions",
+        "fact-rt0603brd0751kl-resistance",
+        "fact-rt0603brd0751kl-lcsc-identity",
+        "fact-rt0603brd0751kl-application",
+        "fact-rt0603brd0751kl-procurement",
+        "fact-rt0603brd0751kl-mechanical-fit"
+      ],
+      "interaction_ids": [],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rt0603brd0750kl",
+      "record_id": "rec-rt0603brd0750kl",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD0750KL"
+        ],
+        "lcsc": [
+          "C861451"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "50 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD0750KL pinout",
+        "review the 50 k 0.1 % resistor RT0603BRD0750KL",
+        "audit C861451"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    },
+    {
+      "route_id": "route-rt0603brd0751kl",
+      "record_id": "rec-rt0603brd0751kl",
+      "aliases": {
+        "mpn": [
+          "RT0603BRD0751KL"
+        ],
+        "lcsc": [
+          "C861458"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "51 k 0.1 % resistor"
+        ]
+      },
+      "positive": [
+        "check RT0603BRD0751KL pinout",
+        "review the 51 k 0.1 % resistor RT0603BRD0751KL",
+        "audit C861458"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}

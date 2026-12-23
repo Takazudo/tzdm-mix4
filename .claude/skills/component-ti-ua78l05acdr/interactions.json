@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ua78l05acdr-load",
+      "record_ids": [
+        "rec-ua78l05acdr"
+      ],
+      "fact_ids": [
+        "fact-ua78l05acdr-input-recommended",
+        "fact-ua78l05acdr-output-voltage",
+        "fact-ua78l05acdr-thermal"
+      ],
+      "conditions": "The load is 0.86 mA in simulation. LEVEL does not depend on this voltage, because the pots and the reference cells follow it together. The scale of a CV does: it follows the output voltage tolerance.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

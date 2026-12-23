@@ -1,0 +1,67 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files and simulations. There are no bench measurements and no fit results.
+
+## The circuit meets all simulation limits
+
+`python3 hardware/shared/sim/run.py` simulates the circuit in ngspice 42, with the figures of the SSI2164 and of the V2164:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| Gain against LEVEL + depth × CV, equal parts | within 0.5 % of full scale | 0.001 % |
+| The same with tolerances | reported | 2.1 % worst case; the scale of a CV also follows the +5 V supply, ±4 % |
+| Gain at full LEVEL and far beyond, each amplifier | 0.97 to 1.03 | 0.971 to 1.025 |
+| Silence: LEVEL at zero with 1 % end resistance, or CV below zero | 80 dB or more | 96 dB |
+| CV depth | full range at both ends, 0.01 or less at the electrical centre | full range; 0.000 with equal parts, 0.011 with 1 % resistors |
+| Phase margin of the servo, 48 cases | 45 degrees or more | 69 degrees |
+| Phase margin of sum, output with 0 to 10 nF, CV depth and −5 V | 45 degrees or more | 71 degrees |
+| CV steps over the full range | 90 % within 100 µs, gain below 1.1 | 24 µs, 1.026 |
+| Ramp of 10 ms from silence | follows within 1 ms | 0.44 ms, first jump 1.6 % |
+| DC at OUT, all offsets in the worst direction | 40 mV or less | 38 mV (SSI2164), 13 mV (V2164) |
+| Response at 20 kHz | within 1 dB | −0.8 dB |
+| Noise at OUT, everything open | 150 µV RMS or less | 65 µV |
+| CLIP lamp, both polarities, 11.4 to 12.6 V bus | 85 to 95 % of the supply | 88.7 to 92.9 % |
+| OUT shorted | output resistor below 0.25 W | 0.13 W |
+| ±12 V on every input, module on or off | inside the ratings of all pins | 1.2 mA into an op amp, 0.24 mA into a cell |
+| Supply current, from data sheet maxima | 70 mA or less | 55 mA and 51 mA |
+
+What the numbers do not cover:
+
+- **A small step takes longer.** From silence to a CV of 0.5 V, 90 % takes 109 µs.
+- **The 2164 model is ours.** No maker's model was used. It is written from data sheet figures and has no distortion or crosstalk.
+- **The offsets have no printed limit.** Both makers list them as typical. If they add at random, DC at OUT is 17 mV (SSI2164) or 6 mV (V2164).
+- **The op amps are a simple 10 MHz model**, except the amplifier under test in the phase margin of the signal loops, which uses the model of Texas Instruments. With that model in every place the simulator finds no operating point.
+- **Noise with all LEVEL at zero** is 29 µV by a cautious count, because the makers list no figure for a closed cell.
+
+`sim/plots.py` draws the curves on the [architecture page](/docs/architecture/) from the same circuit. `run.py --check` confirms offline that the recorded results belong to the current circuit.
+
+## The schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding |
+| Netlist | The whole circuit is traced from the jacks and the header by data sheet pin numbers, with every value, diode direction, pot direction, supply and unused pin |
+
+52 deliberately broken copies must be rejected, such as swapped servo inputs, a reversed diode, two cells of different chips in one amplifier or a pot that turns the wrong way.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Board and panel: not made yet
+
+The checks of the board follow with the layout.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Levels, DC, thump, crosstalk, distortion, noise, supply current, power-on | No board exists |
+| Matching of the two cells in real chips | No chip measured |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel, knob and power cable fit | No board exists |

@@ -1,0 +1,32 @@
+---
+title: "Four-input mixer"
+description: "Four-input mixer with voltage control for Eurorack 3U, 10HP. Digital design on physical hold."
+sidebar_position: 1
+---
+
+Takazudo Modular (tzdm) mixer. It adds four signals, and a voltage can turn each of them up and down. A fifth control does the same for the whole mix.
+
+**The circuit is designed and passes its digital checks. The board is the next step.** Nothing is ordered, built or measured.
+
+## Every channel has its own CV
+
+| Row | Jack | Jack | Knob | Knob |
+| --- | --- | --- | --- | --- |
+| 1 to 4 | IN 1 to 4 | CV 1 to 4 | LEVEL 1 to 4 | CV depth 1 to 4 |
+| 5 | OUT | MASTER CV | MASTER LEVEL | MASTER CV depth |
+
+- **LEVEL** sets how loud the channel is without a CV.
+- **CV depth** adds the CV when turned right, ignores it in the middle, and subtracts it when turned left.
+- The two together never go below silence or above full volume. No channel inverts.
+- The red **CLIP** lamp lights when the sum of the channels is too loud.
+
+| | |
+| --- | --- |
+| Format | Eurorack 3U, 10HP, one board |
+| Full volume | Gain 1: a channel comes out as loud as it went in |
+| CV range | 5 V at full depth goes from silence to full volume |
+| Coupling | DC from every input to OUT, so it also mixes control voltages |
+| Trimmers | None |
+| Power | 10-pin shrouded header, ±12 V |
+
+[How to use it](/docs/project/how-to-use/) has patches and the power cable. The [architecture](/docs/architecture/) explains the circuit. [Next actions](/docs/project/next-actions/) lists what holds a prototype order.
