@@ -1,0 +1,101 @@
+---
+title: "Linear 2164 amplifier"
+description: "A voltage-controlled amplifier with a straight-line law, an exact stop at gain 1 and no trimmers: law, limits, weaknesses and files to copy."
+sidebar_position: 2
+---
+
+This block turns a sum of control voltages into the gain of a signal. The mixer uses it five times. Other modules can copy it.
+
+**It is simulated, not built.** The results belong to the values of this module. Another module has to repeat them for its own.
+
+## One cell measures, its twin does the work
+
+The 2164 is a chip with four current amplifiers. Its gain follows the control voltage in decibels: 0 V is gain 1, and every 33 mV more is 1 dB less. A mixer needs a straight line instead.
+
+```mermaid
+flowchart TB
+  C["Control voltages, 46.4 kΩ each"] --> S["Node S, held at 0 V"]
+  R["−5 V through 51 kΩ"] --> X["Reference cell"] --> S
+  S --> Q["Servo op amp"] --> D["Diode, 4.7 kΩ"] --> VC["Control voltage VC"]
+  VC --> X
+  VC --> Y["Audio cell"]
+  I["Signal, 51 kΩ"] --> Y --> O["Current output"]
+```
+
+1. The control voltages push a current into the node S.
+2. The reference cell takes a current of 98 µA times its gain out of the same node.
+3. The servo changes VC until both currents are equal. The gain of the reference cell is then exactly what was asked for.
+4. The audio cell is on the same chip and gets the same VC, so it has the same gain.
+
+The decibel law and its change with temperature cancel, because both cells share them.
+
+## The limits need no adjustment
+
+| Limit | How it works |
+| --- | --- |
+| Gain 1 | The diode lets the servo push VC up only. When more than 1 is asked for, the diode blocks, the resistors inside the control pins hold VC at 0 V, and 0 V is gain 1 |
+| Silence | A negative sum drives VC to its highest value. 4.7 kΩ and the control pins limit that to about 5.9 V with an SSI2164 and less with a V2164 |
+| Safe zero | 3.32 MΩ to −5 V takes 1.5 µA. A pot that does not quite reach 0 V is still silent |
+| Node S at a limit | Two diodes hold it within ±0.6 V, so the servo comes back quickly |
+
+## Law
+
+**Gain = (sum of control voltages ÷ 46.4 kΩ − 1.5 µA) × 0.51 kΩ/V**, then limited to 0 and 1. One input reaches gain 1 at 4.85 V. The gain is a current ratio: it becomes a voltage gain with a 50 kΩ feedback resistor in the op amp behind the cell, and that op amp inverts.
+
+Why 51 kΩ in and 50 kΩ back: the SSI2164 has typically 0.30 dB of gain at 0 V, the V2164 lists none. The small loss between them keeps both chips between 0.97 and 1.03.
+
+## Results
+
+| Gate | SSI2164 | V2164 |
+| --- | --- | --- |
+| Error of the law, equal parts | 0.001 % of full scale | the same |
+| Error with 1 % resistors and typical matching, worst case | 2.1 % | 2.1 % |
+| Gain at the limit, over tolerances | 1.000 to 1.025 | 0.971 to 0.990 |
+| Signal left at zero | −96 dB; the model itself stops at −100 dB | the same |
+| Phase margin of the servo, worst of 48 cases | 69 degrees for both chips | |
+| Full CV step, 90 % settled | 24 µs or less | the same |
+| Slow ramp from silence | follows after 0.44 ms | the same |
+| DC change at the output for a full CV step | 1.3 mV typical | 2.5 mV typical, 14 mV at the limit |
+
+## Known weaknesses
+
+- **It starts late from silence.** VC first has to come down from its highest value. A slow opening therefore starts about 0.4 ms late, with a jump to about 1.6 % of full volume.
+- **Offset current.** Each cell adds up to 150 nA (SSI2164) or 50 nA (V2164), listed as typical figures without a limit. That is 7.5 or 2.5 mV for each cell into 50 kΩ.
+- **Two cells for one amplifier.** One chip gives two amplifiers.
+- **High VC with the SSI2164.** The maker draws its curves up to 3.3 V. The 5.9 V here is inside the rating of the pin, but the DC behaviour there is a bench question.
+- **The matching decides the accuracy.** The SSI2164 lists 0.07 dB between channels as typical, without a limit. Use two cells of the same chip only.
+- **No maker's model.** The simulation uses a model written from data sheet figures. It has no distortion.
+- **S is a sensitive node.** Keep its tracks short and away from outputs.
+
+## Compared with the LM13700 cell
+
+[tzdm-fold](https://github.com/Takazudo/tzdm-fold/blob/08468df1ee8063594f6f6f1f387c84a9983dadca/doc/src/content/docs/architecture/amplifier-cell.mdx) has the other amplifier of this series.
+
+| | This block | LM13700 cell |
+| --- | --- | --- |
+| Output shift when the CV steps | a few mV | about 0.3 V typical in the wavefolder |
+| Trimmers | none | two |
+| Stop at the top | gain 1, exact | a current that follows the supply |
+| Assembly | the chip is soldered by hand | from JLCPCB stock |
+
+Take this one for a clean signal path. Take the LM13700 where a thump does not matter and the board has to come assembled.
+
+## Files to take
+
+| What | Where |
+| --- | --- |
+| Circuit | `amplifier()`, `cell_input()` and, for a CV depth knob, `cv_depth()` in `hardware/shared/gen/spec.py`, with the `VCA` pin table |
+| Netlist check | `_amplifier()`, `_cell_input()` and `_depth()` in `hardware/shared/gen/verify.py`, with the deliberate faults |
+| Simulation | `CHIPS`, `deck()` and the gates `gain_law`, `limit_one`, `silence`, `servo_loop`, `steps`, `ramp` and `dc_offset` in `hardware/shared/sim/run.py` |
+| Symbol, footprint, package model | `SSI2164` and `SOIC-16_3.9x9.9mm_P1.27mm` in `hardware/shared/lib/` |
+| Part evidence | `component-soundsemi-ssi2164s-tu` and `component-coolaudio-v2164d` under `.claude/skills/` |
+
+Keep these relations when you change values:
+
+- The reference resistor and the resistor of the signal input are equal.
+- One full control voltage asks for a little more than gain 1: 46.4 kΩ against 51 kΩ here.
+- Nothing else may pull at VC, or gain 1 is no longer exact.
+- Every used cell input needs 499 Ω and 560 pF to ground at the chip.
+- Ground the inputs and outputs of unused cells. Do the same with their control pins.
+- Keep 100 pF at the servo. 330 pF makes the late start about three times longer.
+- Keep the diode from ground to the −12 V rail when a V2164 may be fitted.

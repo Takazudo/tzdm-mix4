@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-lm393bipwr-ds",
+      "record_id": "rec-lm393bipwr",
+      "document_title": "LM393B, LM2903B, LM193, LM293, LM393 and LM2903 Dual Comparators",
+      "document_number": "SLCS005AH",
+      "revision": "AH",
+      "document_date": "April 2025",
+      "authoritative_url": "https://www.ti.com/lit/ds/symlink/lm393b.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-17",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "2efbb8b0b19e558c85ccae12984a631d20386e3ffac3905fbf400de86c872066",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 2,
+      "printed_page_label": "3",
+      "locator": "Section 4 Pin Configuration and Functions, Figure 4-1 and Table 4-1 Pin Functions (SOIC, VSSOP, PDIP, SO, DDF and TSSOP column)",
+      "evidence_extract": "Revision AH (April 2025); differs from the AE-era bytes retained by zudo-osc-hole-field, re-inspected. 1OUT 1, 1IN- 2, 1IN+ 3, GND 4, 2IN+ 5, 2IN- 6, 2OUT 7, VCC 8 for the PW package."
+    },
+    {
+      "source_id": "src-lm393bipwr-jlcpcb",
+      "record_id": "rec-lm393bipwr",
+      "document_title": "JLCPCB part detail C2869777",
+      "document_number": "C2869777",
+      "revision": "live listing read 2026-12-23",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://jlcpcb.com/partdetail/C2869777",
+      "alternate_authoritative_url": "https://www.lcsc.com/product-detail/C2869777.html",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "349c935f30b28f2ee6259cd4b72a13c8eed729d939255b7682576c3c58b78e46",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "web listing",
+      "locator": "Section: own record of C2869777 in the part detail page, fields componentModelEn, componentBrandEn, componentSpecificationEn, componentLibraryType, overseasStockCount",
+      "evidence_extract": "{\"componentBrandEn\": \"Texas Instruments\", \"componentCode\": \"C2869777\", \"componentLibraryType\": \"expand\", \"componentModelEn\": \"LM393BIPWR\", \"componentSpecificationEn\": \"TSSOP-8\", \"overseasStockCount\": 2339}",
+      "refresh_policy": "VOLATILE-HTML",
+      "identity_extract_sha256": "bd7d252df04d625151d10ad95abd4b9d28dbd9c32bfc5056bf60c9eb38760013",
+      "refresh_note": "The listing is not deterministic across time: stock changes. The SHA-256 covers the extract above, not a page; the identity hash covers the canonical identity value recorded with it."
+    },
+    {
+      "source_id": "src-lm393bipwr-project",
+      "record_id": "rec-lm393bipwr",
+      "document_title": "Mixer circuit specification (single maintained circuit source)",
+      "document_number": "hardware/shared/gen/spec.py",
+      "revision": "45c268eb9b4c7bee9b05438c5b17fff9bd225849",
+      "document_date": "2026-12-23",
+      "authoritative_url": "https://github.com/Takazudo/tzdm-mix4/blob/45c268eb9b4c7bee9b05438c5b17fff9bd225849/hardware/shared/gen/spec.py",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-23",
+      "authority_class": "PROJECT_GENERATOR",
+      "sha256": "6466aff00ffd47f06226abaf15dfcd96b358bdb9807ef9a6933d740322ab9226",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "not paginated",
+      "locator": "Section LINES and sheet functions; hardware/shared/gen/verify.py compares them with kicad-cli 10.0.9 netlist exports",
+      "evidence_extract": "The only maintained electrical source of the module: orderable lines, placements and nets."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+---
+title: "Decisions"
+description: "Accepted choices for the four-input mixer, their reasons, and what changed from the original draft."
+sidebar_position: 1
+---
+
+## Function
+
+| Decision | Reason |
+| --- | --- |
+| A CV input and a CV depth knob on every channel | Owner's decision |
+| Gain = LEVEL + depth × CV, limited to 0 and 1. No inversion | Owner's decision. The other mixer of the series, tzdm-mix5, inverts |
+| The master works like a channel | One rule to learn, one circuit to check |
+| DC-coupled from input to output | The module also mixes and scales control voltages |
+| CLIP lamp before MASTER LEVEL | It shows where the signal is really cut off |
+| No click in the middle of CV depth | The part has none, and its electrical middle is not exactly the mechanical one |
+
+## Circuit
+
+| Decision | Reason |
+| --- | --- |
+| 2164 chips, not the LM13700 | A CV step moves the output by a few mV instead of about 0.3 V, and no trimmers are needed. See the [amplifier page](/docs/architecture/linear-amplifier/#compared-with-the-lm13700-cell) |
+| A second cell as a reference | The 2164 follows decibels. The servo turns that into the straight line that LEVEL + CV needs |
+| 100 kΩ pots | The data sheet allows 1 % end resistance here. With 10 kΩ pots it would be 5 %, and LEVEL would not reach silence |
+| No trimmers | The limit of 40 mV of DC is met without them, although closely: 38.2 mV if every offset pulls the same way |
+
+## Values that the simulation and the data sheets changed
+
+| Part | First value | Now | Reason |
+| --- | --- | --- | --- |
+| Signal and reference input of each amplifier | 49.9 kΩ 1 % | 51 kΩ 0.1 % | The SSI2164 has 0.30 dB of gain at 0 V. This keeps the full gain of both chips between 0.97 and 1.03 |
+| Feedback of sum and output | 49.9 kΩ 1 % | 50 kΩ 0.1 % | The same |
+| Diode from ground to −12 V | none | SS14 | The V2164 data sheet warns of damage when the negative supply is missing |
+| Clamp at the servo input | BAV99, or BAT54S if needed | BAV99 | The cell may see ±0.6 V. The leakage of a BAT54S would spoil the 1.5 µA that keeps zero silent |
+
+## Form
+
+| Decision | Reason |
+| --- | --- |
+| 3U, 10HP, one board | Four columns of jacks and knobs in five rows. 12HP would only add finger room |
+| Shrouded power header | The board has room, and a shroud stops a shifted cable |
+| Jacks left, knobs right | Hanging cables stay off the knobs |
+| 2164 chips soldered by hand | Neither version was in JLCPCB stock |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panel without artwork | The panel design is planned separately, across several modules |
+
+## What changed from the original draft
+
+The function comes from the four-channel mixer in [zudo-osc-hole-field](https://github.com/Takazudo/zudo-osc-hole-field/blob/f0d2a768dd39ee04a81b7d758b6b84bf25c6390f/doc/src/content/docs/architecture/osc-block-mix4.mdx), a paused design that was never built. The circuit is new.
+
+| Original | Here |
+| --- | --- |
+| One CV for the whole mix | A CV for each channel and for the master |
+| Channel knobs from −1 to +1 | LEVEL from 0 to 1 |
+| Each channel at half level in the sum | Full level |
+| LM13700 with trimmers for gain and offset | 2164 without trimmers |
+| Protection switch at every input | The input resistors limit the current |
+| Level lamps at the jacks | One CLIP lamp |

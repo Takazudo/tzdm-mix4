@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "skill": "component-diodes-1n4148w-7-f",
+  "records": [
+    {
+      "record_id": "rec-diodes-1n4148w-7-f",
+      "line_id": "line-1n4148w-7-f",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "1N4148W-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C83528",
+      "package": "SOD-123",
+      "source_ids": [
+        "src-1n4148w-7-f-ds",
+        "src-1n4148w-7-f-jlcpcb",
+        "src-1n4148w-7-f-project"
+      ],
+      "fact_ids": [
+        "fact-1n4148w-7-f-manufacturer",
+        "fact-1n4148w-7-f-orderable-identity",
+        "fact-1n4148w-7-f-limits",
+        "fact-1n4148w-7-f-vf",
+        "fact-1n4148w-7-f-ir-ct",
+        "fact-1n4148w-7-f-pinout",
+        "fact-1n4148w-7-f-package-land",
+        "fact-1n4148w-7-f-lcsc-identity",
+        "fact-1n4148w-7-f-application",
+        "fact-1n4148w-7-f-procurement",
+        "fact-1n4148w-7-f-mechanical-fit"
+      ],
+      "interaction_ids": [
+        "int-1n4148w-7-f-leakage"
+      ],
+      "open_domains": [
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

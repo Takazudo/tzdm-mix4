@@ -1,0 +1,101 @@
+---
+title: "Architecture"
+description: "Signal path, control path, nets and supplies of the four-input mixer."
+sidebar_position: 1
+---
+
+## Four amplifiers, one sum, one more amplifier
+
+```mermaid
+flowchart TB
+  I1((IN 1)) --> A1["Amplifier 1"]
+  I2((IN 2)) --> A2["Amplifier 2"]
+  I3((IN 3)) --> A3["Amplifier 3"]
+  I4((IN 4)) --> A4["Amplifier 4"]
+  A1 & A2 & A3 & A4 --> S["Sum"]
+  S --> M["Master amplifier"] --> O["Output"] --> R["1 kΩ"] --> OUT((OUT))
+  S --> C["CLIP lamp"]
+```
+
+All five amplifiers are equal, and each has its own knobs and CV:
+
+```mermaid
+flowchart LR
+  CV((CV)) --> D["CV depth, -1 to +1"] --> N["LEVEL + depth x CV"]
+  L["LEVEL knob"] --> N
+  N --> V["Servo"] --> G["Gain, 0 to 1"]
+```
+
+The [linear 2164 amplifier](/docs/architecture/linear-amplifier/) page explains the servo. The sum and the output amplifier each invert the signal, so OUT has the polarity of the inputs.
+
+![Gain of one channel against its control voltage: a straight line from 0 to 1, flat below and above](/simulation/gain.svg)
+
+![Gain of a channel while an envelope opens and closes it](/simulation/envelopes.svg)
+
+Both pictures are simulated, not measured.
+
+## Values
+
+| Block | Values |
+| --- | --- |
+| CV depth | 100 kΩ pot between the CV and ground, two 100 kΩ resistors, 22 pF. Gain 2w − 1 for the pot position w |
+| Amplifier input | 51 kΩ 0.1 %, with 499 Ω and 560 pF to ground at the chip |
+| Sum | 50 kΩ 0.1 % and 47 pF |
+| Output | 50 kΩ 0.1 % from the OUT jack, 47 pF from the op amp, 1 kΩ to the jack |
+| CLIP lamp | Lights when the sum is beyond 90.5 % of either supply. Its current of about 2.7 mA goes from rail to rail, not through the signal ground |
+| −5 V | +5 V inverted by an op amp with two 51 kΩ 0.1 % resistors |
+
+The output takes its feedback from the jack side of the 1 kΩ resistor, so a load does not lower the level.
+
+## Chips
+
+| Chip | Use |
+| --- | --- |
+| U1 | Amplifiers 1 and 2 |
+| U2 | Amplifiers 3 and 4 |
+| U3 | Master amplifier; two cells are unused and grounded |
+| U4, U5 | CV depth and servo of channels 1 to 4 |
+| U6 | CV depth and servo of the master, sum, output |
+| U7 | −5 V; the second half is parked |
+| U8 | CLIP lamp |
+| U9 | +5 V |
+
+## Nets
+
+`n` is 1 to 4 for the channels and 5 for the master.
+
+| Net | Pins | Note |
+| --- | --- | --- |
+| `IN1` to `IN4` | Tip of J1 to J4, one 51 kΩ resistor | Nothing else touches the jack |
+| `CVn` | Tip of J6 to J10, clockwise end of the depth pot, one 100 kΩ resistor | |
+| `CVDn` | Output of the CV depth op amp | (2w − 1) × CV |
+| `LEVELn` | Wiper of RV1 to RV5 | 0 to 5 V |
+| `Sn` | Servo input, output of the reference cell, clamp diodes, both 46.4 kΩ resistors, 3.32 MΩ, 100 pF | Summing node of the control, held at 0 V. High impedance |
+| `VCn` | Control pins of both cells | 0 V is full volume, more is quieter |
+| `REFn`, `AUDIOn` | Current inputs of the two cells | Held at 0 V by the chip |
+| `MIX` | Output pins of the four audio cells (U1.5, U1.12, U2.5, U2.12), U6.9 | Shared summing node of the audio |
+| `SUM` | U6.8 | The mix, inverted, before MASTER LEVEL |
+| `MOUT` | Output of the master audio cell, U6.13 | Summing node of the output |
+| `OUT` | J5 tip, 1 kΩ, output feedback | |
+| `VCC`, `VEE` | Supply pins | Rails behind the diodes and fuses |
+| `+5V`, `-5V` | U9.1, U7.1 | For the LEVEL pots and the references |
+| none | MODE pin of U1 to U3, U9.4, U9.5, switch contact of J5 | Explicit no-connects. MODE open is class AB |
+
+The switch contacts of all other jacks go to ground, so an input without a plug reads 0 V. `hardware/shared/gen/spec.py` is the complete list.
+
+## Power entry and references
+
+```mermaid
+flowchart TB
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+  VCC --> R1["100 Ω, 1 µF"] --> U9["UA78L05A"] --> V5["+5 V, 10 µF"] --> U7["Inverter"] --> N5["−5 V"]
+```
+
+| | +12 V | −12 V |
+| --- | --- | --- |
+| Current, from data sheet maxima | 55 mA | 51 mA |
+
+- The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C.
+- The diodes in the rails block a reversed power cable.
+- A third SS14 between `VEE` and ground protects a V2164. Its data sheet warns that the chip can be destroyed when +12 V is present and −12 V is missing.

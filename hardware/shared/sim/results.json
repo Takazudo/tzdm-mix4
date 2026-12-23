@@ -1,0 +1,232 @@
+{
+ "circuit_sha256": "e0eb9313704cdf54c12f5907c2ad2f141064a1fb669ffad48310e6905b93ae37",
+ "models": [
+  {
+   "part": "OPA4197IPWR and OPA2197IDR (the model covers OPAx197)",
+   "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+   "url": "https://www.ti.com/lit/zip/SBOMA34",
+   "sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5"
+  },
+  {
+   "part": "SSI2164 and V2164",
+   "title": "Behavioural cell written from the data sheets in sim/run.py; not a maker's model"
+  }
+ ],
+ "conditions": "Digital simulation; nothing was measured. The op amps are a simple 10 MHz model except in the phase margin gates, where the amplifier under test uses the TI model. The diodes are fits to the data sheets.",
+ "gates": {
+  "gain_law": {
+   "limit": "gain follows LEVEL + depth x CV within 0.5 % of full scale between 0.02 and 0.98, nominal parts, all five amplifiers; the tolerance is reported",
+   "status": "PASS",
+   "found": {
+    "largest error, % of full scale": 0.001,
+    "worst case of resistors and matching, % of full scale": {
+     "SSI2164": 2.06,
+     "V2164": 2.06
+    },
+    "+5 V tolerance": "LEVEL is ratiometric; the scale of a CV follows the regulator, +/-4 % at 25 C"
+   }
+  },
+  "limit_one": {
+   "limit": "0.97 to 1.03 per amplifier at full LEVEL and far above the limit, over tolerances and 1 % pot end resistance",
+   "status": "PASS",
+   "found": {
+    "per amplifier, lowest and highest": {
+     "SSI2164": [
+      1.0,
+      1.0254
+     ],
+     "V2164": [
+      0.9707,
+      0.9904
+     ]
+    },
+    "IN to OUT with everything open, nominal parts": {
+     "SSI2164": 1.0305,
+     "V2164": 0.9614
+    },
+    "control voltage at the limit, mV": 1.35
+   }
+  },
+  "silence": {
+   "limit": "80 dB or more below full with LEVEL at zero (1 % end resistance, depth centred) and with a CV that pulls below zero",
+   "status": "PASS",
+   "found": {
+    "LEVEL at zero, dB": -96.5,
+    "CV below zero, dB": -96.8,
+    "note": "the model has a floor of -100 dB, the listed maximum attenuation; stray coupling is not in it"
+   }
+  },
+  "depth": {
+   "limit": "5 V of CV covers the full range at both ends of the depth knob; 0.01 or less of gain at its electrical centre",
+   "status": "PASS",
+   "found": {
+    "depth right, gain at 0 and 5 V": [
+     1e-05,
+     0.981
+    ],
+    "depth left, LEVEL full, gain at 0 and 5 V": [
+     0.981,
+     1e-05
+    ],
+    "change at the centre": 0.0,
+    "change at the centre with 1 % resistors, by calculation": 0.0108
+   }
+  },
+  "servo_loop": {
+   "limit": "45 degrees or more around the servo: 5 to 60 pF at the summing node, gain 0.002 to 0.99, both chips, cell bandwidth 500 and 250 kHz",
+   "status": "PASS",
+   "found": {
+    "lowest, degrees": 69.3,
+    "at": "V2164, 500 kHz, 5 pF, gain 0.99",
+    "highest, degrees": 76.8,
+    "cases": 48
+   }
+  },
+  "signal_loops": {
+   "limit": "45 degrees or more around the sum, output (0 to 10 nF), CV depth and -5 V amplifiers; the amplifier under test uses the TI model",
+   "status": "PASS",
+   "found": {
+    "sum": 73.3,
+    "CV depth, knob at 0%": 71.3,
+    "CV depth, knob at 50%": 73.9,
+    "CV depth, knob at 100%": 71.3,
+    "-5 V reference": 71.3,
+    "output, 0 nF": 71.0,
+    "output, 0.1 nF": 75.4,
+    "output, 1 nF": 75.9,
+    "output, 10 nF": 75.9,
+    "output into 1 k": 73.1
+   }
+  },
+  "steps": {
+   "limit": "CV steps over the whole range, also from far below and above it, settle to 90 % within 100 us; the step 0 to 0.5 V is reported; gain never above 1.1, no oscillation",
+   "status": "PASS",
+   "found": {
+    "0 to 5 V, 90 % and 99 %, us": [
+     16.1,
+     21.1
+    ],
+    "5 to 0 V, 90 % and 99 %, us": [
+     23.9,
+     83.4
+    ],
+    "-5 to 10 V, 90 % and 99 %, us": [
+     10.8,
+     17.4
+    ],
+    "10 to -5 V, 90 % and 99 %, us": [
+     12.6,
+     18.0
+    ],
+    "0 to 0.5 V, 90 % and 99 %, us": [
+     109.2,
+     128.2
+    ],
+    "highest gain": 1.026,
+    "lowest gain": 0.0
+   }
+  },
+  "ramp": {
+   "limit": "a ramp of 0 to 5 V in 10 ms from silence is followed within 1 ms; the jump at the start is reported",
+   "status": "PASS",
+   "found": {
+    "SSI2164": {
+     "follows after, ms": 0.44,
+     "largest jump of gain within 20 us": 0.0162
+    },
+    "V2164": {
+     "follows after, ms": 0.44,
+     "largest jump of gain within 20 us": 0.0102
+    }
+   }
+  },
+  "dc_offset": {
+   "limit": "40 mV or less at OUT, inputs grounded, everything open, with every offset at its listed value in the worst direction",
+   "status": "PASS",
+   "found": {
+    "worst direction, mV": {
+     "SSI2164": 38.2,
+     "V2164": 12.5
+    },
+    "random sum of the five cells, mV": {
+     "SSI2164": 16.8,
+     "V2164": 5.6
+    },
+    "change for a full CV step, per channel, mV": {
+     "SSI2164, typical (-60 dB of 0.775 V)": 1.29,
+     "V2164, typical": 2.5,
+     "V2164, limit": 14.2
+    },
+    "note": "neither maker prints a limit for the output offset current: 150 nA and 50 nA are listed as typical"
+   }
+  },
+  "response": {
+   "limit": "within 1 dB of 1 kHz at 20 kHz, IN to OUT with everything open",
+   "status": "PASS",
+   "found": {
+    "at 20 kHz, dB": -0.76,
+    "cell bandwidth halved, dB": -0.8
+   }
+  },
+  "noise": {
+   "limit": "150 uV RMS or less at OUT with everything open, 20 Hz to 20 kHz, inputs grounded; all LEVEL at zero is reported",
+   "status": "PASS",
+   "found": {
+    "everything open, uV": {
+     "SSI2164": 64.8,
+     "V2164": 56.4
+    },
+    "channels at zero, master open, uV": {
+     "SSI2164": 64.3,
+     "V2164": 55.9
+    },
+    "all LEVEL at zero, uV": {
+     "SSI2164": 28.8,
+     "V2164": 25.8
+    },
+    "note": "a closed cell is counted with its noise at unity gain, because the makers list no other value; that is cautious"
+   }
+  },
+  "lamp": {
+   "limit": "the clip lamp lights when SUM is between 85 and 95 % of the op amp supply, both polarities, 11.4 to 12.6 V bus",
+   "status": "PASS",
+   "found": {
+    "share of the supply, nominal, %": 90.7,
+    "with tolerances, %": [
+     88.7,
+     92.9
+    ],
+    "lamp current, mA": [
+     2.49,
+     2.78
+    ]
+   }
+  },
+  "faults": {
+   "limit": "OUT shorted and 12 V on every input, module on and off: every part inside its ratings",
+   "status": "PASS",
+   "found": {
+    "OUT short, mA": 11.5,
+    "output resistor, mW": 133,
+    "control pin, highest and lowest V": [
+     5.85,
+     -0.0001
+    ],
+    "cell output, largest V": 0.54,
+    "into an op amp input, module off, mA": 1.2,
+    "into a cell input, mA": 0.24
+   }
+  },
+  "supply_current": {
+   "limit": "70 mA or less per rail by data sheet maxima, below the 120 mA hold current of the fuse at 50 C",
+   "status": "PASS",
+   "found": {
+    "+12 V, mA": 55.4,
+    "-12 V, mA": 50.8,
+    "load of +5 V, mA": 0.86,
+    "fuse and Schottky at the highest fuse resistance, V": 0.6,
+    "note": "without signal and load current; OUT shorted adds up to 12 mA to one rail"
+   }
+  }
+ }
+}

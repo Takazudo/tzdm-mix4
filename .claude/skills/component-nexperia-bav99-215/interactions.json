@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-bav99-215-leakage",
+      "record_ids": [
+        "rec-bav99-215"
+      ],
+      "fact_ids": [
+        "fact-bav99-215-reverse",
+        "fact-bav99-215-forward-curve"
+      ],
+      "conditions": "In regulation the node stays at 0 V, so the diodes carry nothing. At the limits the node moves to about +/-0.5 V, inside the output pin range of the 2164.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
