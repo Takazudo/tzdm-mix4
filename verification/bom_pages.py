@@ -68,7 +68,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, except the three SSI2164 chips. These, the header, the lamp, the pots and the jacks are soldered by hand. RV6 to RV10 are the small pots without knobs. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel, five knobs for 6 mm shafts and the rack screws for your case.
+The rear surface-mount parts are for machine assembly, except the three SSI2164 chips. These, the header, the lamp, the sliders, the pots and the jacks are soldered by hand; JLCPCB may be able to mount the sliders, see [separately bought parts](https://tzdm.zudolab.dev/docs/project/hand-parts/). RV6 to RV10 are the small pots without knobs. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 

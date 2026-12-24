@@ -45,10 +45,10 @@ PINS = {
     'diode': {'1': 'k', '2': 'a'},                                                                                         # SOD-123 footprint: pad 1 is the cathode band
     'schottky': {'1': 'k', '2': 'a'},                                                                                      # D_SMA footprint: pad 1 is the cathode band
     'lamp': {'1': 'k', '2': 'a'},                                                                                          # Everlight drawing, square pad 1 is the cathode
-    'pot': {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'},                                                  # PTV09A and RV09AF drawings
+    'small100k': {'1': 'ccw', '2': 'wiper', '3': 'cw', '4': 'tab', '5': 'tab'},                                            # RV09AF drawing
+    'slider': {'1': 'low', '2': 'wiper', '3': 'high', 'L': 'lamp-a', 'E': 'lamp-k', 'B': 'free'},                          # PTL drawing; the polarity of L and E is a hold
     'jack': {'T': 'tip', 'TN': 'switch', 'S': 'sleeve'},
 }
-PINS['small100k'] = PINS['pot']
 SECTIONS = '1234'
 
 
@@ -148,17 +148,17 @@ def _power(t: Trace) -> None:
         t.need(t.across(middle, 'fuse', label) == supply, f'{label}: the fuse does not feed {supply}')
         t.between(supply, gnd, '10u', f'{label}, bulk')
         near = sum(1 for r in {r for r, _ in t.nets.get(supply, ())} if t.kinds[r] == '100n' and {t.at.get((r, p)) for p in '12'} == {supply, gnd})
-        t.need(near == 8, f'{supply} has {near} decoupling capacitors, needs 8')
-    chips = lambda pin: f'3*opamp.{pin} 3*vca.{pin} dual.{pin} comparator.{pin}'
-    t.holds(vcc, f'fuse 10u 8*100n {chips("v+")} 100R 12.1k 8.2k', 'VCC')
-    t.holds(vee, f'fuse 10u 8*100n {chips("v-")} 12.1k schottky.a', 'VEE')      # the last one is the clamp for a missing -12 V
+        t.need(near == 9, f'{supply} has {near} decoupling capacitors, needs 9')
+    chips = lambda pin: f'4*opamp.{pin} 3*vca.{pin} dual.{pin} comparator.{pin}'
+    t.holds(vcc, f'fuse 10u 9*100n {chips("v+")} 100R 12.1k 8.2k', 'VCC')
+    t.holds(vee, f'fuse 10u 9*100n {chips("v-")} 12.1k schottky.a', 'VEE')      # the last one is the clamp for a missing -12 V
     clamp, _ = t.owner(vee, 'schottky.a', 'VEE clamp')
     t.need(clamp and t.pin(clamp, 'k') == gnd, 'VEE clamp: its cathode is not on GND')
     feed = t.across(vcc, '100R', '+5 V supply')
     t.holds(feed, '100R 1u regulator.in', '+5 V supply, regulator input')
     t.between(feed, gnd, '1u', '+5 V supply, regulator input')
     t.between(p5, gnd, '10u', '+5 V supply, output')
-    t.holds(p5, 'regulator.out 10u 5*pot.cw 51k', '+5 V loads')
+    t.holds(p5, 'regulator.out 10u 3*slider.high 2*slider.low 51k', '+5 V loads')
     for ref, kind in t.kinds.items():
         if kind == 'regulator':
             t.need(all(t.at.get((ref, p)) == gnd for p in '2367') and all(t.loose((ref, p)) for p in '45'), f'{ref}: ground or unused pins are wrong')
@@ -177,7 +177,7 @@ def _depth(t: Trace, n: int, cv: str, knob: dict) -> str | None:
     t.holds(plus, '10k opamp.in+', label)
     t.holds(knob['wiper'], '10k small100k.wiper', label)
     t.between(plus, knob['wiper'], '10k', label)
-    t.holds(depth, 'opamp.out 100k 22p 46.4k', label)
+    t.holds(depth, 'opamp.out 100k 22p 46.4k' + ('' if n == spec.MASTER else ' 100k'), label)     # the second 100k feeds the lamp
     return depth
 
 
@@ -191,18 +191,18 @@ def _cell_input(t: Trace, chip: str, cell: str, label: str) -> str | None:
     return t.across(pin, '51k', f'{label} input')
 
 
-def _amplifier(t: Trace, n: int, tip: dict, pot: dict, total: str | None) -> tuple[set, str | None]:
-    """The linear 2164 amplifier of row n. Returns its cells and the net of its audio output."""
+def _amplifier(t: Trace, n: int, tip: dict, pot: dict, total: str | None) -> tuple[set, str | None, str | None]:
+    """The linear 2164 amplifier of row n. Returns its cells, the net of its audio output and the output of its CV depth."""
     master = n == spec.MASTER
     cv, level, knob = ('MASTER CV', 'MASTER LEVEL', 'MASTER CV depth') if master else (f'CV {n}', f'LEVEL {n}', f'CV depth {n}')
     depth = _depth(t, n, tip[cv], pot[knob])
-    t.need((pot[level]['ccw'], pot[level]['cw']) == (spec.GND, spec.P5V), f'{level} pot: clockwise is not +5 V')
-    t.holds(pot[level]['wiper'], 'pot.wiper 46.4k', level)
+    t.need((pot[level]['low'], pot[level]['high']) == (spec.GND, spec.P5V), f'{level} slider: up is not +5 V')
+    t.holds(pot[level]['wiper'], 'slider.wiper 46.4k' + ('' if master else ' 100k'), level)
     node = t.across(pot[level]['wiper'], '46.4k', level)
     label = f'summing node {n}'
-    t.holds(node, '2*46.4k 3.32M 100p vca.out opamp.in- diodes.mid', label)
+    t.holds(node, '2*46.4k 1.5M 100p vca.out opamp.in- diodes.mid', label)
     t.between(depth, node, '46.4k', f'CV depth {n} to its summing node')
-    t.between(node, spec.N5V, '3.32M', f'dead zone {n}')
+    t.between(node, spec.N5V, '1.5M', f'dead zone {n}')
     pair, _ = t.owner(node, 'diodes.mid', f'clamp {n}')
     t.need(pair and t.at.get((pair, '1')) == t.at.get((pair, '2')) == spec.GND, f'clamp {n}: not one diode each way to GND')
     drive, plus = t.amp(node, '-', f'servo {n}')
@@ -218,14 +218,14 @@ def _amplifier(t: Trace, n: int, tip: dict, pot: dict, total: str | None) -> tup
     t.need(len({r for r, _ in cells}) == 1, f'amplifier {n}: its two cells are not in one chip: {sorted(cells)}')
     reference = t.owner(node, 'vca.out', f'reference cell {n}')
     if not t.need(reference in cells and len(cells) == 2, f'amplifier {n}: the cell on its summing node has another control net'):
-        return cells, None
+        return cells, None, depth
     t.need(_cell_input(t, *reference, f'reference cell {n}') == spec.N5V, f'reference cell {n}: not fed from -5 V')
     audio, = cells - {reference}
     source = _cell_input(t, *audio, f'audio cell {n}')
     t.need(source == (total if master else tip[f'IN {n}']), f'audio cell {n}: fed from {source}')
     if not master:
         t.holds(tip[f'IN {n}'], 'jack.tip 51k', f'IN {n}')
-    return cells, t.pin(audio[0], f'out{audio[1]}')
+    return cells, t.pin(audio[0], f'out{audio[1]}'), depth
 
 
 def _sum(t: Trace) -> str | None:
@@ -243,15 +243,34 @@ def _sum(t: Trace) -> str | None:
     return total
 
 
-def _output(t: Trace, node: str | None, out: str) -> None:
+def _output(t: Trace, node: str | None, out: str) -> str | None:
+    """Returns the output net of the amplifier, before the protection resistor."""
     t.holds(node, 'vca.out opamp.in- 50k 47p', 'output amplifier')
     drive, plus = t.amp(node, '-', 'output amplifier')
     t.need(plus == spec.GND, f'output amplifier: the non-inverting input is on {plus}')
-    t.holds(drive, 'opamp.out 47p 1k-out', 'output amplifier')
+    t.holds(drive, 'opamp.out 47p 1k-out dual.in+', 'output amplifier')
     t.between(node, drive, '47p', 'output amplifier')
     t.holds(out, 'jack.tip 1k-out 50k', 'OUT')
     t.between(drive, out, '1k-out', 'OUT')
     t.between(node, out, '50k', 'output feedback, from the jack side')
+    return drive
+
+
+def _slider_lamps(t: Trace, pot: dict, depth: dict, drive: str | None) -> None:
+    """The slider's lamp in the feedback of an amplifier, its current set by 2.2k, one diode the other way round."""
+    sources = {'MASTER LEVEL': (drive, 'dual')}
+    for n in spec.ROWS[:4]:
+        level, label = f'LEVEL {n}', f'LEVEL {n} lamp'
+        half = t.across(pot[level]['wiper'], '100k', label)
+        t.holds(half, '2*100k opamp.in+', label), t.between(half, depth[n], '100k', f'{label}, CV')
+        sources[level] = half, 'opamp'
+    for name, (source, kind) in sources.items():
+        label, low, high = f'{name} lamp', pot[name]['lamp-k'], pot[name]['lamp-a']
+        t.holds(low, f'slider.lamp-k {kind}.in- 2.2k diodes.a', label), t.between(low, spec.GND, '2.2k', label)
+        t.holds(high, f'slider.lamp-a {kind}.out diodes.mid', label)
+        t.need(t.amp(low, '-', label, kind) == (high, source), f'{label}: its amplifier does not follow the right voltage')
+        back, _ = t.owner(high, 'diodes.mid', label)
+        t.need(back and t.at.get((back, '1')) == low and t.loose((back, '2')), f'{label}: the diode does not run against the lamp')
 
 
 def _lamp(t: Trace, total: str | None) -> None:
@@ -274,7 +293,7 @@ def _lamp(t: Trace, total: str | None) -> None:
 
 
 def _reference(t: Trace) -> None:
-    t.holds(spec.N5V, 'dual.out 6*51k 5*3.32M 22p', '-5 V loads')
+    t.holds(spec.N5V, 'dual.out 6*51k 5*1.5M 22p', '-5 V loads')
     dual, n = t.owner(spec.N5V, 'dual.out', '-5 V reference')
     if dual:
         node = t.pin(dual, f'in{n}-')
@@ -282,9 +301,6 @@ def _reference(t: Trace) -> None:
         t.holds(node, '2*51k 22p dual.in-', '-5 V reference')
         t.between(node, spec.P5V, '51k', '-5 V reference')
         t.between(node, spec.N5V, '51k', '-5 V reference')
-        m = '2' if n == '1' else '1'
-        t.holds(t.pin(dual, f'out{m}'), 'dual.out dual.in-', 'parked amplifier')
-        t.need(t.pin(dual, f'in{m}+') == spec.GND, 'parked amplifier: its input is not on GND')
 
 
 def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = None) -> list[str]:
@@ -304,16 +320,23 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
             t.need(t.at.get((ref, 'TN')) == gnd, f'{name} jack: switch contact is on {t.at.get((ref, "TN"))}, not GND')
     pot = {}
     for ref, (name, *_) in spec.POTS.items():
-        pot[name] = {n: t.pin(ref, n) for n in ('ccw', 'wiper', 'cw')}
-        t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
+        if kinds.get(ref) == 'slider':
+            pot[name] = {n: t.pin(ref, n) for n in ('low', 'wiper', 'high', 'lamp-a', 'lamp-k')}
+            if ref in ('RV2', 'RV4'):       # upside down on the board, so terminal 1 is the upper end
+                pot[name].update(low=pot[name]['high'], high=pot[name]['low'])
+            t.need(t.loose((ref, 'B')), f'{name} slider: pin B is connected')
+        else:
+            pot[name] = {n: t.pin(ref, n) for n in ('ccw', 'wiper', 'cw')}
+            t.need(all(t.at.get((ref, p)) == gnd for p in '45'), f'{name} pot: a mounting tab is not on GND')
 
-    mix, used = set(), set()
+    mix, used, depth, drive = set(), set(), {}, None
     total = _sum(t)
     for n in spec.ROWS:
         cell = _amplifier(t, n, tip, pot, total)
         used |= cell[0]
+        depth[n] = cell[2]
         if n == spec.MASTER:
-            _output(t, cell[1], tip['OUT'])
+            drive = _output(t, cell[1], tip['OUT'])
         else:
             mix.add(cell[1])
     t.need(len(mix) == 1 and mix == {t.sum_node}, f'the audio cells of the channels do not share the summing node: {mix}')
@@ -326,6 +349,7 @@ def check_nets(board: str, nets: dict[str, set], kinds: dict[str, str] | None = 
         t.need(t.pin(r, 'gnd') == gnd, f'{r}: the ground pin is on {t.pin(r, "gnd")}')
         t.need(t.loose((r, '1')), f'{r}: MODE is connected, class AB needs it open')
     _lamp(t, total)
+    _slider_lamps(t, pot, depth, drive)
     _reference(t)
     return [f'{board}: {e}' for e in t.errors]
 
@@ -402,17 +426,17 @@ MUTATIONS = {
     'swapped op amp supplies': (r'VCC holds', swap('U5.4', 'U5.11')),
     'swapped 2164 supplies': (r'VCC holds', swap('U2.16', 'U2.9')),
     'swapped comparator supplies': (r'VCC holds', swap('U8.8', 'U8.4')),
-    'a missing decoupling capacitor': (r'VEE has 7 decoupling', move(('C14.2', 'GND'))),
+    'a missing decoupling capacitor': (r'VEE has 8 decoupling', move(('C14.2', 'GND'))),
     'swapped regulator pins': (r'\+5 V supply', swap('U9.1', 'U9.8')),
     'a regulator ground pin off ground': (r'U9: ground', move(('U9.6', 'U9.8'))),
     'a 2164 ground pin off ground': (r'U1: the ground pin', move(('U1.8', 'VEE'))),
     'a connected MODE pin': (r'U3: MODE', move(('U3.1', 'VCC'))),
-    'a reversed LEVEL pot': (r'LEVEL 2 pot: clockwise', swap('RV2.1', 'RV2.3')),
+    'a reversed LEVEL slider': (r'LEVEL 2 slider: up', swap('RV2.1', 'RV2.3')),
     'a reversed CV depth pot': (r'CV depth 3 pot: clockwise', swap('RV8.1', 'RV8.3')),
     'a wiper swapped with an end': (r'LEVEL 4', swap('RV4.2', 'RV4.3')),
     'the CV jacks of two rows swapped': (r'CV depth 1 pot|CV 1:', swap('J6.T', 'J7.T')),
     'the inputs of two rows swapped': (r'audio cell 3: fed from', swap('J3.T', 'J4.T')),
-    'the LEVEL pots of two rows swapped': (r'to its summing node', swap('RV1.2', 'RV2.2')),
+    'the LEVEL sliders of two rows swapped': (r'to its summing node', swap('RV1.2', 'RV2.2')),
     'swapped CV depth amplifier inputs': (r'CV depth 1: .*opamp\.in\+', swap('U4.2', 'U4.3')),
     'swapped servo inputs': (r'summing node 1', swap('U4.6', 'U4.5')),
     'a reversed servo diode': (r'servo 1|servo diode 1', swap('D101.1', 'D101.2')),
@@ -435,7 +459,14 @@ MUTATIONS = {
     'output feedback before the 1k': (r'output amplifier|output feedback', move(('R13.1', 'R12.1'))),
     'output compensation at the jack': (r'output amplifier', move(('C12.1', 'J5.T'))),
     'an unused cell left open': (r'unused 2164 cells', move(('U3.10', 'NOWHERE'))),
-    'a parked amplifier without feedback': (r'parked amplifier', move(('U7.6', 'NOWHERE'))),
+    'a lamp the wrong way round': (r'LEVEL 2 lamp', swap('RV2.L', 'RV2.E')),
+    'exchanged lamps': (r'lamp', lambda n: (swap('RV3.L', 'RV4.L')(n), swap('RV3.E', 'RV4.E')(n))),
+    'a diode in the direction of the lamp': (r'LEVEL 3 lamp', swap('D603.1', 'D603.3')),
+    'a lamp without its current resistor': (r'LEVEL 1 lamp', move(('R603.1', 'GND'))),
+    'swapped inputs of a lamp driver': (r'LEVEL 2 lamp', swap('U10.5', 'U10.6')),
+    'a LEVEL lamp that ignores its CV': (r'LEVEL 4 lamp|CV depth 4', move(('R611.1', 'GND'))),
+    'the MASTER lamp at the jack': (r'MASTER LEVEL lamp|output amplifier', move(('U7.5', 'J5.T'))),
+    'pin B of a slider on ground': (r'pin B', move(('RV5.B', 'GND'))),
     'an extra load on -5 V': (r'-5 V loads', move(('R15.2', '-5V'))),
     'swapped inputs of the -5 V reference': (r'-5 V reference', swap('U7.2', 'U7.3')),
     'a reversed lamp': (r'clip lamp', swap('D11.1', 'D11.2')),

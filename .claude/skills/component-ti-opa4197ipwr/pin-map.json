@@ -12,98 +12,98 @@
           "name": "OUT A",
           "footprint_pad": "1",
           "function": "OUT A (TI PW pin 1)",
-          "net": "U4: CVD1, U5: CVD3, U6: CVD5"
+          "net": "U4: CVD1, U5: CVD3, U6: CVD5, U10: LEVEL1_L"
         },
         {
           "symbol_pin": "2",
           "name": "-IN A",
           "footprint_pad": "2",
           "function": "-IN A (TI PW pin 2)",
-          "net": "U4: CVD1_FB, U5: CVD3_FB, U6: CVD5_FB"
+          "net": "U4: CVD1_FB, U5: CVD3_FB, U6: CVD5_FB, U10: LEVEL1_E"
         },
         {
           "symbol_pin": "3",
           "name": "+IN A",
           "footprint_pad": "3",
           "function": "+IN A (TI PW pin 3)",
-          "net": "U4: CVD1_P, U5: CVD3_P, U6: CVD5_P"
+          "net": "U4: CVD1_P, U5: CVD3_P, U6: CVD5_P, U10: LEVEL1_M"
         },
         {
           "symbol_pin": "4",
           "name": "V+",
           "footprint_pad": "4",
           "function": "V+ (TI PW pin 4)",
-          "net": "U4/U5/U6: VCC"
+          "net": "U4/U5/U6/U10: VCC"
         },
         {
           "symbol_pin": "5",
           "name": "+IN B",
           "footprint_pad": "5",
           "function": "+IN B (TI PW pin 5)",
-          "net": "U4/U5/U6: GND"
+          "net": "U4/U5/U6: GND, U10: LEVEL2_M"
         },
         {
           "symbol_pin": "6",
           "name": "-IN B",
           "footprint_pad": "6",
           "function": "-IN B (TI PW pin 6)",
-          "net": "U4: S1, U5: S3, U6: S5"
+          "net": "U4: S1, U5: S3, U6: S5, U10: LEVEL2_E"
         },
         {
           "symbol_pin": "7",
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI PW pin 7)",
-          "net": "U4: SERVO1, U5: SERVO3, U6: SERVO5"
+          "net": "U4: SERVO1, U5: SERVO3, U6: SERVO5, U10: LEVEL2_L"
         },
         {
           "symbol_pin": "8",
           "name": "OUT C",
           "footprint_pad": "8",
           "function": "OUT C (TI PW pin 8)",
-          "net": "U4: SERVO2, U5: SERVO4, U6: SUM"
+          "net": "U4: SERVO2, U5: SERVO4, U6: SUM, U10: LEVEL3_L"
         },
         {
           "symbol_pin": "9",
           "name": "-IN C",
           "footprint_pad": "9",
           "function": "-IN C (TI PW pin 9)",
-          "net": "U4: S2, U5: S4, U6: MIX"
+          "net": "U4: S2, U5: S4, U6: MIX, U10: LEVEL3_E"
         },
         {
           "symbol_pin": "10",
           "name": "+IN C",
           "footprint_pad": "10",
           "function": "+IN C (TI PW pin 10)",
-          "net": "U4/U5/U6: GND"
+          "net": "U4/U5/U6: GND, U10: LEVEL3_M"
         },
         {
           "symbol_pin": "11",
           "name": "V-",
           "footprint_pad": "11",
           "function": "V- (TI PW pin 11)",
-          "net": "U4/U5/U6: VEE"
+          "net": "U4/U5/U6/U10: VEE"
         },
         {
           "symbol_pin": "12",
           "name": "+IN D",
           "footprint_pad": "12",
           "function": "+IN D (TI PW pin 12)",
-          "net": "U4: CVD2_P, U5: CVD4_P, U6: GND"
+          "net": "U4: CVD2_P, U5: CVD4_P, U6: GND, U10: LEVEL4_M"
         },
         {
           "symbol_pin": "13",
           "name": "-IN D",
           "footprint_pad": "13",
           "function": "-IN D (TI PW pin 13)",
-          "net": "U4: CVD2_FB, U5: CVD4_FB, U6: MOUT"
+          "net": "U4: CVD2_FB, U5: CVD4_FB, U6: MOUT, U10: LEVEL4_E"
         },
         {
           "symbol_pin": "14",
           "name": "OUT D",
           "footprint_pad": "14",
           "function": "OUT D (TI PW pin 14)",
-          "net": "U4: CVD2, U5: CVD4, U6: DRIVE"
+          "net": "U4: CVD2, U5: CVD4, U6: DRIVE, U10: LEVEL4_L"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

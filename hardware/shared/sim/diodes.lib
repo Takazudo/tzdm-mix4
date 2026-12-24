@@ -10,4 +10,6 @@
 * LED: 1.7 V at 2.5 mA and 2.0 V at 20 mA, read from Everlight's typical curve. LM393B as a switch: 110 mV typical at 2.4 mA.
 * Both copied from Takazudo/tzdm-mix5@aa8e61a hardware/shared/sim/run.py.
 .model D_LAMP D (IS=2.2e-17 N=2 RS=11)
+* Red lamp in the slider: 1.8 V at 20 mA is printed; the current is set by an amplifier, so only its headroom depends on this. Copied from Takazudo/tzdm-ar.
+.model D_SLIDER D (IS=1e-17 N=2.3 RS=2 CJO=20p)
 .model S_LM393 SW (VT=0 VH=10u RON=46 ROFF=1e9)

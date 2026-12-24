@@ -21,12 +21,14 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 | Hold | Settled by |
 | --- | --- |
 | Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| **The data sheet of the sliders does not say which lamp pin is the anode.** The board takes L. A wrong reading keeps the lamps of the channels dark | Measure the lamp of one slider |
+| The holes for the sliders and the slots in the panel come from drawings. By the largest body tolerances two neighbours could touch: 0.6 mm is left between them | Try two sliders side by side in the board, and one in the panel |
 | The small pot is known from its drawing only: slots for its lugs, direction, white line | Buy one and try it in the holes |
 | Jack nut, washer, plug and knob sizes have no source; the checks use trial values | Measure the supplied hardware |
 | WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
 | The 2164 chips are not in JLCPCB stock | Buy three SSI2164 for each module and solder them by hand |
-| Few 100 kΩ pots: a module needs ten, and 59 were in stock | Read the [stock](/docs/project/parts-stock/) again, and buy the pots first |
-| Stiffness: only the ten jack nuts hold the board | Push the right-hand pots and plug the power cable on a real board |
+| Few sliders: a module needs five, and JLCPCB had 17 | Read the [stock](/docs/project/parts-stock/) again, and buy the sliders first |
+| Stiffness: only the ten jack nuts hold the board | Move the sliders, push the outer pots and plug the power cable on a real board |
 | The side of the header key against pin 1 | Compare one header with a real cable |
 | The BAV99 and fuse data sheets were read from distributor copies only | Read the originals |
 
@@ -34,6 +36,7 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 
 - The steps of the [first power-up](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first)
 - DC at OUT with the channels closed. The control pins of an SSI2164 then reach up to 5.9 V. The maker shows its figures only up to 3.3 V
+- Brightness of the lamps in the sliders, which run at about 1 mA
 - Thump when a CV steps, crosstalk between channels, distortion, noise and hum
 - How well the two halves of each amplifier match in real chips
 - Behaviour at power-on and power-off, and with only one rail present

@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "e0eb9313704cdf54c12f5907c2ad2f141064a1fb669ffad48310e6905b93ae37",
+ "circuit_sha256": "5bb2f2672e9c04bb133e48336ba7c196783c6255177a4c3ede8c95dc435257f8",
  "models": [
   {
    "part": "OPA4197IPWR and OPA2197IDR (the model covers OPAx197)",
@@ -18,21 +18,21 @@
    "limit": "gain follows LEVEL + depth x CV within 0.5 % of full scale between 0.02 and 0.98, nominal parts, all five amplifiers; the tolerance is reported",
    "status": "PASS",
    "found": {
-    "largest error, % of full scale": 0.001,
+    "largest error, % of full scale": 0.006,
     "worst case of resistors and matching, % of full scale": {
-     "SSI2164": 2.06,
-     "V2164": 2.06
+     "SSI2164": 2.1,
+     "V2164": 2.1
     },
     "+5 V tolerance": "LEVEL is ratiometric; the scale of a CV follows the regulator, +/-4 % at 25 C"
    }
   },
   "limit_one": {
-   "limit": "0.97 to 1.03 per amplifier at full LEVEL and far above the limit, over tolerances and 1 % pot end resistance",
+   "limit": "0.97 to 1.03 per amplifier at full LEVEL and far above the limit, over tolerances and track end resistance",
    "status": "PASS",
    "found": {
     "per amplifier, lowest and highest": {
      "SSI2164": [
-      1.0,
+      1.005,
       1.0254
      ],
      "V2164": [
@@ -44,20 +44,20 @@
      "SSI2164": 1.0305,
      "V2164": 0.9614
     },
-    "control voltage at the limit, mV": 1.35
+    "control voltage at the limit, mV": 0.07
    }
   },
   "silence": {
-   "limit": "80 dB or more below full with LEVEL at zero (1 % end resistance, depth centred) and with a CV that pulls below zero",
+   "limit": "80 dB or more below full with LEVEL at zero (20 ohm left at the end of the track, depth centred) and with a CV that pulls below zero",
    "status": "PASS",
    "found": {
-    "LEVEL at zero, dB": -96.5,
+    "LEVEL at zero, dB": -96.6,
     "CV below zero, dB": -96.8,
     "note": "the model has a floor of -100 dB, the listed maximum attenuation; stray coupling is not in it"
    }
   },
   "depth": {
-   "limit": "5 V of CV covers the full range at both ends of the depth knob; 0.01 or less of gain at its electrical centre",
+   "limit": "5 V of CV covers the full range at both ends of the depth pot; 0.01 or less of gain at its electrical centre",
    "status": "PASS",
    "found": {
     "depth right, gain at 0 and 5 V": [
@@ -77,13 +77,13 @@
    "status": "PASS",
    "found": {
     "lowest, degrees": 69.3,
-    "at": "V2164, 500 kHz, 5 pF, gain 0.99",
-    "highest, degrees": 76.8,
+    "at": "V2164, 250 kHz, 5 pF, gain 0.99",
+    "highest, degrees": 78.4,
     "cases": 48
    }
   },
   "signal_loops": {
-   "limit": "45 degrees or more around the sum, output (0 to 10 nF), CV depth and -5 V amplifiers; the amplifier under test uses the TI model",
+   "limit": "45 degrees or more around the sum, output (0 to 10 nF), CV depth, -5 V and lamp amplifiers; the amplifier under test uses the TI model",
    "status": "PASS",
    "found": {
     "sum": 73.3,
@@ -95,7 +95,11 @@
     "output, 0.1 nF": 75.4,
     "output, 1 nF": 75.9,
     "output, 10 nF": 75.9,
-    "output into 1 k": 73.1
+    "output into 1 k": 73.1,
+    "LEVEL lamp, lit": 68.2,
+    "LEVEL lamp, dark": 68.6,
+    "MASTER lamp, lit": 63.9,
+    "MASTER lamp, dark": 64.4
    }
   },
   "steps": {
@@ -103,24 +107,24 @@
    "status": "PASS",
    "found": {
     "0 to 5 V, 90 % and 99 %, us": [
-     16.1,
-     21.1
+     16.6,
+     22.6
     ],
     "5 to 0 V, 90 % and 99 %, us": [
-     23.9,
-     83.4
+     22.4,
+     51.9
     ],
     "-5 to 10 V, 90 % and 99 %, us": [
-     10.8,
-     17.4
+     10.7,
+     17.8
     ],
     "10 to -5 V, 90 % and 99 %, us": [
      12.6,
      18.0
     ],
     "0 to 0.5 V, 90 % and 99 %, us": [
-     109.2,
-     128.2
+     146.1,
+     170.6
     ],
     "highest gain": 1.026,
     "lowest gain": 0.0
@@ -132,7 +136,7 @@
    "found": {
     "SSI2164": {
      "follows after, ms": 0.44,
-     "largest jump of gain within 20 us": 0.0162
+     "largest jump of gain within 20 us": 0.0161
     },
     "V2164": {
      "follows after, ms": 0.44,
@@ -202,6 +206,24 @@
     ]
    }
   },
+  "slider_lamps": {
+   "limit": "slider lamps: LEVEL 0.8 to 1.5 mA fully up, 0.05 mA or less at zero and with a negative CV there, 0.4 mA or more from a CV of 5 V alone; MASTER 0.4 mA or more on average for a sine of 5 V peak at OUT, dark in silence; 10 mA or less at every extreme",
+   "status": "PASS",
+   "found": {
+    "LEVEL, up, middle, down, mA": [
+     1.133,
+     0.533,
+     0.002
+    ],
+    "LEVEL down with a CV of -5 and 5 V, mA": [
+     -1.112,
+     1.116
+    ],
+    "LEVEL up with a CV of 12 V, mA": 3.74,
+    "MASTER, mean for 5 V peak at OUT, mA": 0.77,
+    "MASTER, peak at the limit of the output, mA": 4.23
+   }
+  },
   "faults": {
    "limit": "OUT shorted and 12 V on every input, module on and off: every part inside its ratings",
    "status": "PASS",
@@ -209,7 +231,7 @@
     "OUT short, mA": 11.5,
     "output resistor, mW": 133,
     "control pin, highest and lowest V": [
-     5.85,
+     5.84,
      -0.0001
     ],
     "cell output, largest V": 0.54,
@@ -221,10 +243,11 @@
    "limit": "70 mA or less per rail by data sheet maxima, below the 120 mA hold current of the fuse at 50 C",
    "status": "PASS",
    "found": {
-    "+12 V, mA": 55.4,
-    "-12 V, mA": 50.8,
-    "load of +5 V, mA": 0.86,
-    "fuse and Schottky at the highest fuse resistance, V": 0.6,
+    "+12 V, mA": 69.0,
+    "-12 V, mA": 56.8,
+    "load of +5 V, mA": 3.22,
+    "of the +12 V current, slider lamps, mA": 5.3,
+    "fuse and Schottky at the highest fuse resistance, V": 0.66,
     "note": "without signal and load current; OUT shorted adds up to 12 mA to one rail"
    }
   }

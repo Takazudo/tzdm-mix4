@@ -8,12 +8,14 @@ sidebar_position: 1
 
 | Decision | Reason |
 | --- | --- |
-| A CV input and a CV depth knob on every channel | Owner's decision |
+| A CV input and a CV depth pot on every channel | Owner's decision |
 | Gain = LEVEL + depth × CV, limited to 0 and 1. No inversion | Owner's decision. The other mixer of the series, tzdm-mix5, inverts |
 | The master works like a channel | One rule to learn, one circuit to check |
 | DC-coupled from input to output | The module also mixes and scales control voltages |
 | CLIP lamp before MASTER LEVEL | It shows where the signal is really cut off |
-| No click in the middle of CV depth | The part has none, and its electrical middle is not exactly the mechanical one |
+| A click in the middle of CV depth | Owner's rule of 24 December 2026: a control with its zero in the middle gets a centre click and never a slider |
+| Bourns 30 mm sliders with a lamp in the lever for the five levels | Owner's choice of 24 December 2026. They run from nothing to full, so a slider suits them, and the lamps work as small meters |
+| Channel lamps show the control, the master lamp shows the sound | One tells which channels are open, the other whether anything comes out |
 
 ## Circuit
 
@@ -21,7 +23,8 @@ sidebar_position: 1
 | --- | --- |
 | 2164 chips, not the LM13700 | A CV step moves the output by a few mV instead of about 0.3 V, and no trimmers are needed. See the [amplifier page](/docs/architecture/linear-amplifier/#compared-with-the-lm13700-cell) |
 | A second cell as a reference | The 2164 follows decibels. The servo turns that into the straight line that LEVEL + CV needs |
-| 100 kΩ pots | The data sheet allows 1 % end resistance here. With 10 kΩ pots it would be 5 %, and LEVEL would not reach silence |
+| 10 kΩ sliders, 100 kΩ pots for CV depth | The slider exists in 10 kΩ only. It keeps at most 20 Ω at its end, so LEVEL reaches silence |
+| Lamps driven by op amps | A lamp on a resistor alone would stay dark over the lower part of the range |
 | No trimmers | The limit of 40 mV of DC is met without them, although closely: 38.2 mV if every offset pulls the same way |
 
 ## Values that the simulation and the data sheets changed
@@ -31,19 +34,23 @@ sidebar_position: 1
 | Signal and reference input of each amplifier | 49.9 kΩ 1 % | 51 kΩ 0.1 % | The SSI2164 has 0.30 dB of gain at 0 V. This keeps the full gain of both chips between 0.97 and 1.03 |
 | Feedback of sum and output | 49.9 kΩ 1 % | 50 kΩ 0.1 % | The same |
 | Diode from ground to −12 V | none | SS14 | The V2164 data sheet warns of damage when the negative supply is missing |
-| Clamp at the servo input | BAV99, or BAT54S if needed | BAV99 | The cell may see ±0.6 V. The leakage of a BAT54S would spoil the 1.5 µA that keeps zero silent |
+| Dead zone at zero | 3.32 MΩ | 1.5 MΩ | The slider reaches the full 5 V, and 5 V of CV at the end of the depth pot reaches a little less: with LEVEL up the CV would not close the channel fully |
+| Clamp at the servo input | BAV99, or BAT54S if needed | BAV99 | The cell may see ±0.6 V. The leakage of a BAT54S would spoil the 3.3 µA that keeps zero silent |
 
 ## Form
 
 | Decision | Reason |
 | --- | --- |
-| 3U, 10HP, one board | Four columns of jacks and pots in five rows. 8HP is too narrow, 12HP would only add finger room. See the [width table](/docs/project/tzdm-mix4-3u/#8hp-is-too-narrow-12hp-is-not-needed) |
-| Columns at 5.5, 17.1, 29.7 and 43.3 mm | The plan had 5.85, 16.95, 29.35 and 43.25. Now 1.6 mm is left everywhere between Ø10 mm plugs and Ø12 mm knobs |
+| 3U, 10HP, one board | Owner's choice of the narrow version. Five sliders side by side, with their CV depth pots and jacks below them. At 8HP they do not fit, 12HP would only add finger room. See the [width table](/docs/project/tzdm-mix4-3u/#8hp-is-too-narrow-12hp-is-not-needed) |
+| Columns 9.6 mm apart | The widest pitch that keeps the outer sliders on the board. Jacks take plugs up to Ø9 mm side by side |
+| Depth pots 2 and 4 one step lower | The bodies of five small pots do not fit in one row |
+| Sliders 2 and 4 upside down on the board | Their pin rows then do not meet those of their neighbours, and tracks pass between them. In use there is no difference |
+| 2.5 mm without small parts round the pads of the sliders | JLCPCB advises it for wave soldering, so the board stays ready for it |
 | Small pots without knobs for CV depth | Owner's decision of 24 December 2026: they are set now and then |
 | Two copper layers | The board routes on two, with ground copper on both |
-| No extra screw at the right side | 10 N on a pot bends the board by 0.4 mm in the calculation, and the panel holes allow it |
+| No extra screw in the upper half | 8 N on a small pot bends the board by 0.4 mm in the calculation, and the panel holes allow it |
 | Shrouded power header | The board has room, and a shroud stops a shifted cable |
-| Jacks left, knobs right | Hanging cables stay off the knobs |
+| Sliders on top, jacks below | Hanging cables stay off the sliders and pots |
 | 2164 chips soldered by hand | Neither version was in JLCPCB stock |
 | Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
 | Black anodised aluminium panel with white print | Owner's decision of 24 December 2026 for all modules: [panel style guide](https://tzdm.zudolab.dev/docs/architecture/panels/). It replaces the plain mechanical panel |
@@ -61,4 +68,4 @@ The function comes from the four-channel mixer in [zudo-osc-hole-field](https://
 | Each channel at half level in the sum | Full level |
 | LM13700 with trimmers for gain and offset | 2164 without trimmers |
 | Protection switch at every input | The input resistors limit the current |
-| Level lamps at the jacks | One CLIP lamp |
+| Level lamps at the jacks | One CLIP lamp, and lamps in the sliders |

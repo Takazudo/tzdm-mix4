@@ -173,37 +173,14 @@
           "name": "1",
           "footprint_pad": "1",
           "function": "terminal, no polarity",
-          "net": "R14: SUM, R15: CLIP, R101: CV1, R102: CVD1, R201: CV2, R202: CVD2, R301: CV3, R302: CVD3, R401: CV4, R402: CVD4, R501: CV5, R502: CVD5"
+          "net": "R14: SUM, R15: CLIP, R101: CV1, R102/R602: CVD1, R201: CV2, R202/R605: CVD2, R301: CV3, R302/R608: CVD3, R401: CV4, R402/R611: CVD4, R501: CV5, R502: CVD5, R601: LEVEL1, R604: LEVEL2, R607: LEVEL3, R610: LEVEL4"
         },
         {
           "symbol_pin": "2",
           "name": "2",
           "footprint_pad": "2",
           "function": "terminal, no polarity",
-          "net": "R14: CLIP, R15: GND, R101/R102: CVD1_FB, R201/R202: CVD2_FB, R301/R302: CVD3_FB, R401/R402: CVD4_FB, R501/R502: CVD5_FB"
-        }
-      ],
-      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
-    },
-    {
-      "pin_map_id": "pinmap-rc0603fr-073m32l",
-      "record_id": "rec-rc0603fr-073m32l",
-      "symbol": "R",
-      "footprint": "R_0603_1608Metric",
-      "pins": [
-        {
-          "symbol_pin": "1",
-          "name": "1",
-          "footprint_pad": "1",
-          "function": "terminal, no polarity",
-          "net": "R106: S1, R206: S2, R306: S3, R406: S4, R506: S5"
-        },
-        {
-          "symbol_pin": "2",
-          "name": "2",
-          "footprint_pad": "2",
-          "function": "terminal, no polarity",
-          "net": "R106/R206/R306/R406/R506: -5V"
+          "net": "R14: CLIP, R15: GND, R101/R102: CVD1_FB, R201/R202: CVD2_FB, R301/R302: CVD3_FB, R401/R402: CVD4_FB, R501/R502: CVD5_FB, R601/R602: LEVEL1_M, R604/R605: LEVEL2_M, R607/R608: LEVEL3_M, R610/R611: LEVEL4_M"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
@@ -227,6 +204,52 @@
           "footprint_pad": "2",
           "function": "terminal, no polarity",
           "net": "OUT"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-072k2l",
+      "record_id": "rec-rc0603fr-072k2l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R603: LEVEL1_E, R606: LEVEL2_E, R609: LEVEL3_E, R612: LEVEL4_E, R613: MASTER_E"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R603/R606/R609/R612/R613: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071m5l",
+      "record_id": "rec-rc0603fr-071m5l",
+      "symbol": "R",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "terminal, no polarity",
+          "net": "R106: S1, R206: S2, R306: S3, R406: S4, R506: S5"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "terminal, no polarity",
+          "net": "R106/R206/R306/R406/R506: -5V"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"
