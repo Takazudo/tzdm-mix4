@@ -14,7 +14,7 @@ FOLDER = {BOARD: f'hardware/{BOARD}'}
 GND, VCC, VEE, P5V, N5V = 'GND', 'VCC', 'VEE', '+5V', '-5V'
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
-JACK_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'LED_D3.0mm_Everlight_204-10SURD'
+JACK_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'LED0402-Kingbright-Red'
 SMALL_FP = 'Potentiometer_Alpha_RV09AF-40'                  # the small potentiometer: its knurled shaft is the knob
 SLIDER_FP = 'Slider_Bourns_PTL30'
 POT_FPS = (SMALL_FP,)
@@ -22,7 +22,7 @@ POWER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 
 # Parts that stand on the front of the board. Everything else stands on the rear.
 FRONT_FP = {JACK_FP, SLIDER_FP, *POT_FPS, LAMP_FP}
-THROUGH_FP = FRONT_FP | {POWER_FP}
+THROUGH_FP = FRONT_FP - {LAMP_FP} | {POWER_FP}
 
 
 def _r(value, mpn, lcsc, fp=R0603):
@@ -34,7 +34,7 @@ LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
     'slider': ('PTL30', '10k linear, red lamp', SLIDER_FP, 'PTL30-10R0-103B2', 'Bourns', 'C17590043'),
     'small100k': ('RV09AF', '100k linear, centre click', SMALL_FP, 'RV09AF-40-25K-B100K-0C85', 'Alpha', ''),
-    'lamp': ('LED', 'red 3 mm', LAMP_FP, '204-10SURD/S530-A3', 'Everlight', 'C99772'),
+    'lamp': ('LED', 'red 0402', LAMP_FP, 'APG1005SEC/E-T', 'Kingbright', 'C5360599'),
     'power': ('Conn_02x05_Odd_Even', 'IDC2.54-01-05PZS', POWER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
     'vca': ('SSI2164', 'SSI2164', 'SOIC-16_3.9x9.9mm_P1.27mm', 'SSI2164S-TU', 'Sound Semiconductor', ''),
     'opamp': ('OPA4197IPWR', 'OPA4197IPWR', 'TSSOP-14_4.4x5mm_P0.65mm', 'OPA4197IPWR', 'Texas Instruments', 'C2057327'),

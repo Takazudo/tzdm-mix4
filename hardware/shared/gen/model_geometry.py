@@ -41,8 +41,8 @@ SOURCES = {
                                    'a3d0411d0741e40db88ee6cdf95141637552b7b5e7eda0ca84b715ace147c9ec'),
     'src-ptl30-10r0-103b2-ds': ('Bourns PTL Series data sheet: 30 mm Length of Travel, page 2, with Mounting Hole Detail',
                                 '4a050208d107f7251006af682ece619a67cb0189330f0b18515828372ecb9a4a'),
-    'src-everlight-204-10surd-ds': ('Everlight data sheet 204-10SURD/S530-A3, DLE-0002912 Rev. 5: Package Dimensions, page 4 (tolerance +/-0.25)',
-                                    'a0d1c9306934e79cb49eb48cb9a85d0a4dad21aad1f55342c24c7a4812391d34'),
+    'src-apg1005sec-e-t-ds': ('Kingbright data sheet APG1005SEC/E-T, DSAM9600 V.10A: Package Dimensions, page 1',
+                              '19570994f99319c3b602ab3d854b1cb9e6c15a34aa69879e84d9a10594b8c03e'),
     'src-idc2-54-01-05pzs-drawing': ('XUNPU drawing IDC2.54-01-NPZS rev A (LCSC mirror): SHEET 1F1',
                                '6f20837d258eca403f1293ee810dce4edfd65b1278723b3ccd79851bca26cc60'),
     'src-61201023021-ds': ('Wurth Elektronik 61201023021 rev 001.001, page 1/6: a fit reference, not a fitted part',
@@ -54,11 +54,13 @@ PARAMS = {
     'jack': {
         'body_w': (9.0, D, 'front view, 9'), 'axis_to_tip_side': (6.0, D, 'front view, 6 from the axis to the body edge on the tip side'),
         'axis_to_sleeve_side': (4.5, D, 'front view, 4.5 from the axis to the body edge on the sleeve side'),
-        'body_depth': (9.0, D, 'side view, body 9'), 'collar_h': (1.0, D, 'side view, 1.00 collar'),
-        'bushing_h': (5.5, D, 'side view, 5.5 bushing including the collar'), 'thread_d': (6.0, D, 'side view, thread dia 6'),
+        'body_depth': (9.0, D, 'side view, body 9'), 'collar_h': (1.0, D, 'side view, 1.00 step in front of the body; the panel lies on it'),
+        'step_w': (8.0, D, 'front view, step 8 wide'), 'step_l': (6.0, D, 'front view, step 6 along the terminals'),
+        'bushing_h': (5.5, D, 'side view, 5.5 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6'),
         'terminal_len': (3.5, D, 'side view, 3.5 terminals behind the body'), 'sleeve_tab_w': (0.8, D, 'front view, sleeve tab 0.8 wide'),
         'sleeve_tab_out': (1.5, D, 'front view, sleeve tab 1.5 beyond the body'), 'tolerance': (0.15, D, 'title block TOLERANCE +/-0.15'),
-        'washer_h': (0.3, T, 'UNSOURCED, project trial'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
+        'washer_d': (9.0, D, 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'),
+        'washer_h': (0.5, D, 'seller table, 0.45 to 0.5'), 'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
     },
     'small': {
         'body_w': (9.8, D, 'terminal view, 9.8 body width'), 'axis_to_top': (5.5, D, 'terminal view, 5.5 shaft axis to body top'),
@@ -72,10 +74,11 @@ PARAMS = {
         'knob_d': (6.0, D, 'the knurled shaft itself, no knob'),
     },
     'lamp': {
-        'lens_d': (3.0, D, 'lens dia 3.0 +/-0.2'), 'flange_d': (4.0, D, 'flange dia 4.0 +/-0.3'), 'flange_h': (1.0, D, 'flange 1.0 +/-0.2 thick'),
-        'height': (5.2, D, 'lens tip 5.2 +/-0.3 from the flange underside'), 'lead': (0.5, D, 'leads 0.5'), 'pitch': (2.54, D, 'lead pitch 2.54'),
-        'seat': (8.0, T, 'project choice: the flange front touches the panel rear, 9.0 in front of the board'),
-        'terminal_len': (3.5, T, 'project choice: leads cut after soldering; the shorter lead is 14.5 long'),
+        'chip_l': (1.0, D, 'package dimensions, 1.0'), 'chip_w': (0.5, D, 'package dimensions, 0.5'), 'chip_h': (0.2, D, 'package dimensions, 0.2'),
+        # https://github.com/Takazudo/tzdm-central/tree/main/prints
+        'rod_d': (4.5, T, 'printed rod, foot between board and panel'), 'rod_h': (9.8, T, 'printed rod, board to shoulder; 9.6 and 10.0 are the other two lengths'),
+        'pocket_d': (2.8, T, 'printed rod, room over the LED'), 'pocket_h': (0.8, T, 'printed rod, room over the LED'),
+        'lens_d': (3.0, T, 'printed rod, tip in the panel hole'), 'lens_l': (2.5, T, 'printed rod, tip in front of the shoulder'),
     },
     'slider': {
         'body_w': (9.0, D, 'top view, 9.0 +/-0.5'), 'body_l': (45.0, D, 'top view, 45.0 +/-0.5'),
@@ -104,8 +107,8 @@ MODELS = {
               ['fit of one real part in the drilled holes', 'shaft wobble in the panel hole']),
     'slider': ('geom-ptl30-10r0-103b2', 'rec-ptl30-10r0-103b2', 'Bourns', 'PTL30-10R0-103B2', ['src-ptl30-10r0-103b2-ds'],
                ['which of the pins L and E is the anode, and what B is', 'terminal fit in the drilled holes', 'lever in the panel slot', 'brightness at about 1 mA']),
-    'lamp': ('geom-everlight-204-10surd', 'rec-everlight-204-10surd', 'Everlight', '204-10SURD/S530-A3', ['src-everlight-204-10surd-ds'],
-             ['lens in its panel hole', 'height of the hand-soldered lamp']),
+    'lamp': ('geom-apg1005sec-e-t', 'rec-apg1005sec-e-t', 'Kingbright', 'APG1005SEC/E-T', ['src-apg1005sec-e-t-ds'],
+             ['printed rod between board and panel', 'brightness through the rod']),
     'power': ('geom-idc2-54-01-05pzs', 'rec-idc2-54-01-05pzs', 'XUNPU', 'IDC2.54-01-05PZS', ['src-idc2-54-01-05pzs-drawing', 'src-61201023021-ds'],
               ['side of the key slot against pin 1', 'height of a mated cable']),
 }
@@ -114,7 +117,7 @@ MODELS = {
 HEIGHTS = {'R_0603_1608Metric': 0.55, 'C_0603_1608Metric': 0.95, 'R_1206_3216Metric': 1.45, 'C_1206_3216Metric': 1.80, 'D_SMA': 2.44, 'SOT-23': 1.12,
            'TSSOP-14_4.4x5mm_P0.65mm': 1.20, 'SOIC-8_3.9x4.9mm_P1.27mm': 1.75, 'SOIC-16_3.9x9.9mm_P1.27mm': 1.75,
            'TSSOP-8_4.4x3mm_P0.65mm': 1.20, 'SOD-123': 1.35}
-FRONT_Z = P['jack']['body_depth']     # the jack bodies seat on the panel rear
+FRONT_Z = P['jack']['body_depth'] + P['jack']['collar_h']     # the panel lies on the step of the jacks, which is too wide for the panel hole
 JOINT_H = 1.0       # a solder joint stands at least this high on the side opposite the body
 
 
@@ -165,7 +168,7 @@ def _middle(footprint):
 def _jack(p, fp):
     d, w, top = p['body_depth'], p['sleeve_tab_w'] / 2, -p['axis_to_sleeve_side']
     return [_f('body', ('rect', -p['body_w'] / 2, top, p['body_w'] / 2, p['axis_to_tip_side']), 0, d),
-            _f('collar', _round(p['thread_d']), d, d + p['collar_h']), _f('thread', _round(p['thread_d']), d + p['collar_h'], d + p['bushing_h']),
+            _f('collar', _box(p['step_w'], p['step_l']), d, d + p['collar_h']), _f('thread', _round(p['thread_d']), d + p['collar_h'], d + p['bushing_h']),
             # The drawing dimensions the tab at the body face only; its bend toward the board is not dimensioned.
             _f('sleeve-tab', ('rect', -w, top - p['sleeve_tab_out'], w, top), 0, p['sleeve_tab_out'])]
 
@@ -179,10 +182,7 @@ def _small(p, fp):
 
 
 def _lamp(p, fp):
-    """The lens stands free of the board, so that it reaches through the panel."""
-    seat, half = p['seat'], p['pitch'] / 2
-    return [_f('flange', _round(p['flange_d']), seat, seat + p['flange_h']), _f('lens', _round(p['lens_d']), seat + p['flange_h'], seat + p['height']),
-            *(_f(f'lead-{n}', _box(p['lead'], p['lead'], x), 0, seat) for n, x in (('k', -half), ('a', half)))]
+    return [_f('chip', _box(p['chip_l'], p['chip_w']), 0, p['chip_h'])]
 
 
 def _slider(p, fp):
@@ -210,6 +210,8 @@ def features(footprint: str) -> list[dict]:
     kind = KIND[footprint]
     out = SHAPES[kind](P[kind], footprint)
     for name, pad in pads(footprint).items():
+        if not pad['drill'][0]:
+            continue
         # Terminal sections are partly unproven. A terminal that fits cannot be larger than its hole, so the envelope is the drill.
         w, h = pad['drill']
         out.append(_f(f'terminal-{name}', _round(w, *pad['at']) if w == h else _box(w, h, *pad['at']), -P[kind]['terminal_len'], 0, 'envelope'))
@@ -224,6 +226,8 @@ def panel_hardware(footprint: str, front_z: float, panel_t: float) -> list[dict]
         out = [_f('washer', _round(p.get('washer_d', p['nut_d'])), h, h + p['washer_h'], 'envelope'),
                _f('nut', _round(p['nut_d']), h + p['washer_h'], h + p['washer_h'] + p['nut_h'], 'envelope')]
         h += p['washer_h'] + p['nut_h']
+    if 'rod_d' in p:         # clear rod over the LED, held between board and panel
+        out += [_f('rod', _round(p['rod_d']), 0, p['rod_h']), _f('lens', _round(p['lens_d']), p['rod_h'], p['rod_h'] + p['lens_l'])]
     if kind == 'small':             # the shaft with its white line in the middle position
         out += [_f('knob', _round(p['knob_d']), h, p['shaft_l'], 'envelope'), _f('mark', ('rect', -0.4, -2.9, 0.4, -0.9), p['shaft_l'], p['shaft_l'] + 0.05, 'envelope')]
     elif 'knob_d' in p:
@@ -239,8 +243,8 @@ def placed_features(part: dict, board_t: float, panel_t: float | None = None) ->
     fp, rear = part['footprint'], part['rear']
     if fp in KIND:
         local = features(fp) + (panel_hardware(fp, FRONT_Z, panel_t) if panel_t is not None and fp in spec.FRONT_FP else [])
-        tail = max(P[KIND[fp]]['terminal_len'] - board_t, JOINT_H)
-        local += [_f(f'joint-{name}', pad_shape(name, fp), -board_t - tail, -board_t, 'envelope') for name in pads(fp)]
+        tail = max(P[KIND[fp]].get('terminal_len', 0.0) - board_t, JOINT_H)
+        local += [_f(f'joint-{name}', pad_shape(name, fp), -board_t - tail, -board_t, 'envelope') for name, pad in pads(fp).items() if pad['drill'][0]]
     else:
         local = [_f('package', courtyard(fp), 0.0, HEIGHTS[fp], 'envelope')]
     out = []
@@ -318,7 +322,7 @@ def clearance(a, b) -> float:
 
 METAL, DARK = (188, 190, 194), (30, 30, 32)
 COLOURS = {'body': (52, 52, 56), 'plate': (120, 122, 126), 'collar': METAL, 'thread': METAL, 'shaft': (74, 78, 84),
-           'lead': METAL, 'lever': METAL, 'window': (255, 70, 60), 'lens': (196, 32, 28), 'flange': (196, 32, 28), 'sleeve': METAL, 'washer': (150, 152, 156), 'nut': (150, 152, 156),
+           'lead': METAL, 'lever': METAL, 'window': (255, 70, 60), 'lens': (196, 32, 28), 'chip': (196, 32, 28), 'rod': (226, 170, 166), 'sleeve': METAL, 'washer': (150, 152, 156), 'nut': (150, 152, 156),
            'knob': (64, 68, 76), 'mark': (240, 240, 236), 'insulator': DARK, 'socket': DARK, 'idc': (96, 100, 108), 'cable': (150, 154, 160)}
 TERMINAL = (214, 168, 96)
 

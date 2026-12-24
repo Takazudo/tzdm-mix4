@@ -17,7 +17,7 @@ import model_geometry as G  # noqa: E402
 import spec  # noqa: E402
 from board_tools import kicad  # noqa: E402
 
-GERBER_LAYERS = '{copper},F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,B.Paste,Edge.Cuts'
+GERBER_LAYERS = '{copper},F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Paste,B.Paste,Edge.Cuts'
 
 
 def natural(ref: str):
@@ -92,10 +92,10 @@ def bom(pcb: Path, out: Path) -> None:
 
 
 def placement(pcb: Path, out: Path) -> None:
-    """Placement file of the rear surface-mount parts, in JLCPCB's column format. Y points up, as in KiCad's own export.
+    """Placement file of the surface-mount parts, in JLCPCB's column format. Y points up, as in KiCad's own export.
 
     Rotations are KiCad's. The assembly house has to confirm them against its own part library."""
-    rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,Bottom,{p["rot"] % 360:g}'
+    rows = [f'{p["ref"]},{p["x"]:.4f}mm,{-p["y"]:.4f}mm,{"Bottom" if p["rear"] else "Top"},{p["rot"] % 360:g}'
             for p in parts(pcb).values() if p['footprint'] not in spec.THROUGH_FP]
     out.write_text('\n'.join(['Designator,Mid X,Mid Y,Layer,Rotation', *rows]) + '\n')
 
