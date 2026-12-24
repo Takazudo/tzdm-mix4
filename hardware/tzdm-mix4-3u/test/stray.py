@@ -56,7 +56,7 @@ def coupling(d: dict) -> dict[str, float]:
     copper: dict[str, list] = {}
     for p in d['parts'].values():
         for name, net in p['nets'].items():
-            side = [F.L.F, F.L.B] if p['footprint'] in spec.THROUGH_FP else [F.L.B]
+            side = [F.L.F, F.L.B] if p['footprint'] in spec.THROUGH_FP else [F.L.B if p['rear'] else F.L.F]
             copper.setdefault(net.split('/')[-1], []).append((F.pad(p, name), side))
     steps = []
     for a, b, width, layer in d['tracks']['MIX']:

@@ -18,13 +18,13 @@ REVISION = 'r1'
 HP = 10
 HP_PITCH = 5.08
 PANEL_W, PANEL_H = 50.50, 128.50
-PANEL_T = 2.0                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
+PANEL_T = 1.5                       # black anodised aluminium: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX_L, FIX_D = 10.28, 3.2             # M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
 FIX = {'H1': (44.455, 3.0), 'H2': (6.045, 125.5)}   # top right and bottom left; logo and name use the other two corners
-JACK_BORE_D = 6.6                   # as tzdm-ao: thread 6.0 +/-0.15
+JACK_BORE_D = 7.0                   # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 POT_BORE_D = 7.0                    # shaft 6.0 +0/-0.1, no bushing
 SLIDER_SLOT = (3.0, 38.0)            # lever 2.05 x 6.6 at its foot, travel 30
-LAMP_BORE_D = 3.4                   # lens 3.0 +/-0.2; smaller than the flange of 4.0 +/-0.3
+LAMP_BORE_D = 3.4                   # tip of the clear rod 3.0, its foot 4.5: https://github.com/Takazudo/tzdm-central/tree/main/prints
 
 BOARD_T = 1.6
 BOARD_W, BOARD_H = 50.2, 109.8      # 110 is the project height limit; 0.2 is left for the routed edge
@@ -281,8 +281,9 @@ TRACKS = [
     ('IN4', B, SIGNAL, [(29.05, 76.1), (29.05, 75.2), (28.75, 74.9)]),
     ('IN4', F, SIGNAL, [(28.75, 74.9), (28.25, 74.4), (28.25, 69.4), (30.65, 67), (30.65, 63.5), (31.75, 62.4), (31.75, 55), (32.75, 54), (32.75, 51.8), (30.65, 49.7), (30.65, 48.6), (30.85, 48.4), (30.85, 42.4), (31.85, 41.4), (31.85, 39.1), (30.55, 37.8)]),
     ('IN4', B, SIGNAL, [(30.55, 37.8), (30.55, 37.2)]),
-    ('LAMP_A', B, SIGNAL, [(45.55, 112.3), (45.55, 110.5)]),
-    ('LAMP_K', F, SIGNAL, [(42.45, 111.8), (34.75, 104.1), (32.95, 104.1)]),
+    ('LAMP_A', F, SIGNAL, [(44.9, 112.6), (45.9, 111.6), (46.9, 111.6)]),
+    ('LAMP_A', B, SIGNAL, [(46.9, 111.6), (45.8, 110.5), (45.55, 110.5)]),
+    ('LAMP_K', F, SIGNAL, [(44, 112.6), (43.25, 112.6), (42.45, 111.8), (34.75, 104.1), (32.95, 104.1)]),
     ('LAMP_K', B, SIGNAL, [(32.95, 104.1), (32.35, 104.1)]),
     ('LAMP_K', B, SIGNAL, [(32.25, 104), (32.25, 100.2), (31.75, 99.7), (31.75, 99.4)]),
     ('LEVEL1', F, SIGNAL, [(2.15, 51.9), (2.15, 46.8)]),
@@ -700,6 +701,7 @@ VIAS = {
     'IN2': [(15.75, 38.9), (16.05, 57), (16.65, 58.2)],
     'IN3': [(32.15, 53.3), (26.45, 78.4), (27.65, 79.6)],
     'IN4': [(30.55, 37.8), (28.75, 74.9), (29.05, 76.1)],
+    'LAMP_A': [(46.9, 111.6)],
     'LAMP_K': [(32.95, 104.1)],
     'LEVEL1': [(2.15, 46.8)],
     'LEVEL1_E': [(10.55, 47)],

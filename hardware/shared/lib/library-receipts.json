@@ -143,11 +143,11 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix4.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": {
-      "sha256": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae",
+      "sha256": "987378ee053d05a1616b163e5b1b34d9805c0922c3e24326e3bff1375d03fe21",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
-    "tzdm-mix4.3dshapes/LED_D3.0mm_Everlight_204-10SURD.wrl": {
-      "sha256": "0de9f596a1cdbac1e7b83c682cbbeba8e3f05b7f654dbfde64634a94fcc15fdd",
+    "tzdm-mix4.3dshapes/LED0402-Kingbright-Red.wrl": {
+      "sha256": "b83cc2c21b2aa52fde0e20c28929b4e1abb18b385f2e7bf4783c4b56bb05ed17",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix4.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl": {
@@ -204,11 +204,11 @@
       "source_sha256": "aa2f3eae461a1a216b22560c467746b2285ae7f51a7f517f08b529772eddeb84",
       "change": "library name only"
     },
-    "tzdm-mix4.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod": {
-      "sha256": "9bbbd6d57681d1f1de8de8e2ed5d0691fc24e9b1335de945f2412f08c5cf9a1a",
-      "repository": "tzdm-mix5",
-      "from": "hardware/shared/lib/tzdm-mix5.pretty/LED_D3.0mm_Everlight_204-10SURD.kicad_mod",
-      "source_sha256": "1b0521c25013ce91a9a29d6e33d0d6e989ab2aa2114b0a4ed6c43fd5be4be001",
+    "tzdm-mix4.pretty/LED0402-Kingbright-Red.kicad_mod": {
+      "sha256": "c039f6558dd11200384135187aab4c6b2694bb53eb6cd2a028b669c96da75f15",
+      "repository": "tzdm-ao",
+      "from": "hardware/shared/lib/tzdm-ao.pretty/LED0402-Kingbright-Red.kicad_mod",
+      "source_sha256": "0ccfe01112e4c58e0ac7ee3611bccc42b9835ccc23fecb7fd2a5c7b557a48791",
       "change": "library name only"
     },
     "tzdm-mix4.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": {

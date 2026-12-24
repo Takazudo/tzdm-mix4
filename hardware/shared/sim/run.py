@@ -211,7 +211,7 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, chip='S
             lines += [f'D{ref} {two} {one} D_1N4148W_MAXVF', f'BLEAK{ref} {one} {two} I=25n*exp(0.05526*(temper-25))*max(v({one},{two}), 0)/20']
         elif kind == 'BAV99,215':
             lines += [f'D{ref}A {one} {at(ref, "3")} D_BAV99_TYP', f'D{ref}B {at(ref, "3")} {two} D_BAV99_TYP']
-        elif kind == '204-10SURD/S530-A3':
+        elif kind == 'APG1005SEC/E-T':
             lines.append(f'D{ref} {two} {one} D_LAMP')
         elif kind == 'UA78L05ACDR':
             lines += [f'VREG p5v_x 0 DC {5 if bus else 0}', f'RREG p5v_x {one} 0.1', f'BREG {at(ref, "8")} 0 I={REG_A if bus else 0:g}-i(VREG)']

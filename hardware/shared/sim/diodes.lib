@@ -7,7 +7,7 @@
 .model D_1N4148W_MAXVF D (IS=5.0438e-10 N=1.92 RS=1.92 EG=1.11 XTI=3 CJO=2p M=0.3 TT=4n BV=100 IBV=1u)
 * BAV99, one diode: fit to the typical curves of the Nexperia data sheet of 1 July 2022, Fig. 1. Copied from Takazudo/tzdm-fold@08468df.
 .model D_BAV99_TYP D (IS=4.147e-09 N=1.886 RS=2.47 EG=1.145 XTI=3 CJO=1.5p M=0.33 VJ=0.6 TT=4n BV=100 IBV=0.5u)
-* LED: 1.7 V at 2.5 mA and 2.0 V at 20 mA, read from Everlight's typical curve. LM393B as a switch: 110 mV typical at 2.4 mA.
+* LED: 1.7 V at 2.5 mA and 2.0 V at 20 mA, the typical curve of the 3 mm lamp fitted before. The Kingbright APG1005SEC/E-T has the same 2.0 V at 20 mA; its curve cannot be read at 2.5 mA. LM393B as a switch: 110 mV typical at 2.4 mA.
 * Both copied from Takazudo/tzdm-mix5@aa8e61a hardware/shared/sim/run.py.
 .model D_LAMP D (IS=2.2e-17 N=2 RS=11)
 * Red lamp in the slider: 1.8 V at 20 mA is printed; the current is set by an amplifier, so only its headroom depends on this. Copied from Takazudo/tzdm-ar.

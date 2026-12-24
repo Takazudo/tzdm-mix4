@@ -3,9 +3,9 @@
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <text x="6" y="10">Front</text>
 <rect x="6" y="12" width="50.2" height="109.8" class="edge"/>
-<circle cx="50.3" cy="115.25" r="2" class="body"/>
-<rect x="48.13" y="114.35" width="1.8" height="1.8" class="pad mark"/>
-<circle cx="51.57" cy="115.25" r="0.9" class="pad"/>
+<rect x="49.8" y="115" width="1" height="0.5" class="body"/>
+<rect x="49.5" y="115" width="0.7" height="0.5" class="pad mark"/>
+<rect x="50.4" y="115" width="0.7" height="0.5" class="pad"/>
 <rect x="7.4" y="100.35" width="9" height="10.5" class="body"/>
 <circle cx="11.9" cy="104.85" r="3" class="body"/>
 <rect x="10.935" y="97.455" width="1.93" height="1.83" class="pad"/>
@@ -132,7 +132,7 @@
 <circle cx="52.7" cy="70.85" r="0.85" class="pad"/>
 <rect x="44.5" y="62.35" width="2.6" height="3" class="pad"/>
 <rect x="53.3" y="62.35" width="2.6" height="3" class="pad"/>
-<text x="50.3" y="115.95" class="ref">D11</text>
+<text x="50.3" y="115.6" class="ref small">D11</text>
 <text x="11.9" y="106.3" class="ref">J1</text>
 <text x="21.5" y="106.3" class="ref">J2</text>
 <text x="31.1" y="106.3" class="ref">J3</text>
@@ -299,9 +299,6 @@
 <rect x="99.35" y="102.85" width="3.5" height="7" class="body"/>
 <rect x="100.2" y="103.1" width="1.8" height="2.5" class="pad mark"/>
 <rect x="100.2" y="107.1" width="1.8" height="2.5" class="pad"/>
-<circle cx="76.1" cy="115.25" r="2" class="hidden"/>
-<rect x="76.47" y="114.35" width="1.8" height="1.8" class="pad mark"/>
-<circle cx="74.83" cy="115.25" r="0.9" class="pad"/>
 <rect x="112.15" y="24.89" width="2.5" height="4.96" class="body"/>
 <rect x="112.8" y="25.4" width="1.2" height="0.9" class="pad mark"/>
 <rect x="112.8" y="28.7" width="1.2" height="0.9" class="pad"/>

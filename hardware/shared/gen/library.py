@@ -34,10 +34,10 @@ SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 SYMBOLS = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PWR_FLAG', 'UA78L05ACDR', 'BAV99'),
                            'tzdm-fold'), 'LED': 'tzdm-mix5', 'LM393BIPWR': 'tzdm-mix5', 'OPA2197IDR': 'tzdm-ab', 'RV09AF': 'tzdm-scopes', 'PTL30': 'tzdm-ar'}
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
-MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP]
+MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP | {spec.LAMP_FP}]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_TSSOP-14_4.4x5.0', 'D_SOD-123')
 # Files that do not come from tzdm-fold.
-ORIGIN = {'SOD-123': 'tzdm-ao', 'D_SOD-123': 'tzdm-ao', 'TSSOP-8_4.4x3mm_P0.65mm': 'tzdm-mix5', spec.LAMP_FP: 'tzdm-mix5',
+ORIGIN = {'SOD-123': 'tzdm-ao', 'D_SOD-123': 'tzdm-ao', 'TSSOP-8_4.4x3mm_P0.65mm': 'tzdm-mix5', spec.LAMP_FP: 'tzdm-ao',
           spec.SLIDER_FP: 'tzdm-ar', spec.SMALL_FP: 'tzdm-scopes'}
 AO_MESH = 'hardware/shared/models/kicad-packages/SOD-123.glb'       # tzdm-ao keeps its package models in another folder
 
