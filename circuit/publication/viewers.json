@@ -5,12 +5,12 @@
   "variants": [
     {
       "id": "tzdm-mix4-3u",
-      "sha256": "dae58ca5ad9d9c1c61e6d5b33e7d314a15cc18963f2e2859dd37f601c3a951a5",
-      "bytes": 5387784,
+      "sha256": "1f8f3d000688fa05e985ff40b853293d217a7351ef16023591f25947e062d268",
+      "bytes": 5337988,
       "sources": {
-        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u.kicad_pcb": "92e6b481ef0fb62e1dc085c3a34edb5fe60f6f7ec09f6565c7954b17e992a533",
-        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u-panel.kicad_pcb": "41b8adbd03a213d4cd4813898e2fdfe2b5caf5d6dbe1a419e9e2b167ed5a7781",
-        "hardware/shared/gen/model_geometry.py": "ffc29959f8e6f72b083bd017fbb6611ebd17f09511a4dd8e171b89576e0e95e8"
+        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u.kicad_pcb": "9a3a516b5b0fc4b77ab4c3fc472317e0957d6eb086462884e0b2fae730a78380",
+        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u-panel.kicad_pcb": "6cea07a18ee536beb89ac7a82d56f24e6c6845226cc3270aa799b034e3e3d798",
+        "hardware/shared/gen/model_geometry.py": "d9b7e83ca774e1d8e552818c3c199a9c8973bd3c76aebbe27584bda4bad2c057"
       }
     }
   ]

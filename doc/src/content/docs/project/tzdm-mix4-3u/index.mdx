@@ -10,18 +10,18 @@ Eurorack 3U four-input mixer with a CV input for every channel. **Physical hold:
 
 | Item | Value |
 | --- | --- |
-| Panel | 50.50 × 128.50 mm (10HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 50.50 × 128.50 mm (10HP), 1.5 mm black anodised aluminium, white print |
 | Board | 50.2 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 178: ten jacks, five sliders with a lamp in the lever, five small pots and one CLIP lamp on the front, everything else on the rear |
+| Parts | 178: ten jacks, five sliders with a lamp in the lever, five small pots and the CLIP lamp, a small red LED, on the front, everything else on the rear |
 | Columns | Channels 1 to 4 and the master, 9.6 mm apart: slider, small CV depth pot, CV jack, signal jack |
-| Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Depth behind the panel | 29.7 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with five sliders, five small potentiometers, ten jacks, the lamp and the power header](/img/tzdm-mix4-3u/layout.svg)
 
-Columns 1 to 4 are the channels, the right column is the master with OUT at its lower end. The CLIP lamp is below OUT. The sliders have 30 mm of travel, and up is more.
+Columns 1 to 4 are the channels, the right column is the master with OUT at its lower end. The CLIP lamp is below OUT. It is a small LED on the board, and a [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) carries its light to the panel. The sliders have 30 mm of travel, and up is more.
 
-The CV depth pots are small ones without knobs, because they are set now and then. Their 6 mm shafts stand 14 mm out of the panel, with a white line on top. They have their zero in the middle and click there. Pots 2 and 4 stand one step lower, because five do not fit side by side. The panel names every part. The board names every jack, slider and pot on its rear side.
+The CV depth pots are small ones without knobs, because they are set now and then. Their 6 mm shafts stand 13.5 mm out of the panel, with a white line on top. They have their zero in the middle and click there. Pots 2 and 4 stand one step lower, because five do not fit side by side. The panel names every part. The board names every jack, slider and pot on its rear side.
 
 [Parts list](/docs/project/tzdm-mix4-3u/bom/)
 
@@ -95,29 +95,30 @@ There is **7.5 mm between the slider levers**, and 8.0 mm between a lever at its
 | Small parts to the pads of the sliders | 2.5 mm or more, as JLCPCB advises for wave soldering |
 | Rear parts to the pins of the 2164 chips | 1.1 mm or more from the keep-out |
 | 100 nF capacitors | 2.8 mm or less from the supply pins |
-| Thread in front of the jack nut | 1.4 mm |
-| Shaft in front of the panel | 14.0 mm |
-| Slider lever in front of the panel | 6.0 mm nominal, 4.7 mm at the worst tolerances |
+| Thread in front of the jack nut | 0.7 mm |
+| Shaft in front of the panel | 13.5 mm |
+| Slider lever in front of the panel | 5.5 mm nominal, 4.2 mm at the worst tolerances |
+| Clear rod in front of the panel | 0.8 mm |
 | Slider lever in its slot | 0.475 mm on each side, 0.175 mm left after tolerances |
 | Shaft of a small pot to a Ø8 mm plug | 8.6 mm, and 5.5 mm to the same module next door |
 | Two Ø8 mm plugs | 1.6 mm side by side |
 | 8 N on an outer pot | The board bends back 0.4 mm. The shaft stays inside its hole |
 
-The checks also reject 71 deliberate faults, such as swapped ends of a potentiometer, a cut servo input or a part too close to a chip that is soldered by hand.
+The checks also reject 72 deliberate faults, such as swapped ends of a potentiometer, a cut servo input or a part too close to a chip that is soldered by hand.
 
 ## The upper half is held by the solder joints
 
 The ten jack nuts hold the board, and all jacks are in the lower half. The sliders and the pots have no nuts, so their solder joints take the force of the hand. **Hold the board from behind when you push hard on the upper half.**
 
-## Solder the 2164 chips before the panel parts
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the rear surface-mount parts, except U1, U2 and U3.
-2. Solder U1, U2 and U3 by hand. Pin 1 is marked with a small triangle.
-3. Fit the header on the rear and solder it from the front.
-4. Put the jacks, the sliders, the small potentiometers and the lamp into the front of the board without solder. The five sliders are the same part. **Sliders 2 and 4 go in upside down:** the four pins of a slider fit only at one end. The terminals of the small pots point down. The short lead of the lamp goes to the square pad, marked `K`.
-5. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-6. Press the potentiometers flat on the board until their lugs snap in. **Turn all five to their click.** Press the sliders flat, check that their levers run freely in the slots, and push the lamp into its hole.
-7. Solder all panel parts from the rear with no-clean solder, the pots only once and for 3 seconds at 350 °C or less. The sliders must not be washed.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1, pin 1 of U1, U2 and U3 with the small triangle, and the cathode of the lamp D11 with `K`. **Sliders 2 and 4 are upside down:** the four pins of a slider fit only at one end. The terminals of the small pots point down.
+3. **Do not wash the board** once the sliders are on it. JLCPCB must know this before an order. For a pot that you solder yourself: once, for 3 seconds at 350 °C or less, turned to its click.
+4. Stand the [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the CLIP lamp D11, with its pocket down. It is printed at home and needs no glue: the panel holds it.
+5. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+6. Check that the slider levers run freely in their slots.
 
 ## Holds
 
@@ -131,6 +132,6 @@ The ten jack nuts hold the board, and all jacks are in the lower half. The slide
 | Lugs of the small pots in their slots, and the direction of the white line | Try one real pot |
 | Stiffness at the sliders and pots, and at the header, 12 mm below the last jacks | Move the sliders and plug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
-| Nut, washer, screw head and plug sizes | Measure the real parts |
+| Nut, screw head and plug sizes | Measure the real parts |
 | Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Thump, crosstalk, hum and noise | Bench tests, see [verification](/docs/verification/) |

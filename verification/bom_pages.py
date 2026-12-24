@@ -68,7 +68,7 @@ sidebar_position: 1
 | --- | --- | --- | --- | --- |
 {table}
 
-The rear surface-mount parts are for machine assembly, except the three SSI2164 chips. These, the header, the lamp, the sliders, the pots and the jacks are soldered by hand; JLCPCB may be able to mount the sliders, see [separately bought parts](https://tzdm.zudolab.dev/docs/project/hand-parts/). RV6 to RV10 are the small pots without knobs. The jacks need their own nuts and washers, whose sizes have no source yet. The list also needs one board, one panel and the rack screws for your case.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get yet are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet). The sliders must not be washed. RV6 to RV10 are the small pots without knobs. Each jack needs an M6 × 0.5 nut and a [washer 6 × 9 × 0.5 mm](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers). The nut size has no source yet. The CLIP lamp needs one [clear rod](https://github.com/Takazudo/tzdm-central/tree/main/prints), printed at home. The list also needs one board, one panel and the rack screws for your case.
 '''
 
 
