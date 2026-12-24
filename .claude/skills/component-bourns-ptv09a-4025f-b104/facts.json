@@ -97,7 +97,7 @@
       "class": "PROJECT_STATE",
       "value": {
         "terminal_holes": "3 x dia 1.0 +0.2, pitch 2.5",
-        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 apart",
+        "tab_holes": "2 x 1.8 x 2.2 (+0.2) slots, 10.6 over the outer edges, so centres at 4.4 from the axis",
         "row_offset_mm": 7.0,
         "project": "tzdm-mix4:PTV09A-4020F; the shaft length does not change the land"
       },
@@ -150,7 +150,7 @@
       "record_id": "rec-ptv09a-4025f-b104",
       "source_id": "src-ptv09a-4025f-b104-project",
       "class": "PROJECT_STATE",
-      "value": "RV1 to RV4 are the channel LEVEL pots and RV5 is MASTER LEVEL, each across +5 V. RV6 to RV9 are the channel CV depth pots and RV10 is the master CV depth pot, each across its CV jack: at most 1.8 mW at 12 V and the lowest track resistance. Placed as tzdm-mix4-3u: RV1, RV2, RV3, RV4, RV5, RV6, RV7, RV8, RV9, RV10.",
+      "value": "RV1 LEVEL 1, RV2 LEVEL 2, RV3 LEVEL 3, RV4 LEVEL 4, RV5 MASTER LEVEL. Placed as tzdm-mix4-3u: RV1, RV2, RV3, RV4, RV5.",
       "unit": "NONE",
       "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
       "locator": "Section LINES: every part of this line",
@@ -164,7 +164,7 @@
       "record_id": "rec-ptv09a-4025f-b104",
       "source_id": "src-ptv09a-4025f-b104-jlcpcb",
       "class": "PROJECT_STATE",
-      "value": "C5830005: 10 per module. No parts are ordered or allocated.",
+      "value": "C5830005: 5 per module. No parts are ordered or allocated.",
       "unit": "NONE",
       "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
       "locator": "Section: procurement of this line; no allocation record exists",
