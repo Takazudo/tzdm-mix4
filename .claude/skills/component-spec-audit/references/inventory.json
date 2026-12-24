@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 32,
-    "fitted_lines": 32,
+    "orderable_lines": 33,
+    "fitted_lines": 33,
     "dnp_or_hand_fit_lines": 0,
     "fitted_placements": 157,
     "dnp_placements": 0
@@ -110,7 +110,21 @@
           "board": "tzdm-mix4-3u",
           "refdes": "RV5",
           "dnp": false
-        },
+        }
+      ]
+    },
+    {
+      "line_id": "line-rv09af-40-25k-b100k",
+      "mpn": "RV09AF-40-25K-B100K",
+      "manufacturer": "Alpha",
+      "lcsc": "",
+      "package": "9 mm potentiometer, rear mount, 25 mm knurled shaft with a white line (THT)",
+      "dnp": false,
+      "owner_skill": "component-alpha-rv09af-40-25k-b100k",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "small 100 k linear panel potentiometer without a knob",
+      "placements": [
         {
           "board": "tzdm-mix4-3u",
           "refdes": "RV6",

@@ -3,6 +3,7 @@
   "recordIds": [
     "rec-wqp518ma",
     "rec-ptv09a-4025f-b104",
+    "rec-rv09af-40-25k-b100k",
     "rec-everlight-204-10surd",
     "rec-idc2-54-01-05pzs",
     "rec-ssi2164s-tu",
@@ -88,6 +89,8 @@
     "src-ptv09a-4025f-b104-ds",
     "src-ptv09a-4025f-b104-jlcpcb",
     "src-ptv09a-4025f-b104-project",
+    "src-rv09af-40-25k-b100k-ds",
+    "src-rv09af-40-25k-b100k-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -190,6 +193,8 @@
     "src-ptv09a-4025f-b104-ds",
     "src-ptv09a-4025f-b104-jlcpcb",
     "src-ptv09a-4025f-b104-project",
+    "src-rv09af-40-25k-b100k-ds",
+    "src-rv09af-40-25k-b100k-project",
     "src-rc0603fr-07100kl-ds",
     "src-rc0603fr-07100kl-jlcpcb",
     "src-rc0603fr-07100kl-project",
@@ -247,6 +252,11 @@
     {
       "recordId": "rec-ptv09a-4025f-b104",
       "sourceId": "src-ptv09a-4025f-b104-ds",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-rv09af-40-25k-b100k",
+      "sourceId": "src-rv09af-40-25k-b100k-ds",
       "documentKind": "datasheet"
     },
     {
@@ -402,8 +412,8 @@
   ],
   "documentExceptions": [],
   "expect": {
-    "records": 32,
-    "sources": 100,
+    "records": 33,
+    "sources": 102,
     "integrationRules": 0,
     "packages": 0
   }

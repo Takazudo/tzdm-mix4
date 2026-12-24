@@ -15,10 +15,12 @@ GND, VCC, VEE, P5V, N5V = 'GND', 'VCC', 'VEE', '+5V', '-5V'
 
 R0603, R1206, C0603, C1206 = 'R_0603_1608Metric', 'R_1206_3216Metric', 'C_0603_1608Metric', 'C_1206_3216Metric'
 JACK_FP, POT_FP, LAMP_FP = 'Jack_3.5mm_QingPu_WQP518MA', 'PTV09A-4020F', 'LED_D3.0mm_Everlight_204-10SURD'
+SMALL_FP = 'Potentiometer_Alpha_RV09AF-40'                  # the small potentiometer: its knurled shaft is the knob
+POT_FPS = (POT_FP, SMALL_FP)
 POWER_FP = 'IDC-Header_2x05_XUNPU_Vertical'
 
 # Parts that stand on the front of the board. Everything else stands on the rear.
-FRONT_FP = {JACK_FP, POT_FP, LAMP_FP}
+FRONT_FP = {JACK_FP, *POT_FPS, LAMP_FP}
 THROUGH_FP = FRONT_FP | {POWER_FP}
 
 
@@ -30,6 +32,7 @@ def _r(value, mpn, lcsc, fp=R0603):
 LINES = {
     'jack': ('WQP518MA', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
     'pot': ('PTV09A', '100k linear', POT_FP, 'PTV09A-4025F-B104', 'Bourns', 'C5830005'),
+    'small100k': ('RV09AF', '100k linear', SMALL_FP, 'RV09AF-40-25K-B100K', 'Alpha', ''),
     'lamp': ('LED', 'red 3 mm', LAMP_FP, '204-10SURD/S530-A3', 'Everlight', 'C99772'),
     'power': ('Conn_02x05_Odd_Even', 'IDC2.54-01-05PZS', POWER_FP, 'IDC2.54-01-05PZS', 'XUNPU', 'C7501626'),
     'vca': ('SSI2164', 'SSI2164', 'SOIC-16_3.9x9.9mm_P1.27mm', 'SSI2164S-TU', 'Sound Semiconductor', ''),
@@ -65,7 +68,7 @@ JACKS = {**{f'J{n}': (f'IN {n}', f'IN{n}') for n in ROWS[:4]}, 'J5': ('OUT', 'OU
 INPUTS = tuple(j for j in JACKS if j != 'J5')
 # reference: (name, kind, counter-clockwise end, wiper, clockwise end)
 POTS = {**{f'RV{n}': ('MASTER LEVEL' if n == MASTER else f'LEVEL {n}', 'pot', GND, f'LEVEL{n}', P5V) for n in ROWS},
-        **{f'RV{n + 5}': ('MASTER CV depth' if n == MASTER else f'CV depth {n}', 'pot', GND, f'DEPTH{n}_W', f'CV{n}') for n in ROWS}}
+        **{f'RV{n + 5}': ('MASTER CV depth' if n == MASTER else f'CV depth {n}', 'small100k', GND, f'DEPTH{n}_W', f'CV{n}') for n in ROWS}}
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting); section 5 is the supply pair 4 and 11.
 QUAD = {1: ('1', '2', '3'), 2: ('7', '6', '5'), 3: ('8', '9', '10'), 4: ('14', '13', '12')}

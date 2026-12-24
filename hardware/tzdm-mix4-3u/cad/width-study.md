@@ -6,15 +6,15 @@ Every row has two jacks and two potentiometers side by side.
 
 | What | Width needed |
 | --- | --- |
-| Jacks and potentiometers of one row on the board | 45.40 |
+| Jacks and potentiometers of one row on the board | 41.80 |
 | Two 8 mm plugs and two 12 mm knobs, up to the module next door | 42.80 |
 | The same with 10 mm plugs | 46.80 |
 
 | Width | Panel | Board | Left on the board | Left in front, 8 mm plugs | Left in front, 10 mm plugs | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8HP | 40.30 | 40.0 | -5.40 | -2.16 | -6.16 | fail |
-| 10HP | 50.50 | 50.2 | +4.80 | +8.00 | +4.00 | chosen |
-| 12HP | 60.60 | 60.3 | +14.90 | +18.16 | +14.16 | fits, not needed |
+| 8HP | 40.30 | 40.0 | -1.80 | -2.16 | -6.16 | fail |
+| 10HP | 50.50 | 50.2 | +8.40 | +8.00 | +4.00 | chosen |
+| 12HP | 60.60 | 60.3 | +18.50 | +18.16 | +14.16 | fits, not needed |
 
 At 8HP the parts of one row do not fit side by side. Longer columns do not help: five rows already use the height that the rails leave.
 
