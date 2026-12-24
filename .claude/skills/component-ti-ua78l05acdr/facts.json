@@ -171,7 +171,7 @@
       "record_id": "rec-ua78l05acdr",
       "source_id": "src-ua78l05acdr-project",
       "class": "PROJECT_STATE",
-      "value": "U9 supplies the five LEVEL pots and the -5 V reference, behind 100 ohm and 1 uF. Placed as tzdm-mix4-3u: U9.",
+      "value": "U9 supplies the five LEVEL sliders and the -5 V reference, behind 100 ohm and 1 uF. Placed as tzdm-mix4-3u: U9.",
       "unit": "NONE",
       "conditions": "Design choice. The simulated levels, loops and fault currents are in hardware/shared/sim/results.json. No board of this design has been built.",
       "locator": "Section LINES: every part of this line",

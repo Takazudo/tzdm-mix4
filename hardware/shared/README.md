@@ -9,7 +9,7 @@
 | `gen/board_tools.py` | Board building: part placement on both sides, tracks, vias, ground pour, silk, panel holes, stable save, DRC |
 | `panel/` | Panel generator, an unchanged copy from [tzdm-central](https://github.com/Takazudo/tzdm-central/tree/main/panels). `python3 hardware/shared/panel/sync.py --check` compares it. Change it in central, not here |
 | `gen/exports.py` | Review Gerbers, parts list, placement file, assembly drawing, layer SVG, render |
-| `gen/model_geometry.py` | Jack, pot, lamp, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
+| `gen/model_geometry.py` | Jack, slider, pot, lamp, header, socket and cable shapes from their drawings, clearance and conflict helpers, assembly GLB, CAD receipts |
 | `sim/run.py` | ngspice gates of the whole circuit; writes `sim/results.json`. Name gates to run only those |
 | `sim/plots.py` | The simulated curves of the architecture page (`--check` compares the circuit) |
 
@@ -24,7 +24,7 @@ and the list of files to take.
 ## Frame and sides
 
 Front view, millimetres, X right, Y down, origin at the top left corner of the panel. Board files are shifted by
-`board_tools.ORIGIN` (100, 100). Jacks, pots and the lamp are on the front, every other part is on the rear. A rear part mirrors its
+`board_tools.ORIGIN` (100, 100). Jacks, sliders, pots and the lamp are on the front, every other part is on the rear. A rear part mirrors its
 local Y before it turns, as KiCad stores it: `model_geometry.xform()`.
 
 ## Simulation

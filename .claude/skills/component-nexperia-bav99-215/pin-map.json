@@ -12,21 +12,21 @@
           "name": "A1",
           "footprint_pad": "1",
           "function": "anode of diode 1",
-          "net": "D102/D202/D302/D402/D502: GND"
+          "net": "D102/D202/D302/D402/D502: GND, D601: LEVEL1_E, D602: LEVEL2_E, D603: LEVEL3_E, D604: LEVEL4_E, D605: MASTER_E"
         },
         {
           "symbol_pin": "2",
           "name": "K2",
           "footprint_pad": "2",
           "function": "cathode of diode 2",
-          "net": "D102/D202/D302/D402/D502: GND"
+          "net": "D102/D202/D302/D402/D502: GND, D601/D602/D603/D604/D605: not connected"
         },
         {
           "symbol_pin": "3",
           "name": "K1/A2",
           "footprint_pad": "3",
           "function": "common of both diodes",
-          "net": "D102: S1, D202: S2, D302: S3, D402: S4, D502: S5"
+          "net": "D102: S1, D202: S2, D302: S3, D402: S4, D502: S5, D601: LEVEL1_L, D602: LEVEL2_L, D603: LEVEL3_L, D604: LEVEL4_L, D605: MASTER_L"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

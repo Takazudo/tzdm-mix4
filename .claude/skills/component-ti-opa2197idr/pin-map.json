@@ -40,21 +40,21 @@
           "name": "+IN B",
           "footprint_pad": "5",
           "function": "+IN B (TI D pin 5)",
-          "net": "GND"
+          "net": "DRIVE"
         },
         {
           "symbol_pin": "6",
           "name": "-IN B",
           "footprint_pad": "6",
           "function": "-IN B (TI D pin 6)",
-          "net": "PARK"
+          "net": "MASTER_E"
         },
         {
           "symbol_pin": "7",
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI D pin 7)",
-          "net": "PARK"
+          "net": "MASTER_L"
         },
         {
           "symbol_pin": "8",

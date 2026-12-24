@@ -6,24 +6,26 @@ sidebar_position: 2
 
 ## Plain mixing needs no CV
 
-Patch up to four signals into IN 1 to 4, and OUT to the next module. Turn MASTER LEVEL fully right, then set the four LEVEL knobs. The small CV depth pots do nothing while no CV is patched.
+Patch up to four signals into IN 1 to 4, and OUT to the next module. Push MASTER LEVEL fully up, then set the four LEVEL sliders. The small CV depth pots do nothing while no CV is patched.
 
-LEVEL is not a straight line: the middle of its travel gives about one third of the volume. The last few percent before the right end are all full volume.
+The lamp in each LEVEL lever shows how far the channel is open. The lamp in MASTER LEVEL follows the sound at OUT, so it flickers with the music.
+
+LEVEL is almost a straight line: the middle of its travel gives a little less than half of the volume. The first 3 % at the lower end are silent, and the last 3 to 5 % at the upper end are all full volume.
 
 ## Patches with CV
 
 | To get | Patch | Set |
 | --- | --- | --- |
-| A sound that an envelope opens | Envelope into CV 1 | LEVEL 1 fully left, CV depth 1 right |
+| A sound that an envelope opens | Envelope into CV 1 | LEVEL 1 fully down, CV depth 1 right |
 | Ducking: one sound makes room for another | Envelope of the kick drum into CV 2 | LEVEL 2 up, CV depth 2 left |
 | Tremolo | Slow LFO of ±5 V into CV 1 | LEVEL 1 in the middle, CV depth 1 a little to the right |
-| Crossfade between two channels | One voltage of 0 to 5 V into CV 1 and CV 2 | LEVEL 1 left and CV depth 1 right; LEVEL 2 right and CV depth 2 left |
+| Crossfade between two channels | One voltage of 0 to 5 V into CV 1 and CV 2 | LEVEL 1 down and CV depth 1 right; LEVEL 2 up and CV depth 2 left |
 | A fade of the whole mix | Envelope or LFO into MASTER CV | MASTER LEVEL and its CV depth as for a channel |
 
 - 5 V at full depth covers the whole range. A CV beyond the range does no harm: the channel is then just silent or fully open.
-- **With ENV of [tzdm-ar](https://github.com/Takazudo/tzdm-ar), set CV depth to about 80 % of its travel**, with LEVEL fully left. ENV reaches 8 V, so at full depth the top of the envelope is cut flat. This comes from the [simulation of both modules together](https://tzdm.zudolab.dev/docs/verification/signals/).
+- **With ENV of [tzdm-ar](https://github.com/Takazudo/tzdm-ar), set CV depth to about 80 % of its travel**, with LEVEL fully down. ENV reaches 8 V, so at full depth the top of the envelope is cut flat. This comes from the [simulation of both modules together](https://tzdm.zudolab.dev/docs/verification/signals/).
 - The volume follows the voltage in a straight line. An envelope with an exponential decay sounds natural that way.
-- CV depth has no click in the middle. A small rest of the CV can remain near the centre, so unplug the cable if a channel must not move at all.
+- CV depth clicks in the middle, where the CV does nothing. A small rest can remain, because the click and the electrical middle are not exactly the same. Unplug the cable if a channel must not move at all.
 
 ## Mixing control voltages
 
@@ -33,7 +35,7 @@ Everything is DC-coupled, so a slow voltage passes like a sound. By calculation 
 
 The lamp watches the sum of the four channels **before** MASTER LEVEL. It lights at about ±10 V, shortly before the sum is cut off. Two channels at full volume with ±5 V signals can reach that.
 
-Turn the channel LEVEL knobs down when it lights. MASTER LEVEL makes the result quieter, but the peaks are already cut off.
+Pull the channel LEVEL sliders down when it lights. MASTER LEVEL makes the result quieter, but the peaks are already cut off.
 
 ## Patch it safely
 
@@ -51,18 +53,18 @@ These are results of the simulation and of data sheet limits.
 
 ## Test a new board outside the case first
 
-Use a bench supply with a current limit of 100 mA for each rail. Turn all LEVEL knobs left and all CV depth pots to the middle. Stop at the first step that fails.
+Use a bench supply with a current limit of 100 mA for each rail. Pull all LEVEL sliders down and turn all CV depth pots to their click. Stop at the first step that fails.
 
 | Step | Do | Expect |
 | --- | --- | --- |
 | 1. Shorts, no power | Measure header pins 1 and 9, `VCC`, `VEE`, `+5V` and `-5V` to ground | No short |
 | 2. Rails | Switch on ±12 V. Measure `VCC` and `VEE` | At least 11.3 V each way |
-| 3. Current | Read both rails with nothing patched | At most about 55 mA from +12 V and 51 mA from −12 V |
+| 3. Current | Read both rails with nothing patched | At most about 69 mA from +12 V and 57 mA from −12 V |
 | 4. References | Measure `+5V` and `-5V` | 4.8 to 5.2 V, and the same value negative within 1 % |
-| 5. Control voltages | Measure `VC1` to `VC5` with LEVEL left, then right | Left: about 3 to 4 V (V2164) or 5 to 6 V (SSI2164). Right: 0 V within 10 mV |
-| 6. Each channel | ±5 V sine into one IN, its LEVEL and MASTER LEVEL right | The same sine at OUT, same polarity, within 6 % |
-| 7. CV, both ways | 5 V into CV. LEVEL left and depth right, then LEVEL right and depth left | Full volume, then silence |
-| 8. DC at OUT | Inputs open, all LEVEL right | Within ±40 mV |
-| 9. Silence | All LEVEL left, a loud signal at every IN | No sound. Measure DC at OUT here too |
-| 10. CLIP | +11 V, then −11 V into one IN, LEVEL right | The lamp lights both ways |
+| 5. Control voltages | Measure `VC1` to `VC5` with LEVEL down, then up | Down: about 3 to 4 V (V2164) or 5 to 6 V (SSI2164). Up: 0 V within 10 mV. The lamp in LEVEL 1 to 4 lights on the way up. If it stays dark, look at the [hold on the lamp pins](/docs/project/next-actions/) |
+| 6. Each channel | ±5 V sine into one IN, its LEVEL and MASTER LEVEL up | The same sine at OUT, same polarity, within 6 %. The lamp in MASTER LEVEL lights |
+| 7. CV, both ways | 5 V into CV. LEVEL down and depth right, then LEVEL up and depth left | Full volume, then silence |
+| 8. DC at OUT | Inputs open, all LEVEL up | Within ±40 mV |
+| 9. Silence | All LEVEL down, a loud signal at every IN | No sound. Measure DC at OUT here too |
+| 10. CLIP | +11 V, then −11 V into one IN, LEVEL up | The lamp lights both ways |
 | 11. Short | Short OUT to ground with a full signal | It recovers at once, and the 1 kΩ resistor stays only warm |

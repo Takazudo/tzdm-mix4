@@ -370,7 +370,7 @@ def prism(shape, y0: float, y1: float, colour):
     return mesh
 
 
-def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float, limit=5_200_000, nuts: dict[str, tuple] | None = None) -> None:
+def write_glb(board: Path, panel: list | Path, out: Path, parts: dict[str, dict], board_t: float, panel_t: float, limit=5_600_000, nuts: dict[str, tuple] | None = None) -> None:
     """Board, panel, parts, trial hardware and power cable in one GLB. parts: exports.parts(board).
 
     The board and panel files must share their coordinates. Frame: metres, x right, y out of the board front with 0 at its

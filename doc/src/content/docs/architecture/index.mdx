@@ -17,12 +17,13 @@ flowchart TB
   S --> C["CLIP lamp"]
 ```
 
-All five amplifiers are equal, and each has its own knobs and CV:
+All five amplifiers are equal, and each has its own slider, pot and CV:
 
 ```mermaid
 flowchart LR
   CV((CV)) --> D["CV depth, -1 to +1"] --> N["LEVEL + depth x CV"]
-  L["LEVEL knob"] --> N
+  L["LEVEL slider"] --> N
+  N --> B["Lamp in the lever"]
   N --> V["Servo"] --> G["Gain, 0 to 1"]
 ```
 
@@ -33,6 +34,17 @@ The [linear 2164 amplifier](/docs/architecture/linear-amplifier/) page explains 
 ![Gain of a channel while an envelope opens and closes it](/simulation/envelopes.svg)
 
 Both pictures are simulated, not measured.
+
+## The levers of the sliders carry a lamp each
+
+An op amp drives each lamp and holds the voltage at its 2.2 kΩ resistor equal to its input. So the current follows the control exactly, and the voltage of the lamp does not matter.
+
+| Lamp | Follows | Current (simulated) |
+| --- | --- | --- |
+| LEVEL 1 to 4 | The mean of the slider and CV × depth, through 100 kΩ each | Down 0.00, middle 0.53, up 1.13 mA; 3.7 mA with 12 V of CV on top |
+| MASTER LEVEL | The positive half of the output voltage | 0.77 mA on average for a sine of 5 V peak at OUT, 4.2 mA at its highest peak |
+
+A BAV99 across each lamp takes the current when the input is negative, so the lamp never sees more than about 0.7 V in reverse. The data sheet of the slider does not say which pin is the anode; that is a [hold](/docs/project/next-actions/).
 
 ## Values
 
@@ -56,7 +68,8 @@ The output takes its feedback from the jack side of the 1 kΩ resistor, so a loa
 | U3 | Master amplifier; two cells are unused and grounded |
 | U4, U5 | CV depth and servo of channels 1 to 4 |
 | U6 | CV depth and servo of the master, sum, output |
-| U7 | −5 V; the second half is parked |
+| U7 | −5 V, and the lamp in MASTER LEVEL |
+| U10 | The lamps in LEVEL 1 to 4 |
 | U8 | CLIP lamp |
 | U9 | +5 V |
 
@@ -70,16 +83,17 @@ The output takes its feedback from the jack side of the 1 kΩ resistor, so a loa
 | `CVn` | Tip of J6 to J10, clockwise end of the depth pot, one 100 kΩ resistor | |
 | `CVDn` | Output of the CV depth op amp | (2w − 1) × CV |
 | `LEVELn` | Wiper of RV1 to RV5 | 0 to 5 V |
-| `Sn` | Servo input, output of the reference cell, clamp diodes, both 46.4 kΩ resistors, 3.32 MΩ, 100 pF | Summing node of the control, held at 0 V. High impedance |
+| `Sn` | Servo input, output of the reference cell, clamp diodes, both 46.4 kΩ resistors, 1.5 MΩ, 100 pF | Summing node of the control, held at 0 V. High impedance |
 | `VCn` | Control pins of both cells | 0 V is full volume, more is quieter |
 | `REFn`, `AUDIOn` | Current inputs of the two cells | Held at 0 V by the chip |
 | `MIX` | Output pins of the four audio cells (U1.5, U1.12, U2.5, U2.12), U6.9 | Shared summing node of the audio |
 | `SUM` | U6.8 | The mix, inverted, before MASTER LEVEL |
 | `MOUT` | Output of the master audio cell, U6.13 | Summing node of the output |
 | `OUT` | J5 tip, 1 kΩ, output feedback | |
+| `LEVELn_L`, `MASTER_L` | U10.1, U10.7, U10.8, U10.14, U7.7, pin L of RV1 to RV5 | Lamp anodes, if L is the anode. The nets on `_E` lead back to the op amp |
 | `VCC`, `VEE` | Supply pins | Rails behind the diodes and fuses |
-| `+5V`, `-5V` | U9.1, U7.1 | For the LEVEL pots and the references |
-| none | MODE pin of U1 to U3, U9.4, U9.5, switch contact of J5 | Explicit no-connects. MODE open is class AB |
+| `+5V`, `-5V` | U9.1, U7.1 | For the LEVEL sliders and the references |
+| none | MODE pin of U1 to U3, U9.4, U9.5, switch contact of J5, pin B of RV1 to RV5 | Explicit no-connects. MODE open is class AB |
 
 The switch contacts of all other jacks go to ground, so an input without a plug reads 0 V. `hardware/shared/gen/spec.py` is the complete list.
 
@@ -94,7 +108,7 @@ flowchart TB
 
 | | +12 V | −12 V |
 | --- | --- | --- |
-| Current, from data sheet maxima | 55 mA | 51 mA |
+| Current, from data sheet maxima | 69 mA | 57 mA |
 
 - The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C.
 - The diodes in the rails block a reversed power cable.
