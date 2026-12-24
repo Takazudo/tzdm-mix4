@@ -1,6 +1,6 @@
 # tzdm-mix4-3u
 
-Four-input mixer with voltage control for Eurorack 3U, 10HP. J1 to J4 are the inputs, J6 to J9 their CV inputs, J10 MASTER CV and J5 OUT. RV1 to RV4 are the LEVEL knobs, RV6 to RV9 the CV depth knobs, RV5 and RV10 the same for the master. D11 is the CLIP lamp. The power header is shrouded. Digital work on physical hold.
+Four-input mixer with voltage control for Eurorack 3U, 10HP. J1 to J4 are the inputs, J6 to J9 their CV inputs, J10 MASTER CV and J5 OUT. RV1 to RV4 are the LEVEL knobs, RV6 to RV9 the small CV depth pots, RV5 and RV10 the same for the master. D11 is the CLIP lamp. The power header is shrouded. Digital work on physical hold.
 
 - `cad/layout.py` is the only source of the board and panel geometry, including every track and via. After a change, run `/usr/bin/python3 cad/build.py` (KiCad 10.0.9, trimesh), `python3 cad/width_study.py` and `/usr/bin/python3 test/stray.py` (ngspice 42, about 3 minutes), then commit every file they write. `cad/build.py --renders DIR` also writes pictures to look at.
 - `cad/panel.py` holds the names on the panel and the signal path of its lines. Positions come from `layout.py`, the look from `hardware/shared/panel/`.

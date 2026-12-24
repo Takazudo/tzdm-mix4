@@ -12,15 +12,17 @@ Eurorack 3U four-input mixer with a CV input for every channel. **Physical hold:
 | --- | --- |
 | Panel | 50.50 × 128.50 mm (10HP), 2.0 mm black anodised aluminium, white print |
 | Board | 50.2 × 109.8 mm, 2 layers, 1.6 mm |
-| Parts | 157: ten jacks, ten potentiometers and one lamp on the front, everything else on the rear |
+| Parts | 157: ten jacks, five knob pots, five small pots and one lamp on the front, everything else on the rear |
 | Rows | 19.00 mm apart |
 | Columns | IN, CV, LEVEL and CV depth, 11.6, 12.6 and 13.6 mm apart |
 | Depth behind the panel | 28.7 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
+| Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left |
 
 ![Front and rear views of the board with ten jacks, ten potentiometers, the lamp and the power header](/img/tzdm-mix4-3u/layout.svg)
 
-Rows 1 to 4 are the channels. The last row is the master: OUT, MASTER CV, MASTER LEVEL and MASTER CV depth. The CLIP lamp is below it, between the two knobs. The panel names every jack, knob and the lamp. The board names every jack, knob and the lamp on its rear side.
+Rows 1 to 4 are the channels. The last row is the master: OUT, MASTER CV, MASTER LEVEL and MASTER CV depth. The CLIP lamp is below it, between the two pots.
+
+The CV depth pots are small ones without knobs, because they are set now and then. Their 6 mm shafts stand 14 mm out of the panel, with a white line on top. The panel names every part. The board names every jack, knob and the lamp on its rear side.
 
 [Parts list](/docs/project/tzdm-mix4-3u/bom/)
 
@@ -69,9 +71,9 @@ The header drawing shows the key slot in the middle of one long side but does no
 | **10HP, chosen** | +4.80 mm | +8.00 mm | +4.00 mm |
 | 12HP | +14.90 mm | +18.16 mm | +14.16 mm |
 
-A row has two jacks and two knobs. The first figure counts their bodies and pads on the board. The others count plugs and Ø12 mm knobs in front of the panel, up to the same module next door. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
+A row has two jacks and two pots. The first figure counts their bodies and pads on the board. The others count plugs and two Ø12 mm knobs in front of the panel, up to the same module next door. The panel widths come from [Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm).
 
-The columns share the free width evenly: 1.6 mm is left between two Ø10 mm plugs, between such a plug and a knob, and between two knobs. **That is tight for fingers with large knobs.** Knobs of Ø10 to 12 mm suit this panel.
+1.6 mm is left between two Ø10 mm plugs, and between such a plug and a Ø12 mm knob. The small shafts of the CV depth pots leave 4.6 mm beside the knobs. Knobs of Ø10 to 12 mm suit this panel.
 
 ## Digital checks pass
 
@@ -90,33 +92,34 @@ The columns share the free width evenly: 1.6 mm is left between two Ø10 mm plug
 | 100 nF capacitors | 2.4 mm or less from the supply pins |
 | Thread in front of the jack nut | 1.4 mm |
 | Shaft in front of the panel | 14.0 mm |
-| Ø12 mm knob to a Ø8 mm plug | 2.6 mm in the same row, 3.0 mm to the same module next door |
+| Ø12 mm knob to a Ø8 mm plug | 2.6 mm in the same row. The small shafts are 6.0 mm away from a plug next door |
 | Two Ø8 mm plugs | 3.6 mm side by side, 11 mm in a column |
-| Ø10 mm plugs, reported only | 1.6 mm side by side, 1.6 mm to a knob in the same row, 2.0 mm to a knob next door |
-| 10 N on a knob of the right column | The board bends back 0.4 mm. The shaft stays inside its hole |
+| Ø10 mm plugs, reported only | 1.6 mm side by side, 1.6 mm to a knob in the same row |
+| 10 N on a pot of the right column | The board bends back 0.4 mm. The shaft stays inside its hole |
 
 The checks also reject 64 deliberate faults, such as swapped ends of a potentiometer, a cut servo input or a part too close to a chip that is soldered by hand.
 
 ## The right side is held by the jacks alone
 
-The ten jack nuts hold the left half of the board. The potentiometers have no nuts, so a firm push on a right-hand knob bends the board. With 10 N the calculation gives 0.4 mm, which the panel holes allow, so there is no extra support. **Hold the board from behind when you press the knobs on.** That takes more force than turning them.
+The ten jack nuts hold the left half of the board. The potentiometers have no nuts, so a firm push on a right-hand pot bends the board. With 10 N the calculation gives 0.4 mm, which the panel holes allow, so there is no extra support. **Hold the board from behind when you press the knobs on.** That takes more force than turning them.
 
 ## Solder the 2164 chips before the panel parts
 
 1. Fit the rear surface-mount parts, except U1, U2 and U3.
 2. Solder U1, U2 and U3 by hand. Pin 1 is marked with a small triangle.
 3. Fit the header on the rear and solder it from the front.
-4. Put the jacks, the potentiometers and the lamp into the front of the board without solder. All ten potentiometers are 100 kΩ. The short lead of the lamp goes to the square pad, marked `K`.
+4. Put the jacks, the potentiometers and the lamp into the front of the board without solder. All ten potentiometers are 100 kΩ; RV6 to RV10 are the small ones, with their terminals down. The short lead of the lamp goes to the square pad, marked `K`.
 5. Fit the panel and tighten the jack nuts. The jacks set the distance between the panel and the board, 9.0 mm.
-6. Press the potentiometers flat on the board and push the lamp into its hole. Solder all panel parts from the rear.
+6. Press the potentiometers flat on the board until their lugs snap in, and push the lamp into its hole. Solder all panel parts from the rear, the small ones only once and for 3 seconds at 350 °C or less.
 
 ## Holds
 
 | Hold | Settled by |
 | --- | --- |
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| Stiffness at the right-hand knobs and at the header, 20.6 mm below the last jacks | Push knobs and plug the power cable on a real board |
+| Lugs of the small pots in their slots, and the direction of the white line | Try one real pot |
+| Stiffness at the right-hand pots and at the header, 20.6 mm below the last jacks | Push the pots and plug the power cable on a real board |
 | Side of the key slot against pin 1, and the height of a plugged cable | Measure a real header and cable |
 | Nut, washer, knob, screw head and plug sizes | Measure the real parts |
-| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
+| Metal beside the screw slots (0.90 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Thump, crosstalk, hum and noise | Bench tests, see [verification](/docs/verification/) |

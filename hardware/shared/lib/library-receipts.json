@@ -15,6 +15,14 @@
     "tzdm-ao": {
       "repository": "https://github.com/Takazudo/tzdm-ao",
       "commit": "ba6106f16a77505a587bb8daa672a2745f8407d5"
+    },
+    "tzdm-central": {
+      "repository": "https://github.com/Takazudo/tzdm-central",
+      "commit": "889b09c55b233bce86bba1597c8affa99267cc2b"
+    },
+    "tzdm-scopes": {
+      "repository": "https://github.com/Takazudo/tzdm-scopes",
+      "commit": "726d8d6a9d676d1aa53a7fc83476d1d98c22b80e"
     }
   },
   "files": {
@@ -146,13 +154,18 @@
       "sha256": "af49cb4cb45f74fd1d7582d9f01b989eb6581a83187a4db6aa9c782cc321e9cd",
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
+    "tzdm-mix4.3dshapes/Potentiometer_Alpha_RV09AF-40.wrl": {
+      "sha256": "bcc9aeae8af44a732e0eaff7e5eaf954df1c2a91761b482334c458656d1088c5",
+      "generated_by": "hardware/shared/gen/model_geometry.py"
+    },
     "tzdm-mix4.kicad_sym": {
-      "sha256": "035974e9b332cae1451ec80add0af65994817cdb8a5afd8320d9b43da20a89d6",
+      "sha256": "5be444919c3a88dac642c7b969e411137bd0b5ba7ccdac2e09876193273e13b6",
       "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
         "tzdm-ab: hardware/shared/lib/tzdm-ab.kicad_sym": "98ce09053368f891f0a52cae016b9ffd0d202804e0f69e2fc971acc921e68857",
         "tzdm-fold: hardware/shared/lib/tzdm-fold.kicad_sym": "96e429198e1e6d5c570a3f1731074c2a372253c42790fa7060aaa2b8a5d08da5",
-        "tzdm-mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4"
+        "tzdm-mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4",
+        "tzdm-scopes: hardware/shared/lib/tzdm-scopes.kicad_sym": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2"
       }
     },
     "tzdm-mix4.pretty/C_0603_1608Metric.kicad_mod": {
@@ -198,10 +211,17 @@
       "change": "library name only"
     },
     "tzdm-mix4.pretty/PTV09A-4020F.kicad_mod": {
-      "sha256": "32b1fab8fd7d8705d966a67fc99ab7628a7ae5abaa190efeb0f7e034f762b445",
-      "repository": "tzdm-fold",
-      "from": "hardware/shared/lib/tzdm-fold.pretty/PTV09A-4020F.kicad_mod",
-      "source_sha256": "275e2a8c19a19d0a985539109b3c5fab692288a2de919f1a61e37366b74f2e08",
+      "sha256": "89882f8d8bb27ec30a68df8c566598e83fd53f96a703c0db53f2d5c6b7488d53",
+      "repository": "tzdm-central",
+      "from": "catalog/footprints/PTV09A-4020F.kicad_mod",
+      "source_sha256": "a056e11e1630b8e3bb4778d41ec86c83a779fef904b59e6984ab9fb3a29a78e7",
+      "change": "library name only"
+    },
+    "tzdm-mix4.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod": {
+      "sha256": "ecb4e3b12db57a4e8c65c5267f0820af1b24cf5f7a14c4cb31df0f4a77efe159",
+      "repository": "tzdm-scopes",
+      "from": "hardware/shared/lib/tzdm-scopes.pretty/Potentiometer_Alpha_RV09AF-40.kicad_mod",
+      "source_sha256": "17e89c0b754e4005d2646518f010be8e9b5716042525d7c0817bce1216d5d9ef",
       "change": "library name only"
     },
     "tzdm-mix4.pretty/R_0603_1608Metric.kicad_mod": {

@@ -93,7 +93,7 @@ Take this one for a clean signal path. Take the LM13700 where a thump does not m
 
 | What | Where |
 | --- | --- |
-| Circuit | `amplifier()`, `cell_input()` and, for a CV depth knob, `cv_depth()` in `hardware/shared/gen/spec.py`, with the `VCA` pin table |
+| Circuit | `amplifier()`, `cell_input()` and, for a CV depth pot, `cv_depth()` in `hardware/shared/gen/spec.py`, with the `VCA` pin table |
 | Netlist check | `_amplifier()`, `_cell_input()` and `_depth()` in `hardware/shared/gen/verify.py`, with the deliberate faults |
 | Simulation | `CHIPS`, `deck()` and the gates `gain_law`, `limit_one`, `silence`, `servo_loop`, `steps`, `ramp` and `dc_offset` in `hardware/shared/sim/run.py` |
 | Symbol, footprint, package model | `SSI2164` and `SOIC-16_3.9x9.9mm_P1.27mm` in `hardware/shared/lib/` |
