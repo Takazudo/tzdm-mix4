@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 VARIANT = 'tzdm-mix4-3u'
 SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
-           f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch', *(f'{s}.kicad_sch' for s in ('channel1', 'channel2', 'channel3', 'channel4', 'master', 'mix', 'power'))}
+           f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch', *(f'{s}.kicad_sch' for s in ('channel1', 'channel2', 'channel3', 'channel4', 'master', 'mix', 'lamps', 'power'))}
 
 
 def tree(cad: Path) -> set[str]:

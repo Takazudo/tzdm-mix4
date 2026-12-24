@@ -42,66 +42,69 @@ def draw_board():
     return board
 
 
-# Rear marks: (text, x, y, angle). M is the master row. A test point is an existing pad: its name stands beside a pad of that net.
-MARKS = [
-    ('-12 V', 23.4, 108.8, 0),
-    ('RED STRIPE', 14.5, 108.8, 0),
-    ('+12 V', 29.8, 108.8, 0),
-    ('1', 13.88, 33.61, 0),
-    ('1', 13.88, 71.61, 0),
-    ('K', 34.83, 103.55, 0),
-    ('VC1', 22.23, 40.65, 0),
-    ('VC2', 7.5, 31.68, 90),
-    ('VC3', 22.23, 78.65, 0),
-    ('VC4', 7.5, 69.67, 90),
-    ('VC5', 22.78, 99.9, 90),
-    ('SUM', 17.77, 103.15, 0),
-    ('GND', 8.2, 108.03, 0),
-    ('VCC', 37.92, 110.55, 0),
-    ('VEE', 8.78, 47.75, 0),
-    ('+5V', 45.38, 88.05, 0),
-    ('-5V', 40.1, 84.97, 0),
-    ('U1', 6.8, 39.45, 0),
-    ('U2', 6.8, 77.45, 0),
-    ('U3', 6.7, 95.15, 0),
-    ('CV 4', 20.9, 74.15, 0),
-    ('CV 2', 20.9, 36.15, 0),
-    ('J5 OUT', 4.7, 96.47, 0),
-    ('<M CV', 5.2, 93.5, 0),
-    ('RV10 M\nCV depth', 43.3, 95.5, 0),
-    ('M LEVEL', 32.9, 97, 0),
-    ('CLIP', 37.9, 109.15, 0),
-    ('J1 IN 1', 5.5, 17.55, 0),
-    ('J2 IN 2', 3.5, 32.15, 90),
-    ('J3 IN 3', 5.5, 55.55, 0),
-    ('J4 IN 4', 3.5, 70.15, 90),
-    ('J6 CV 1', 17.1, 17.55, 0),
-    ('J8 CV 3', 17.1, 55.55, 0),
-    ('RV1 LEVEL 1', 33.3, 20.55, 0),
-    ('RV2 LEVEL 2', 29.7, 40.75, 0),
-    ('RV3 LEVEL 3', 33.3, 58.55, 0),
-    ('RV4 LEVEL 4', 29.7, 78.75, 0),
-    ('RV6 CV depth 1', 43.3, 21.95, 0),
-    ('RV7 CV depth 2', 43.3, 39.55, 0),
-    ('RV8 CV depth 3', 43.3, 59.95, 0),
-    ('RV9 CV depth 4', 43.3, 77.55, 0),
+# Names of the panel parts, each beside or behind its part: (text, x, y, angle)
+LABELS = [
+    ('IN 1', 5.98, 102.3, 0),
+    ('IN 2', 15.72, 102, 0),
+    ('IN 3', 25.32, 102.15, 0),
+    ('IN 4', 34.8, 102.12, 90),
+    ('OUT', 44.48, 102.3, 0),
+    ('CV 1', 6.15, 88.35, 90),
+    ('CV 2', 15.6, 88.5, 0),
+    ('CV 3', 25.35, 88.35, 0),
+    ('CV 4', 34.65, 88.2, 0),
+    ('MASTER CV', 46.35, 88.42, 90),
+    ('LEVEL 1', 9, 25.35, 90),
+    ('LEVEL 2', 16.2, 32.25, 90),
+    ('LEVEL 3', 25.35, 36.9, 0),
+    ('LEVEL 4', 35.4, 32.25, 90),
+    ('MASTER LEVEL', 40.2, 29.2, 90),
+    ('CV depth 1', 6.2, 54.72, 0),
+    ('CV depth 2', 17.42, 74, 90),
+    ('CV depth 3', 26.75, 56.88, 0),
+    ('CV depth 4', 34.85, 75.32, 0),
+    ('MASTER CV depth', 43.18, 54.78, 0),
+    ('tzdm-mix4-3u r1', 27.48, 54.3, 0),
 ]
+# Test points are existing pads. A short line leads from the name to its pad: (x, y, angle, line start, line end)
+TEST_POINTS = {
+    'VCC': (25.58, 91, 0, (23.75, 91.56), (23.43, 91.64)),
+    'VEE': (45.3, 19.1, 0, (46.74, 19.95), (46.80, 20.27)),
+    '+5V': (10.88, 86.5, 0, (12.41, 85.64), (12.41, 85.26)),
+    '-5V': (43.48, 34.5, 0, (41.55, 35.01), (41.23, 35.04)),
+    'GND': (39.42, 19.6, 0, (37.50, 19.43), (37.19, 19.43)),
+    'VC1': (30.05, 29, 0, (28.24, 29.09), (27.91, 29.09)),
+    'VC2': (19.35, 21.8, 0, (20.87, 20.96), (21.19, 19.72)),
+    'VC3': (36.25, 47.6, 0, (35.34, 46.74), (35.34, 46.36)),
+    'VC4': (48.9, 40.85, 90, (48.04, 40.17), (47.69, 40.17)),
+    'VC5': (34.75, 28.2, 0, (36.10, 27.35), (36.10, 26.98)),
+    'SUM': (28.52, 85.7, 0, (30.28, 86.52), (30.43, 86.85)),
+}
 
 
 def silk(board):
     rear = pcbnew.B_SilkS
-    for value, x, y, angle in MARKS:
-        T.text(board, value, x, y, angle=angle)
+    for text, x, y, angle in LABELS:
+        T.text(board, text, x, y, angle=angle)
+    for name, (x, y, angle, start, end) in TEST_POINTS.items():
+        T.text(board, name, x, y, angle=angle)
+        T.line(board, rear, start, end)
     (lamp, (x, y, _)), = L.LAMP.items()
     T.text(board, 'K', x - 3.2, y, layer=pcbnew.F_SilkS)
     for chip in ('U1', 'U2', 'U3'):         # under the body: read before the chip is soldered by hand
         x, y, turn = L.PARTS[chip]
-        T.text(board, f'{chip} SSI2164', x, y, angle=90)
-    T.text(board, f'{L.VARIANT} {L.REVISION}', 36.5, 45.4, size=1.2, thickness=0.18, angle=0)
-    x, y = 23.4, 13
-    T.text(board, 'UP', x, y, size=1.2, thickness=0.18)
+        T.text(board, f'{chip} SSI2164', x, y, angle=(turn + 90) % 180)
+    x, y = 25.25, 15.2
+    T.text(board, 'PANEL', x, y + 2.1)
+    T.text(board, 'TOP', x, y + 3.6)
     for wing in (-0.7, 0.7):
-        T.line(board, rear, (x, y - 2.4), (x + wing, y - 1.4))
+        T.line(board, rear, (x, y), (x + wing, y + 0.9))
+    # The pin 1 ring of the header stands between RED and STRIPE.
+    x, y = L.HEADER_X, L.HEADER_Y
+    T.text(board, '-12 V', x + 1.75, y - 5.34)
+    T.text(board, 'RED', x - 3.05, y - 5.34)
+    T.text(board, 'STRIPE', x - 8.1, y - 5.34)
+    T.text(board, '+12 V', x + 7.7, y - 5.34)
 
 
 def draw_panel():
@@ -109,19 +112,24 @@ def draw_panel():
         raise SystemExit('FAIL panel print: ' + '; '.join(faults))
     panel = T.new_board(L.PANEL_T, f'{L.VARIANT} panel', L.REVISION)
     T.outline(panel, 0, 0, L.PANEL_W, L.PANEL_H)
-    for ref, (x, y, _) in L.JACKS.items():
-        T.npth(panel, f'B{ref}', x, y, L.JACK_BORE_D, ref)
-    for ref, (x, y, _) in L.POTS.items():
-        T.npth(panel, f'B{ref}', x, y, L.POT_BORE_D, ref)
-    for ref, (x, y, _) in L.LAMP.items():
-        T.npth(panel, f'B{ref}', x, y, L.LAMP_BORE_D, ref)
+    for part in FACE.parts:
+        if part.window:
+            A.window_on(panel, part)
+        else:
+            T.npth(panel, f'B{part.ref}', part.x, part.y, part.bore, part.ref)
     A.screws_on(panel, FACE)
     A.print_on(panel, FACE)
     return panel
 
 
+# The bodies of the depth pots stand one above the other in neighbouring columns; test/fit.py measures the gap between them.
+DEPTH = [r for r in L.POTS if T.spec.placed()[r]['footprint'] == T.spec.SMALL_FP]
+STAGGERED_POTS = (f'(rule "courtyards of the depth pots: replaced by the check of their bodies" (condition "{" || ".join(f"A.Reference == {r!r}" for r in DEPTH)}")'
+                  ' (constraint courtyard_clearance) (severity ignore))\n')
+
+
 def write(board, path: Path = PCB) -> None:
-    T.save(board, path, T.INTERLOCKED_JACKS)
+    T.save(board, path, T.INTERLOCKED_JACKS + STAGGERED_POTS)
 
 
 def build() -> None:

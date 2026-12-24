@@ -10,3 +10,4 @@
 (rule "silk clearance" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))
 (rule "silk text" (layer "?.Silkscreen") (constraint text_height (min 1.0mm)) (constraint text_thickness (min 0.15mm)))
 (rule "jack courtyards: replaced by the body and terminal clearance check" (condition "A.Reference == 'J*' || B.Reference == 'J*'") (constraint courtyard_clearance) (severity ignore))
+(rule "courtyards of the depth pots: replaced by the check of their bodies" (condition "A.Reference == 'RV6' || A.Reference == 'RV7' || A.Reference == 'RV8' || A.Reference == 'RV9' || A.Reference == 'RV10'") (constraint courtyard_clearance) (severity ignore))

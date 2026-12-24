@@ -86,7 +86,7 @@ CO iout 0 5p
 .ends'''
 FUSE_R = 4.5                       # 1206L016 R1max, one hour after reflow or a trip
 REG_A = 6e-3                       # UA78L05 bias current maximum; the load of +5 V is simulated
-END = 0.01                         # end resistance of a pot as a share of its value: 1 % is the Bourns limit for 100 k
+END = {'10k': 0.002, '100k': 0.01}  # end resistance as a share of the value: 20 ohm for the slider, 1 % for the small pot
 
 
 def sha(data: bytes) -> str:
@@ -158,15 +158,18 @@ SHEETS = {s: {(p.ref, p.unit) for name, p in spec.parts(spec.BOARD) if name == s
 # The CV depth stage alone, into the summing node held at 0 V.
 SHEETS['depth'] = {(p.ref, p.unit) for name, p in spec.parts(spec.BOARD) if name == 'channel1'
                    and {spec.plain(net or '') for net in p.pins.values()} & {'CV1', 'CVD1', 'CVD1_FB', 'CVD1_P', 'DEPTH1_W'}}
+# The lamps with the sliders they stand in, on given voltages of the CV depth outputs and the output amplifier.
+SHEETS['lamps'] |= {(ref, 1) for ref in spec.LAMPS}
+LAMP_FEEDS = {**{f'cvd{n}': 'DC 0' for n in CHANNELS}, 'drive': 'DC 2'}
 SECTIONS = {'OPA4197IPWR': spec.QUAD, 'OPA2197IDR': spec.DUAL}
 
 
 def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, chip='SSI2164', cells=None, offsets=None, cable=0.0, load=100e3, loop=None, tweaks=None,
-         strays=None, noisy=False, exact=(), end=END, bandwidth=BANDWIDTH, comparator=0.0, sheet=None) -> str:
+         strays=None, noisy=False, exact=(), end=None, bandwidth=BANDWIDTH, comparator=0.0, sheet=None, feeds=None) -> str:
     """knobs: travel 0 to 1 by name; sources: SPICE source text by input jack name; cells: {(row, 'reference' or 'audio'): (dB, A)}, gain at 0 V
     and output offset current, default the listed gain and no offset; offsets: {op amp output node: V}; loop: output node of the amplifier that
     gets the loop gain sources; tweaks: {reference: value}; strays: {(net, net): F}; exact: output nodes of the op amps that use the TI model;
-    end: end resistance of the pots; comparator: its input offset; sheet: only the parts of this sheet, on ideal supplies, because the TI model
+    end: end resistance as a share of the value, default END; feeds: {node: source} for the lamps sheet; comparator: its input offset; sheet: only the parts of this sheet, on ideal supplies, because the TI model
     finds no operating point in the whole circuit."""
     knobs, sources, tweaks = OPEN | (knobs or {}), {spec.JACKS[r][0]: 'DC 0' for r in spec.INPUTS} | (sources or {}), tweaks or {}
     data = CHIPS[chip]
@@ -178,6 +181,7 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, chip='S
         rail = bus - 0.4
         lines += [f'V_{name} {name} 0 DC {volt:g}' for name, volt in (('vcc', rail), ('vee', -rail), ('p5v', 5), *((('n5v', -5),) if loop != 'n5v' else ()))]
         lines += ['VS1 s1 0 DC 0'] if sheet == 'depth' else []
+        lines += [f'VF_{name} {name} 0 {source}' for name, source in (LAMP_FEEDS | (feeds or {})).items()] if sheet == 'lamps' else []
     for ref, p in PLACED.items():
         if sheet and ref not in {r for r, _ in SHEETS[sheet]}:
             continue
@@ -190,7 +194,11 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, chip='S
                 lines += [f'RL{ref} {at(ref, "T")} 0 {load:g}', *([f'CL{ref} {at(ref, "T")} 0 {cable:g}'] if cable else [])]
         elif ref[:2] == 'RV':
             travel, total = knobs[spec.POTS[ref][0]], ohms(ref)
-            lines += [f'R{ref}A {one} {two} {total * max(travel, end, 1e-6):g}', f'R{ref}B {two} {at(ref, "3")} {total * max(1 - travel, end, 1e-6):g}']
+            stop = max(END[p['value'].split()[0]] if end is None else end, 1e-6)
+            travel = 1 - travel if ref in spec.TURNED else travel
+            lines += [f'R{ref}A {one} {two} {total * max(travel, stop):g}', f'R{ref}B {two} {at(ref, "3")} {total * max(1 - travel, stop):g}']
+            if ref in spec.LAMPS and sheet in (None, 'lamps'):
+                lines.append(f'D{ref} {at(ref, "L")} {at(ref, "E")} D_SLIDER')
         elif ref == 'P1':
             continue
         elif ref[0] in 'RC':
@@ -302,10 +310,24 @@ def margin(out: str, sheet: str, **kw) -> float:
     control = (f'ac dec 100 1k 100meg\nlet tv=-v({out}_amp)/v({out})\nwrdata out1 tv\nalter vinj ac=0\nalter iinj ac=1\n'
                'ac dec 100 1k 100meg\nlet ti=-i(vinj)/(i(vinj)+1)\nwrdata out2 ti')
     # The TI model misses some operating points. Another bus voltage or CV of a few tenths of a volt finds one and leaves the loop as it is.
-    for shift in (0, 0.1, 0.3, -0.2, 0.5, -0.4, 1.0):
+    # Around a lamp the voltages of the simple model are the start.
+    hint = ''
+    if sheet == 'lamps':
+        nets = [f'{lamp_}_{x}' for lamp_ in ('level1', 'master') for x in 'le']
+        volts = point(' '.join(f'v({n})' for n in nets), sheet=sheet, **{k: v for k, v in kw.items() if k != 'strays'})
+        hint = '.nodeset ' + ' '.join(f'v({n})={v:.6g}' for n, v in [*zip(nets, volts), (f'{out}_amp', volts[nets.index(out)])]) + '\n'
+    for shift, start in itertools.product((0, 0.1, 0.3, -0.2, 0.5, -0.4, 1.0), (hint, '') if hint else ('',)):
         nudged = {'bus': 12 + shift / 2} | ({'sources': {'CV 1': f'DC {shift}'}} if sheet == 'depth' else {})
+        moved = {'feeds': {k: f'DC {float(v.split()[1]) + shift / 10:g}' for k, v in kw['feeds'].items()}} if hint else {}
         try:
-            a, b = spice(deck(control, loop=out, exact={out}, sheet=sheet, **nudged | kw), 12)
+            text = deck(control, loop=out, exact={out}, sheet=sheet, **nudged | kw | moved)
+            if hint:            # the second operating point search of one run does not start from the hint, so each injection gets its own run
+                text = text.replace('.control', f'{start}.control', 1)
+                one, two = control.split('\nalter vinj ac=0\nalter iinj ac=1\n')
+                a = spice(text.replace(control, one), 12)[0]
+                b = spice(re.sub(r'(?m)^(IINJ .* AC) 0$', r'\1 1', re.sub(r'(?m)^(VINJ .* AC) 1$', r'\1 0', text.replace(control, two))), 12)[0]
+            else:
+                a, b = spice(text, 12)
             break
         except (RuntimeError, subprocess.TimeoutExpired):
             continue
@@ -358,7 +380,7 @@ def gain_law(run):
                                    '+5 V tolerance': 'LEVEL is ratiometric; the scale of a CV follows the regulator, +/-4 % at 25 C'}
 
 
-@gate('0.97 to 1.03 per amplifier at full LEVEL and far above the limit, over tolerances and 1 % pot end resistance')
+@gate('0.97 to 1.03 per amplifier at full LEVEL and far above the limit, over tolerances and track end resistance')
 def limit_one(run):
     def one(c):
         chip, n, side, cv = c
@@ -379,7 +401,7 @@ def limit_one(run):
                                                               'control voltage at the limit, mV': round(1e3 * max(abs(v) for _, v in rows.values()), 2)}
 
 
-@gate('80 dB or more below full with LEVEL at zero (1 % end resistance, depth centred) and with a CV that pulls below zero')
+@gate('80 dB or more below full with LEVEL at zero (20 ohm left at the end of the track, depth centred) and with a CV that pulls below zero')
 def silence(run):
     def one(c):
         chip, n, level, depth, cv, corner = c
@@ -395,7 +417,7 @@ def silence(run):
                                        'note': 'the model has a floor of -100 dB, the listed maximum attenuation; stray coupling is not in it'}
 
 
-@gate('5 V of CV covers the full range at both ends of the depth knob; 0.01 or less of gain at its electrical centre')
+@gate('5 V of CV covers the full range at both ends of the depth pot; 0.01 or less of gain at its electrical centre')
 def depth(run):
     def one(c):
         chip, n, level, travel = c
@@ -417,7 +439,7 @@ def servo_margins(run, strays=(5e-12, 60e-12), extra=None) -> dict:
     gains = {g: (g * 5 * R[AUDIO[1]] / R[REF_R] / R[RF[1]] + 5 / R[DEAD_R]) * R[LEVEL_R] for g in (0.002, 0.01, 0.1, 0.5, 0.9, 0.99)}
     cases = [(chip, bw, farad, g) for chip in CHIPS for bw in (BANDWIDTH, BANDWIDTH / 2) for farad in strays for g in gains]
     found = run(lambda c: margin('servo1', 'channel1', chip=c[0], bandwidth=c[1], strays={('s1', '0'): c[2]} | (extra or {}), knobs=setup(1, 0.0, 1.0),
-                                 sources={'CV 1': f'DC {gains[c[3]] - 5 * END * 0.94:g}'}), cases)
+                                 sources={'CV 1': f'DC {gains[c[3]] - 5 * END["10k"]:g}'}), cases)
     return dict(zip(cases, found))
 
 
@@ -430,13 +452,23 @@ def servo_loop(run):
 
 
 def signal_margins(run, strays=None) -> dict:
+    lamp_net = lambda net: re.search(r'_[lem]$', net)
+
+    def around(out, sheet):         # a node without a part in the sheet must not get a capacitor
+        given = strays or {}
+        if sheet == 'lamps':
+            own = {k: v for k, v in given.items() if k[0] in (out, f'{out[:-2]}_e', f'{out[:-2]}_m')}
+            return own | {(f'{out[:-2]}_e', '0'): 10e-12 + own.get((f'{out[:-2]}_e', '0'), 0)}
+        return {k: v for k, v in given.items() if not lamp_net(k[0])} if sheet == 'mix' else None
     cases = {'sum': ('sum', 'mix', {}), **{f'CV depth, knob at {w:.0%}': ('cvd1', 'depth', {'knobs': {DEPTH[1]: w}}) for w in (0.0, 0.5, 1.0)}, '-5 V reference': ('n5v', 'mix', {})}
     cases |= {f'output, {c * 1e9:g} nF': ('drive', 'mix', {'cable': c}) for c in (0, 1e-10, 1e-9, 1e-8)}
     cases |= {'output into 1 k': ('drive', 'mix', {'load': 1e3})}
-    return dict(zip(cases, run(lambda c: round(margin(c[0], c[1], strays=None if c[1] == 'depth' else strays, **c[2]), 1), cases.values())))
+    cases |= {f'{name} lamp, {state}': (f'{key}_l', 'lamps', {'feeds': {feed: f'DC {volt}'}, 'knobs': {'LEVEL 1': 0.0}})
+              for name, key, feed in (('LEVEL', 'level1', 'cvd1'), ('MASTER', 'master', 'drive')) for state, volt in (('lit', 3), ('dark', -3))}
+    return dict(zip(cases, run(lambda c: round(margin(c[0], c[1], strays=around(c[0], c[1]), **c[2]), 1), cases.values())))
 
 
-@gate('45 degrees or more around the sum, output (0 to 10 nF), CV depth and -5 V amplifiers; the amplifier under test uses the TI model')
+@gate('45 degrees or more around the sum, output (0 to 10 nF), CV depth, -5 V and lamp amplifiers; the amplifier under test uses the TI model')
 def signal_loops(run):
     found = signal_margins(run, {('mix', '0'): 20e-12, ('mout', '0'): 10e-12})
     return min(found.values()) >= 45, found
@@ -541,6 +573,30 @@ def lamp(run):
                                                        'lamp current, mA': [round(1e3 * min(c for _, c in rows), 2), round(1e3 * max(c for _, c in rows), 2)]}
 
 
+@gate('slider lamps: LEVEL 0.8 to 1.5 mA fully up, 0.05 mA or less at zero and with a negative CV there, 0.4 mA or more from a CV of 5 V alone; MASTER 0.4 mA or more '
+      'on average for a sine of 5 V peak at OUT, dark in silence; 10 mA or less at every extreme')
+def slider_lamps(run):
+    ohm = {n: R[_find('master_e' if n == MASTER else f'level{n}_e', '0')] for n in spec.ROWS}
+
+    def level(c):
+        n, travel, cv = c
+        return 1e3 * float(point(f'v(level{n}_e)', knobs={LEVEL[n]: travel, DEPTH[n]: 1.0}, sources={CV[n]: f'DC {cv}'})[0]) / ohm[n]
+    states = ((1.0, 0), (0.5, 0), (0.0, 0), (0.0, -5), (0.0, 5), (1.0, 12))
+    cases = [(n, *c) for n in CHANNELS for c in states]
+    rows = dict(zip(cases, run(level, cases)))
+    pick = lambda c: [rows[n, *c] for n in CHANNELS]
+
+    def master(volt):
+        t, y = tran('v(master_e) v(out)', 1e-5, 10e-3, knobs=setup(1, 1.0), sources={'IN 1': f'SIN(0 {volt} 500)'})
+        half = t >= 4e-3                # whole periods; the time steps of ngspice are not equal
+        return 1e3 * float(np.trapezoid(np.maximum(y[half, 0], 0), t[half]) / (t[-1] - t[half][0])) / ohm[MASTER], 1e3 * float(y[:, 0].max()) / ohm[MASTER]
+    loud, quiet, over = run(master, (5, 0, 12))
+    fine = 0.8 <= min(pick((1.0, 0))) and max(pick((1.0, 0))) <= 1.5 and max(pick((0.0, 0)) + pick((0.0, -5))) <= 0.05 and min(pick((0.0, 5))) >= 0.4
+    return fine and loud[0] >= 0.4 and quiet[1] <= 0.05 and max(*rows.values(), over[1]) <= 10, {
+        'LEVEL, up, middle, down, mA': [round(max(pick(c)), 3) for c in states[:3]], 'LEVEL down with a CV of -5 and 5 V, mA': [round(max(pick(c)), 3) for c in states[3:5]],
+        'LEVEL up with a CV of 12 V, mA': round(max(pick(states[5])), 2), 'MASTER, mean for 5 V peak at OUT, mA': round(loud[0], 2), 'MASTER, peak at the limit of the output, mA': round(over[1], 2)}
+
+
 @gate('OUT shorted and 12 V on every input, module on and off: every part inside its ratings')
 def faults(run):
     out_r = _find('drive', 'out')
@@ -570,9 +626,11 @@ def supply_current(run):
     quiet = 8.0 * count('SSI2164S-TU') + 1.5 * (4 * count('OPA4197IPWR') + 2 * count('OPA2197IDR'))
     five = -float(point('i(vreg)', knobs=OPEN | {d: 1.0 for d in DEPTH.values()})[0]) * 1e3
     lit = (MAX_BUS * 2 - 3) / R[_find('vcc', 'lamp_a')] * 1e3
-    plus, minus = quiet + 0.8 + 6.0 + five + lit, quiet + 0.8 + lit + 10 * 0.12 + 1.1
+    # Four channels fully up and a sine of 5 V peak at OUT: 1.1 mA in each LEVEL lamp, 0.7 mA on average in MASTER.
+    sliders = 1e3 * (len(CHANNELS) * 2.5 / R[_find('level1_e', '0')] + 5 / math.pi / R[_find('master_e', '0')])
+    plus, minus = quiet + 0.8 + 6.0 + five + lit + sliders, quiet + 0.8 + lit + 10 * 0.12 + 1.1
     drop = lambda ma: ma * 1e-3 * FUSE_R + 0.35
-    return max(plus, minus) <= 70, {'+12 V, mA': round(plus, 1), '-12 V, mA': round(minus, 1), 'load of +5 V, mA': round(five, 2),
+    return max(plus, minus) <= 70, {'+12 V, mA': round(plus, 1), '-12 V, mA': round(minus, 1), 'load of +5 V, mA': round(five, 2), 'of the +12 V current, slider lamps, mA': round(sliders, 1),
                                     'fuse and Schottky at the highest fuse resistance, V': round(drop(max(plus, minus)), 2),
                                     'note': 'without signal and load current; OUT shorted adds up to 12 mA to one rail'}
 

@@ -1207,7 +1207,7 @@
     (property "MPN" "UA78L05ACDR" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (property "Manufacturer" "Texas Instruments" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (property "LCSC" "C87360" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
-    (property "Role" "+5 V for the LEVEL pots and the references" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "+5 V for the LEVEL sliders and the references" (at 38.1 93.98 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
     (pin "8" (uuid "dbe0a3e2-d5e0-5eba-80d0-4d9cfc3e2c65"))
     (pin "1" (uuid "2d1d5cce-4801-52e7-b0c8-44acfe508ae8"))
     (pin "2" (uuid "12c494c2-cfac-58ac-bbe4-82453d38c94e"))
