@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="system-ui, sans-serif" font-size="13">
 <title>Gain of a channel against its CV, simulated</title>
-<desc>Simulated, not measured. Circuit 5bb2f2672e9c04bb133e48336ba7c196783c6255177a4c3ede8c95dc435257f8</desc>
+<desc>Simulated, not measured. Circuit bc100a0ce196145dd24e4f87e6d342c92cc6754a0a666ed633540f30e9091def</desc>
 <rect width="640" height="360" rx="6" fill="#ffffff"/>
 <text x="60.0" y="38.0" fill="#1f2328" font-weight="600">LEVEL closed, CV depth fully right</text>
 <line x1="60" x2="610" y1="300.0" y2="300.0" stroke="#59636e"/>
