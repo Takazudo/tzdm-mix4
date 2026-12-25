@@ -33,7 +33,7 @@ Everything is DC-coupled, so a slow voltage passes like a sound. By calculation 
 
 ## CLIP means too much input, not too much output
 
-The lamp watches the sum of the four channels **before** MASTER LEVEL. It lights at about ±10 V, shortly before the sum is cut off. Two channels at full volume with ±5 V signals can reach that.
+The lamp watches the sum of the four channels **before** MASTER LEVEL. It lights at about 90 % of the op amp supply, which is about ±10.5 V on a ±12 V bus, shortly before the sum is cut off. Two channels at full volume with ±5 V signals add up to about ±10 V and normally stay just below that. Part tolerances or a low supply can still make it light.
 
 Pull the channel LEVEL sliders down when it lights. MASTER LEVEL makes the result quieter, but the peaks are already cut off.
 
