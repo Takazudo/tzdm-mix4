@@ -331,9 +331,9 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('clockwise end of every potentiometer at the right, terminals down',
         min(middle(pad(p, '3'))[0] - middle(pad(p, '1'))[0] if middle(pad(p, '2'))[1] > p['y'] and (last(p, '1'), last(p, '2'), last(p, '3')) == spec.POTS[r][2:] else -1.0 for r, p in pots.items()), 0.0,
         'seen from the front, clockwise moves the wiper to terminal 3, the CV jack; terminal 1 is on GND')
-    row('sliders with their high end at the top and the lamp anode at pin L',
-        min(middle(pad(p, low))[1] - middle(pad(p, high))[1] if (last(p, low), last(p, '2'), last(p, high)) == spec.POTS[r][2:] and last(p, 'L').endswith('_L') and last(p, 'E').endswith('_E') and 'unconnected' in p['nets']['B']
-            else -1.0 for r, p in sliders.items() for low, high in ['31' if r in spec.TURNED else '13']), 0.0, 'the lower end is on GND, so up is more; B stays free')
+    row('sliders with their high end at the top and the lamp anode at pin B',
+        min(middle(pad(p, low))[1] - middle(pad(p, high))[1] if (last(p, low), last(p, '2'), last(p, high)) == spec.POTS[r][2:] and last(p, 'B').endswith('_B') and last(p, 'E').endswith('_E') and 'unconnected' in p['nets']['L']
+            else -1.0 for r, p in sliders.items() for low, high in ['31' if r in spec.TURNED else '13']), 0.0, 'the lower end is on GND, so up is more; the dummy pin L stays free')
     row('audio sum node shorter than 90 mm', MIX_MAX - length(d, 'MIX'), 0.0, 'all tracks of the net')
     row('every servo input shorter than 50 mm', SERVO_NET_MAX - max(length(d, n) for n in SERVO_NETS), 0.0, 'all tracks of the net')
     row('audio sum node to tracks of other signals on the same side', min(apart(d, 'MIX', o) for o in others('MIX')), APART, 'trial 0.35')

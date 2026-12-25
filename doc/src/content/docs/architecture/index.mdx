@@ -44,7 +44,7 @@ An op amp drives each lamp and holds the voltage at its 2.2 kΩ resistor equal t
 | LEVEL 1 to 4 | The mean of the slider and CV × depth, through 100 kΩ each | Down 0.00, middle 0.53, up 1.13 mA; 3.7 mA with 12 V of CV on top |
 | MASTER LEVEL | The positive half of the output voltage | 0.77 mA on average for a sine of 5 V peak at OUT, 4.2 mA at its highest peak |
 
-A BAV99 across each lamp takes the current when the input is negative, so the lamp never sees more than about 0.7 V in reverse. The data sheet of the slider does not say which pin is the anode; that is a [hold](/docs/project/next-actions/).
+A BAV99 across each lamp takes the current when the input is negative, so the lamp never sees more than about 0.7 V in reverse. Plus of the lamp is pin B and minus is pin E; pin L is a dummy terminal (Bourns PTL data sheet, page 4, figure Circuit). No real slider was lit yet; that is a [hold](/docs/project/next-actions/).
 
 ## Values
 
@@ -90,10 +90,10 @@ The output takes its feedback from the jack side of the 1 kΩ resistor, so a loa
 | `SUM` | U6.8 | The mix, inverted, before MASTER LEVEL |
 | `MOUT` | Output of the master audio cell, U6.13 | Summing node of the output |
 | `OUT` | J5 tip, 1 kΩ, output feedback | |
-| `LEVELn_L`, `MASTER_L` | U10.1, U10.7, U10.8, U10.14, U7.7, pin L of RV1 to RV5 | Lamp anodes, if L is the anode. The nets on `_E` lead back to the op amp |
+| `LEVELn_B`, `MASTER_B` | U10.1, U10.7, U10.8, U10.14, U7.7, pin B of RV1 to RV5 | Lamp anodes. The nets on `_E` lead back to the op amp |
 | `VCC`, `VEE` | Supply pins | Rails behind the diodes and fuses |
 | `+5V`, `-5V` | U9.1, U7.1 | For the LEVEL sliders and the references |
-| none | MODE pin of U1 to U3, U9.4, U9.5, switch contact of J5, pin B of RV1 to RV5 | Explicit no-connects. MODE open is class AB |
+| none | MODE pin of U1 to U3, U9.4, U9.5, switch contact of J5, pin L of RV1 to RV5 | Explicit no-connects. MODE open is class AB |
 
 The switch contacts of all other jacks go to ground, so an input without a plug reads 0 V. `hardware/shared/gen/spec.py` is the complete list.
 

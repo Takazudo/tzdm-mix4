@@ -28,7 +28,7 @@ LIBDIR = HERE.parent / 'lib'
 FOLDER = 'hardware/shared/lib'
 SOURCES = {'tzdm-fold': '08468df1ee8063594f6f6f1f387c84a9983dadca', 'tzdm-mix5': 'aa8e61a5211c5c0986691e627845dd5e6c908db0',
            'tzdm-ab': '608f6f6dd80a25a8b897f624e5c0edb27dfff2c1', 'tzdm-ao': 'ba6106f16a77505a587bb8daa672a2745f8407d5',
-           'tzdm-ar': '159e7277c2c278470143f7b6ede975831af47c1e',
+           'tzdm-ar': '4aa363bd57974b4f38a6c7af1dca574870dfb565',
            'tzdm-scopes': '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'}
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
 SYMBOLS = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PWR_FLAG', 'UA78L05ACDR', 'BAV99'),

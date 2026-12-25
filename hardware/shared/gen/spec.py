@@ -73,8 +73,8 @@ POTS = {**{f'RV{n}': ('MASTER LEVEL' if n == MASTER else f'LEVEL {n}', 'slider',
 # These sliders stand upside down on the board, with terminal 1 at the top and terminal 3 at the bottom. The four terminals of one end
 # leave no way for tracks between five sliders side by side.
 TURNED = ('RV2', 'RV4')
-# Lamp in the lever of a slider: (anode, cathode). The data sheet names the pins L and E but not their polarity: L as anode is an open check.
-LAMPS = {f'RV{n}': tuple(f'{"MASTER" if n == MASTER else f"LEVEL{n}"}_{pin}' for pin in 'LE') for n in ROWS}
+# Lamp in the lever of a slider: (anode, cathode). Bourns PTL data sheet, page 4, Circuit: B is plus, E is minus, L is a dummy terminal.
+LAMPS = {f'RV{n}': tuple(f'{"MASTER" if n == MASTER else f"LEVEL{n}"}_{pin}' for pin in 'BE') for n in ROWS}
 
 # OPA4197 TSSOP-14 sections: (output, inverting, non-inverting); section 5 is the supply pair 4 and 11.
 QUAD = {1: ('1', '2', '3'), 2: ('7', '6', '5'), 3: ('8', '9', '10'), 4: ('14', '13', '12')}
@@ -136,7 +136,7 @@ class _Builder:
                 self.add('jack', {'T': net, 'S': GND, 'TN': GND if ref in INPUTS else None}, name, ref)
             else:
                 name, kind, low, wiper, high = POTS[ref]
-                rest = {'L': LAMPS[ref][0], 'E': LAMPS[ref][1], 'B': None} if ref in LAMPS else {'4': GND, '5': GND}
+                rest = {'B': LAMPS[ref][0], 'E': LAMPS[ref][1], 'L': None} if ref in LAMPS else {'4': GND, '5': GND}
                 one, three = (high, low) if ref in TURNED else (low, high)
                 self.add(kind, {'1': one, '2': wiper, '3': three, **rest}, name, ref)
 

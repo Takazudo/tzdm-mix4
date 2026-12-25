@@ -18,7 +18,7 @@
     },
     "tzdm-ar": {
       "repository": "https://github.com/Takazudo/tzdm-ar",
-      "commit": "159e7277c2c278470143f7b6ede975831af47c1e"
+      "commit": "4aa363bd57974b4f38a6c7af1dca574870dfb565"
     },
     "tzdm-scopes": {
       "repository": "https://github.com/Takazudo/tzdm-scopes",
@@ -159,11 +159,11 @@
       "generated_by": "hardware/shared/gen/model_geometry.py"
     },
     "tzdm-mix4.kicad_sym": {
-      "sha256": "0b99f1373be619581e751a909915018c75f25eb36bc0178afa55639f67fe83a6",
+      "sha256": "1963816fddc45980440c34a5c7cb1bf0505e0becb403d7265612d2be47ff9082",
       "from": "symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py",
       "source_sha256": {
         "tzdm-ab: hardware/shared/lib/tzdm-ab.kicad_sym": "98ce09053368f891f0a52cae016b9ffd0d202804e0f69e2fc971acc921e68857",
-        "tzdm-ar: hardware/shared/lib/tzdm-ar.kicad_sym": "3cc2d73f18602e0ce48a28d519a5c0a8991a3a13a4f9f9cb7c95b1e329a061f2",
+        "tzdm-ar: hardware/shared/lib/tzdm-ar.kicad_sym": "50b5c1547fdcce9ab7ec06e7101f585c2054c6d297ca7363de3e6b723b084247",
         "tzdm-fold: hardware/shared/lib/tzdm-fold.kicad_sym": "96e429198e1e6d5c570a3f1731074c2a372253c42790fa7060aaa2b8a5d08da5",
         "tzdm-mix5: hardware/shared/lib/tzdm-mix5.kicad_sym": "a603e1b97ba5b0eb7807eccafe9f195f6345e4ea6b8434cd7ec4077d4ceed6f4",
         "tzdm-scopes: hardware/shared/lib/tzdm-scopes.kicad_sym": "0cf9823e970cd1b08525956f82442df23aab8a7f0967d28c477d671d63d670f2"

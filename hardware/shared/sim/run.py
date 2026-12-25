@@ -198,7 +198,7 @@ def deck(control: str, knobs=None, sources=None, bus=12.0, celsius=25.0, chip='S
             travel = 1 - travel if ref in spec.TURNED else travel
             lines += [f'R{ref}A {one} {two} {total * max(travel, stop):g}', f'R{ref}B {two} {at(ref, "3")} {total * max(1 - travel, stop):g}']
             if ref in spec.LAMPS and sheet in (None, 'lamps'):
-                lines.append(f'D{ref} {at(ref, "L")} {at(ref, "E")} D_SLIDER')
+                lines.append(f'D{ref} {at(ref, "B")} {at(ref, "E")} D_SLIDER')
         elif ref == 'P1':
             continue
         elif ref[0] in 'RC':
@@ -313,7 +313,7 @@ def margin(out: str, sheet: str, **kw) -> float:
     # Around a lamp the voltages of the simple model are the start.
     hint = ''
     if sheet == 'lamps':
-        nets = [f'{lamp_}_{x}' for lamp_ in ('level1', 'master') for x in 'le']
+        nets = [f'{lamp_}_{x}' for lamp_ in ('level1', 'master') for x in 'be']
         volts = point(' '.join(f'v({n})' for n in nets), sheet=sheet, **{k: v for k, v in kw.items() if k != 'strays'})
         hint = '.nodeset ' + ' '.join(f'v({n})={v:.6g}' for n, v in [*zip(nets, volts), (f'{out}_amp', volts[nets.index(out)])]) + '\n'
     for shift, start in itertools.product((0, 0.1, 0.3, -0.2, 0.5, -0.4, 1.0), (hint, '') if hint else ('',)):
@@ -452,7 +452,7 @@ def servo_loop(run):
 
 
 def signal_margins(run, strays=None) -> dict:
-    lamp_net = lambda net: re.search(r'_[lem]$', net)
+    lamp_net = lambda net: re.search(r'_[bem]$', net)
 
     def around(out, sheet):         # a node without a part in the sheet must not get a capacitor
         given = strays or {}
@@ -463,7 +463,7 @@ def signal_margins(run, strays=None) -> dict:
     cases = {'sum': ('sum', 'mix', {}), **{f'CV depth, knob at {w:.0%}': ('cvd1', 'depth', {'knobs': {DEPTH[1]: w}}) for w in (0.0, 0.5, 1.0)}, '-5 V reference': ('n5v', 'mix', {})}
     cases |= {f'output, {c * 1e9:g} nF': ('drive', 'mix', {'cable': c}) for c in (0, 1e-10, 1e-9, 1e-8)}
     cases |= {'output into 1 k': ('drive', 'mix', {'load': 1e3})}
-    cases |= {f'{name} lamp, {state}': (f'{key}_l', 'lamps', {'feeds': {feed: f'DC {volt}'}, 'knobs': {'LEVEL 1': 0.0}})
+    cases |= {f'{name} lamp, {state}': (f'{key}_b', 'lamps', {'feeds': {feed: f'DC {volt}'}, 'knobs': {'LEVEL 1': 0.0}})
               for name, key, feed in (('LEVEL', 'level1', 'cvd1'), ('MASTER', 'master', 'drive')) for state, volt in (('lit', 3), ('dark', -3))}
     return dict(zip(cases, run(lambda c: round(margin(c[0], c[1], strays=around(c[0], c[1]), **c[2]), 1), cases.values())))
 
