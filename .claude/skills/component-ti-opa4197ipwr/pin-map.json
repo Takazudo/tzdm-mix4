@@ -12,7 +12,7 @@
           "name": "OUT A",
           "footprint_pad": "1",
           "function": "OUT A (TI PW pin 1)",
-          "net": "U4: CVD1, U5: CVD3, U6: CVD5, U10: LEVEL1_L"
+          "net": "U4: CVD1, U5: CVD3, U6: CVD5, U10: LEVEL1_B"
         },
         {
           "symbol_pin": "2",
@@ -54,14 +54,14 @@
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI PW pin 7)",
-          "net": "U4: SERVO1, U5: SERVO3, U6: SERVO5, U10: LEVEL2_L"
+          "net": "U4: SERVO1, U5: SERVO3, U6: SERVO5, U10: LEVEL2_B"
         },
         {
           "symbol_pin": "8",
           "name": "OUT C",
           "footprint_pad": "8",
           "function": "OUT C (TI PW pin 8)",
-          "net": "U4: SERVO2, U5: SERVO4, U6: SUM, U10: LEVEL3_L"
+          "net": "U4: SERVO2, U5: SERVO4, U6: SUM, U10: LEVEL3_B"
         },
         {
           "symbol_pin": "9",
@@ -103,7 +103,7 @@
           "name": "OUT D",
           "footprint_pad": "14",
           "function": "OUT D (TI PW pin 14)",
-          "net": "U4: CVD2, U5: CVD4, U6: DRIVE, U10: LEVEL4_L"
+          "net": "U4: CVD2, U5: CVD4, U6: DRIVE, U10: LEVEL4_B"
         }
       ],
       "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports"

@@ -52,9 +52,9 @@ Channels 1 and 2 share one 2164 and one op amp chip, and so do channels 3 and 4.
 | `/power/NEG_RAW` | P1.1, P1.2, D2.1 | −12 V from the cable |
 | `/power/POS_RAW` | P1.9, P1.10, D1.2 | +12 V from the cable |
 | `GND` | All sleeves, TN of every input jack, P1.3 to P1.8, the lower end of every slider, pin 1 of every pot, potentiometer tabs | Ground copper on both sides |
-| `LEVELn_L`, `LEVELn_E` | RVn.L, RVn.E, U10, one BAV99, one 2.2 kΩ | Lamps in LEVEL 1 to 4 |
-| `MASTER_L`, `MASTER_E` | RV5.L, RV5.E, U7, D605, R613 | Lamp in MASTER LEVEL |
-| none | TN of J5, pin B of RV1 to RV5 | |
+| `LEVELn_B`, `LEVELn_E` | RVn.B, RVn.E, U10, one BAV99, one 2.2 kΩ | Lamps in LEVEL 1 to 4 |
+| `MASTER_B`, `MASTER_E` | RV5.B, RV5.E, U7, D605, R613 | Lamp in MASTER LEVEL |
+| none | TN of J5, pin L of RV1 to RV5 | |
 
 `VCC`, `VEE`, `+5V`, `-5V` and `GND` have marked test points too. The [architecture](/docs/architecture/) page explains the other nets.
 
@@ -125,7 +125,7 @@ Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/r
 | Hold | Settled by |
 | --- | --- |
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| **Which lamp pin of the slider is the anode.** The data sheet does not say. The board takes L; a wrong reading keeps the lamps of the channels dark | Measure the lamp of one slider before a board is ordered |
+| No lamp of a real slider was lit yet. The board follows the data sheet: B plus, E minus, L a dummy that stays free | Light the lamp of one slider with plus at B and minus at E before a board is ordered |
 | Five sliders side by side, with 0.6 mm between the bodies | Measure the width of the real parts |
 | JLCPCB mounting the sliders by wave soldering | Ask JLCPCB, or solder them by hand |
 | How far the clicks of the CV depth pots are from the electrical zero | Measure a few loose pots |

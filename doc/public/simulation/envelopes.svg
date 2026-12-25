@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" font-family="system-ui, sans-serif" font-size="13">
 <title>OUT for a sine of 500 Hz and 5 V peak at IN 1 and a triangle at CV 1, simulated</title>
-<desc>Simulated, not measured. Circuit bc100a0ce196145dd24e4f87e6d342c92cc6754a0a666ed633540f30e9091def</desc>
+<desc>Simulated, not measured. Circuit 9a22317e8da9f70ff994b684cde2e909f1e00cea143ff1f8dced63a03b78bcab</desc>
 <rect width="640" height="430" rx="6" fill="#ffffff"/>
 <text x="60.0" y="34.0" fill="#1f2328" font-weight="600">CV of 0 to 5 V, depth right, LEVEL closed</text>
 <line x1="60" x2="300" y1="186.0" y2="186.0" stroke="#d8dee4"/>

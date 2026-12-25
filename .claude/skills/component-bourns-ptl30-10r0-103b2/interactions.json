@@ -10,7 +10,7 @@
         "fact-ptl30-10r0-103b2-lamp-pins",
         "fact-ptl30-10r0-103b2-lamp"
       ],
-      "conditions": "About 1.1 mA at full LEVEL without a CV, 3.7 mA with a CV of 12 V, and 0.8 mA on average at 5 V peak at OUT, if L is the anode. If E is the anode, all lamps stay dark or light on the wrong half. Measure one real part before the board is ordered, then judge the brightness.",
+      "conditions": "About 1.1 mA at full LEVEL without a CV, 3.7 mA with a CV of 12 V, and 0.8 mA on average at 5 V peak at OUT, with plus at B and minus at E. Light the lamp of one real part before the board is ordered, then judge the brightness.",
       "verdict": "NEEDS BENCH"
     },
     {

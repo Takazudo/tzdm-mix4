@@ -54,7 +54,7 @@
           "name": "OUT B",
           "footprint_pad": "7",
           "function": "OUT B (TI D pin 7)",
-          "net": "MASTER_L"
+          "net": "MASTER_B"
         },
         {
           "symbol_pin": "8",
