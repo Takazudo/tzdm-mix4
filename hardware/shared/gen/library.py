@@ -26,18 +26,20 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 FOLDER = 'hardware/shared/lib'
-SOURCES = {'tzdm-fold': '08468df1ee8063594f6f6f1f387c84a9983dadca', 'tzdm-mix5': 'aa8e61a5211c5c0986691e627845dd5e6c908db0',
+SOURCES = {'tzdm-central': '70f7b1be24107650977f50a60f91b6d41b603843',
+           'tzdm-fold': '08468df1ee8063594f6f6f1f387c84a9983dadca', 'tzdm-mix5': 'aa8e61a5211c5c0986691e627845dd5e6c908db0',
            'tzdm-ab': '608f6f6dd80a25a8b897f624e5c0edb27dfff2c1', 'tzdm-ao': 'ba6106f16a77505a587bb8daa672a2745f8407d5',
            'tzdm-ar': '4aa363bd57974b4f38a6c7af1dca574870dfb565',
            'tzdm-scopes': '726d8d6a9d676d1aa53a7fc83476d1d98c22b80e'}
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-SYMBOLS = {**dict.fromkeys(('WQP518MA', 'OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PWR_FLAG', 'UA78L05ACDR', 'BAV99'),
+SYMBOLS = {'PJ301CM': 'tzdm-central',
+           **dict.fromkeys(('OPA4197IPWR', 'D_Schottky', 'Conn_02x05_Odd_Even', 'Polyfuse', 'R', 'C', 'PWR_FLAG', 'UA78L05ACDR', 'BAV99'),
                            'tzdm-fold'), 'LED': 'tzdm-mix5', 'LM393BIPWR': 'tzdm-mix5', 'OPA2197IDR': 'tzdm-ab', 'RV09AF': 'tzdm-scopes', 'PTL30': 'tzdm-ar'}
 FOOTPRINTS = sorted({fp for _, _, fp, *_ in spec.LINES.values()})
 MESHES = [fp for fp in FOOTPRINTS if fp not in spec.THROUGH_FP | {spec.LAMP_FP}]
 WRLS = ('IC_SOIC-16_3.9x9.9', 'IC_SOIC-8_3.9x4.9', 'IC_SOT-23', 'IC_TSSOP-14_4.4x5.0', 'D_SOD-123')
 # Files that do not come from tzdm-fold.
-ORIGIN = {'SOD-123': 'tzdm-ao', 'D_SOD-123': 'tzdm-ao', 'TSSOP-8_4.4x3mm_P0.65mm': 'tzdm-mix5', spec.LAMP_FP: 'tzdm-ao',
+ORIGIN = {spec.JACK_FP: 'tzdm-central', 'SOD-123': 'tzdm-ao', 'D_SOD-123': 'tzdm-ao', 'TSSOP-8_4.4x3mm_P0.65mm': 'tzdm-mix5', spec.LAMP_FP: 'tzdm-ao',
           spec.SLIDER_FP: 'tzdm-ar', spec.SMALL_FP: 'tzdm-scopes'}
 AO_MESH = 'hardware/shared/models/kicad-packages/SOD-123.glb'       # tzdm-ao keeps its package models in another folder
 
@@ -114,13 +116,17 @@ def copied(sources: Path, name: str) -> tuple[bytes, dict]:
     return data, {'repository': repo, 'from': path, 'source_sha256': sha(raw), 'change': 'none' if raw == data else 'library name only'}
 
 
+def symbol_library(repo: str) -> str:
+    return 'catalog/symbols/PJ301CM.kicad_sym' if repo == 'tzdm-central' else f'{FOLDER}/{repo}.kicad_sym'
+
+
 def build(sources: Path) -> dict[str, bytes]:
-    texts = {repo: show(sources, repo, f'{FOLDER}/{repo}.kicad_sym').decode() for repo in sorted(set(SYMBOLS.values()))}
+    texts = {repo: show(sources, repo, symbol_library(repo)).decode() for repo in sorted(set(SYMBOLS.values()))}
     symbols = [block(texts[repo], f'(symbol "{name}"').replace(repo, spec.LIB) for name, repo in SYMBOLS.items()] + own_symbols()
     out = {SYM: ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_mix4_library")\n  (generator_version "10.0")\n  '
                  + '\n  '.join(symbols) + '\n)\n').encode()}
     origin = {SYM: {'from': 'symbols of the source repositories and symbols drawn by hardware/shared/gen/library.py',
-                    'source_sha256': {f'{r}: {FOLDER}/{r}.kicad_sym': sha(t.encode()) for r, t in texts.items()}}}
+                    'source_sha256': {f'{r}: {symbol_library(r)}': sha(t.encode()) for r, t in texts.items()}}}
     for name in [*map(footprint_file, FOOTPRINTS), *map(shape_file, WRLS), *(f'packages/{fp}.glb' for fp in MESHES)]:
         out[name], origin[name] = copied(sources, name)
     for fp in model_geometry.KIND:
