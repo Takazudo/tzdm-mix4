@@ -1,5 +1,5 @@
 {
- "circuit_sha256": "9a22317e8da9f70ff994b684cde2e909f1e00cea143ff1f8dced63a03b78bcab",
+ "circuit_sha256": "eb1e947dd908d9191e90bfcb320a79b9658fd7e32fe59aebff26405f472bc78a",
  "stray_pF": {
   "AUDIO1": 2.14,
   "AUDIO1_Z": 1.18,
@@ -67,7 +67,7 @@
   "MASTER_E": 7.6,
   "MIX": 9.92,
   "MOUT": 8.26,
-  "N5V_FB": 4.03,
+  "N5V_FB": 4.04,
   "NEG_D": 1.18,
   "NEG_RAW": 2.69,
   "OUT": 6.28,
