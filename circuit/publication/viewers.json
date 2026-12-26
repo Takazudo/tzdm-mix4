@@ -5,11 +5,11 @@
   "variants": [
     {
       "id": "tzdm-mix4-3u",
-      "sha256": "b44f41cf2e14633079655c349e9cb511fbfd5ddc78625511a971732283e6ad1e",
-      "bytes": 5336400,
+      "sha256": "9c85cb44cb511f361fdc2e44109d9284af127dd46414e93dbe3d5d1891c8778f",
+      "bytes": 5315604,
       "sources": {
         "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u.kicad_pcb": "c9863a2869375b15ec263575ed6a9e7b85add085ad2bf13f915b5fd4bc04e5b9",
-        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u-panel.kicad_pcb": "96e547376e0be121a58818bb2018aa3568cff82d7484a4ee13c4c26435fb1533",
+        "hardware/tzdm-mix4-3u/cad/tzdm-mix4-3u-panel.kicad_pcb": "d8dd9b61a810d1e86f65b61d7a767121d83411bb78b5221370f4f65085fda955",
         "hardware/shared/gen/model_geometry.py": "babc1ff903d0613da98042992b9bc6dec429be1a9d6597681b4e46561ea981b9"
       }
     }
